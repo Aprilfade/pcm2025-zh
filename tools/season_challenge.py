@@ -707,8 +707,7 @@ def cmd_auto(cloud_dir):
         set_team_budget(data, team_id, max(0, m["budget"] + total_sum))
         add_finance_income(data, m["date"], total_sum, "赛季挑战奖励")
         adjust_balance(data, total_sum)
-        for date, text in msgs:
-            inject_news(data, "board@team.com", date, make_safe(text))
+        # 邮件注入格式有问题会让游戏卡在时间推进，先关闭邮件通知
         backup = save_with_backup(save, data)
         print(f"{save.name}: 本次结算 {'+' if total_sum > 0 else ''}{total_sum:,} EUR")
         print(f"预算: {m['budget']:,} -> {max(0, m['budget'] + total_sum):,} EUR（备份 {backup.name}）")
@@ -733,11 +732,11 @@ def main():
     if args.command == "snapshot" and not args.file:
         ap.error("--file is required for snapshot")
     if args.command == "init":
-        cmd_init(args.save, news=not args.no_news)
+        cmd_init(args.save, news=False)
     elif args.command == "status":
         cmd_status(args.save)
     elif args.command == "settle":
-        cmd_settle(args.save, args.dry_run, news=not args.no_news)
+        cmd_settle(args.save, args.dry_run, news=False)
     elif args.command == "notify":
         cmd_notify(args.save)
     elif args.command == "snapshot":
