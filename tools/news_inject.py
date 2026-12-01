@@ -100,8 +100,8 @@ def inject_news(data, sender, date, text, subject_loc=SUBJECT_NOTIFICATIONS,
     news_id = _max_int(data, "DYN_news", "IDnews") + 1
     append_row(data, "DYN_news", {
         "IDnews": news_id,
-        "gene_strID_formatedObject": subject_loc,
-        "gene_strID_formated_string": body_loc,
+        "fkIDformatedObject": subject_loc,
+        "fkIDformated_string": body_loc,
         "fkIDnews_type": news_type,
         "gene_sz_sender": sender,
         "gene_i_date": date,
