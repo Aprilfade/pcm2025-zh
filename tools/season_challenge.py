@@ -207,6 +207,22 @@ def add_finance_income(data, date, amount, label):
     return new_id
 
 
+BALANCE_OP = 3011   # 余额快照（HUD「余额」显示的就是它）
+
+
+def adjust_balance(data, delta):
+    """Raise the latest balance snapshot row, exactly like prize payments do."""
+    fin = {c["name"]: c["values"] for c in table_columns(data, "DYN_finance")}
+    rows = [i for i in range(len(fin["IDoperation"]))
+            if fin["fkIDoperation_string"][i] == BALANCE_OP
+            and fin["IDoperation"][i] != 0xCCCCCCCC]
+    if not rows:
+        return
+    last = max(rows, key=lambda i: fin["gene_i_date"][i])
+    set_int(data, "DYN_finance", "gene_i_value", last,
+            int(fin["gene_i_value"][last]) + int(delta))
+
+
 def bump_sponsor_budget(data, team_id, year, delta):
     """Increase the current-season sponsor contract budget.
 
@@ -483,7 +499,8 @@ def settle_with_metrics(save, data, state, m, news=True):
     print("\n".join(lines))
     print(f"  合计: {'+' if total > 0 else ''}{total:,} EUR")
     set_team_budget(data, state["team_id"], max(0, m["budget"] + total))
-    bump_sponsor_budget(data, state["team_id"], m["season"], total)
+    add_finance_income(data, m["date"], total, "赛季挑战奖励")
+    adjust_balance(data, total)
     if news:
         msg = [f"赛季挑战结算（{state['season']} 赛季）："]
         for ch, ok, value in results:
@@ -534,7 +551,8 @@ def cmd_settle(save, dry_run, news=True):
         print("dry run: 存档未修改")
         return
     set_team_budget(data, state["team_id"], max(0, m["budget"] + total))
-    bump_sponsor_budget(data, state["team_id"], m["season"], total)
+    add_finance_income(data, m["date"], total, "赛季挑战奖励")
+    adjust_balance(data, total)
     if news:
         msg = [f"赛季挑战结算（{state['season']} 赛季）："]
         for ch, ok, value in results:
@@ -687,7 +705,8 @@ def cmd_auto(cloud_dir):
 
     if total_sum:
         set_team_budget(data, team_id, max(0, m["budget"] + total_sum))
-        bump_sponsor_budget(data, team_id, m["season"], total_sum)
+        add_finance_income(data, m["date"], total_sum, "赛季挑战奖励")
+        adjust_balance(data, total_sum)
         for date, text in msgs:
             inject_news(data, "board@team.com", date, make_safe(text))
         backup = save_with_backup(save, data)
