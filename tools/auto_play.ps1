@@ -68,8 +68,14 @@ if (Test-Path $python) {
 } else {
     Write-Host "找不到 .venv 里的 Python，跳过自动结算" -ForegroundColor Yellow
 }
+# 关闭所有本工具配套的辅助进程（悬浮窗等），不留后台窗口
+foreach ($p in (Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+                Where-Object { $_.CommandLine -like "*challenge_overlay*" })) {
+    Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue
+}
 if ($overlayProc -and -not $overlayProc.HasExited) {
     Stop-Process -Id $overlayProc.Id -Force -ErrorAction SilentlyContinue
 }
-Write-Host ""
-Read-Host "按回车关闭本窗口"
+Write-Host "辅助程序已全部关闭，本窗口 3 秒后自动退出。"
+Start-Sleep -Seconds 3
+exit 0
