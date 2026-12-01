@@ -38696,8 +38696,8 @@
     "idloc": 16398,
     "strid": "Notification_RequestJoinClan_Refused",
     "source_sha256": "da749e24e19f84198ea9a652622fb20bac8a28661387bbec2e6d52c8f1e456f9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你加入 $CLANNAME 战队的请求被拒绝了",
+    "status": "auto"
   },
   {
     "idloc": 16399,
@@ -38717,8 +38717,8 @@
     "idloc": 16401,
     "strid": "Notification_PendingClanSubscription",
     "source_sha256": "a98d57ca228cd7bcf02d7aa13a22b9a49818294508bf96cf994cf834e1ba7969",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你已申请加入 $CLANNAME 战队",
+    "status": "auto"
   },
   {
     "idloc": 16402,
@@ -38733,8 +38733,8 @@
     "idloc": 16403,
     "strid": "ProCyclist_LeaderRequests_TeammatesNews_SeasonStartAlmostMetLevelAndEvalConditions",
     "source_sha256": "74fccda23a6baf70afd911e9ca0c83b6f9d16d1d435de20b301e3a7520d29fb2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你是我们车队重点培养的车手之一。等你有所进步后，我们可以谈谈让你选择参加同一赛程的队友。\n\n你需要升到 $MINLEVEL 级（当前：$CURRENTLEVEL），并成为队内最好的 $MAXRANK 名车手之一（当前：$CURRENTRANK / $NUMCYCLISTSINTEAM）才能获得这一资格。这还不够！你必须配得上这份责任，因此我还要求“经理满意度”至少达到 $MINSATISFACTION %（当前：$CURRENTSATISFACTION %）。\n\n更多信息请访问 #PAGEPROCYCLISTLEADERREQUESTS{$PAGETEAMMATEREQUEST_NAME} 页面。",
+    "status": "auto"
   },
   {
     "idloc": 16404,
@@ -38747,8 +38747,8 @@
     "idloc": 16405,
     "strid": "ProCyclist_LeaderRequests_TeammatesNews_SeasonStartAlmostMetEvalCondition",
     "source_sha256": "e872a78c0d557ac6395fe652d8b2b2425898e1b872a5019313e6c92d5ce034af",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你是我们车队重点培养的车手之一。等你有所进步后，我们可以谈谈让你选择参加同一赛程的队友。\n\n你需要成为队内最好的 $MAXRANK 名车手之一（当前：$CURRENTRANK / $NUMCYCLISTSINTEAM）才能获得这一资格。这还不够！你必须配得上这份责任，因此我还要求“经理满意度”至少达到 $MINSATISFACTION %（当前：$CURRENTSATISFACTION %）。\n\n更多信息请访问 #PAGEPROCYCLISTLEADERREQUESTS{$PAGETEAMMATEREQUEST_NAME} 页面。",
+    "status": "auto"
   },
   {
     "idloc": 16406,
@@ -38795,8 +38795,8 @@
     "idloc": 16411,
     "strid": "ProCyclist_LeaderRequests_TeammatesNews_DuringSeasonMissingEvalAndSatisfactionConditions",
     "source_sha256": "c477523c4befb0ba55e74ea2da12b648b6728d81a1a76b080433186d61fdfb3c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "干得好！我们注意到了你的进步，不久后或许可以考虑让你选择参加同一赛程的队友。但请确保完成我们给你的比赛目标。目前我在这方面还不完全满意，你以后必须改进。\n\n你仍需满足以下条件：\n\n         - 成为队内最好的 $MAXRANK 名车手之一（当前：$CURRENTRANK / $NUMCYCLISTSINTEAM）。\n\n         - 经理满意度达到 $MINSATISFACTION %（当前：$CURRENTSATISFACTION %）。\n\n更多信息请访问 #PAGEPROCYCLISTLEADERREQUESTS{$PAGETEAMMATEREQUEST_NAME} 页面。",
+    "status": "auto"
   },
   {
     "idloc": 16412,
@@ -38853,15 +38853,15 @@
     "idloc": 16419,
     "strid": "ProCyclist_LeaderRequests_TeammatesNews_SeasonStartAlmostMetEvalFirstCondition",
     "source_sha256": "2b21a7aa3d7c1176a8e49019796cb8c95a1687882ee804db370bf1f4ceb2047c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你是我们车队重点培养的车手之一。等你有所进步后，我们可以谈谈让你选择参加同一赛程的队友。\n\n你必须成为队内最佳车手（当前：$CURRENTRANK / $NUMCYCLISTSINTEAM）才能获得这一资格。这还不够！你必须配得上这份责任，因此我还要求“经理满意度”至少达到 $MINSATISFACTION %（当前：$CURRENTSATISFACTION %）。\n\n更多信息请访问 #PAGEPROCYCLISTLEADERREQUESTS{$PAGETEAMMATEREQUEST_NAME} 页面。",
+    "status": "auto"
   },
   {
     "idloc": 16420,
     "strid": "ProCyclist_LeaderRequests_TeammatesNews_SeasonStartAlmostMetLevelAndEvalFirstConditions",
     "source_sha256": "887bc992af35acd3b152200b25ace06124892e83ab204a6cc4005b2a4682859e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你是我们车队重点培养的车手之一。等你有所进步后，我们可以谈谈让你选择参加同一赛程的队友。\n\n你需要升到 $MINLEVEL 级（当前：$CURRENTLEVEL），并成为队内最佳车手（当前：$CURRENTRANK / $NUMCYCLISTSINTEAM）才能获得这一资格。这还不够！你必须配得上这份责任，因此我还要求“经理满意度”至少达到 $MINSATISFACTION %（当前：$CURRENTSATISFACTION %）。\n\n更多信息请访问 #PAGEPROCYCLISTLEADERREQUESTS{$PAGETEAMMATEREQUEST_NAME} 页面。",
+    "status": "auto"
   },
   {
     "idloc": 16421,
@@ -38876,8 +38876,8 @@
     "idloc": 16422,
     "strid": "ProCyclist_LeaderRequests_TeammatesNews_DuringSeasonMissingEvalFirstAndSatisfactionConditions",
     "source_sha256": "f514ae6973c91548b84ebd8674e38901cbf7910fa1d652c78f274afe764a5704",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "干得好！我们注意到了你的进步，不久后或许可以考虑让你选择参加同一赛程的队友。但请确保完成我们给你的比赛目标。目前我在这方面还不完全满意，你以后必须改进。\n\n你仍需满足以下条件：\n\n         - 成为队内最佳车手（当前：$CURRENTRANK / $NUMCYCLISTSINTEAM）。\n\n         - 经理满意度达到 $MINSATISFACTION %（当前：$CURRENTSATISFACTION %）。\n\n更多信息请访问 #PAGEPROCYCLISTLEADERREQUESTS{$PAGETEAMMATEREQUEST_NAME} 页面。",
+    "status": "auto"
   },
   {
     "idloc": 16427,
@@ -39088,15 +39088,15 @@
     "idloc": 16459,
     "strid": "ConfirmationLeaveClan",
     "source_sha256": "5144262d91c078a7992fe4d8abf79f1e519b91f5ba9f0306da55dbb4bd2cf4d8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "确定要离开 $CLANNAME 战队吗？",
+    "status": "auto"
   },
   {
     "idloc": 16460,
     "strid": "BtnLeaveClan",
     "source_sha256": "7d9a47efc3305720ca8c764441df31a447dc0bbd66ea66fa4994c2825b28c35e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "离开战队",
+    "status": "auto"
   },
   {
     "idloc": 16461,
@@ -39151,8 +39151,8 @@
     "idloc": 16468,
     "strid": "MyClanPlayers",
     "source_sha256": "d92d27d873f03d1973a0d650381ed236db3313c2ebc7a8294528123af0317fdb",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "玩家列表",
+    "status": "auto"
   },
   {
     "idloc": 16469,
@@ -39172,36 +39172,36 @@
     "idloc": 16471,
     "strid": "Clan_Kick",
     "source_sha256": "b7146754c42d3a4589b54909f0546b766ab4e398c5e9b247bf7f62c28be71123",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "从战队移除",
+    "status": "auto"
   },
   {
     "idloc": 16472,
     "strid": "Clan_Promote",
     "source_sha256": "f85567bebdba1c927b4f7d3ca969ba74914b886b23f624e5b9df90202c9a7700",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "授予管理员权限",
+    "status": "auto"
   },
   {
     "idloc": 16473,
     "strid": "Clan_Demote",
     "source_sha256": "af026d380e002f82dc2ad129c94b3263c660f0f81b818e2b1c9d62bf8a9b7414",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "移除管理员权限",
+    "status": "auto"
   },
   {
     "idloc": 16474,
     "strid": "Clan_TransferOwnership",
     "source_sha256": "cd7694a5c4985db2dd400523ffae5e309055cba52f99fff7182819a4c6382557",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "转让战队",
+    "status": "auto"
   },
   {
     "idloc": 16475,
     "strid": "Clan_LabelJoinDate",
     "source_sha256": "7d9da9d7ca2cbf4666f115ff1977ab8259061e5a0141b8f13b91dc5a4928087a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "加入日期",
+    "status": "auto"
   },
   {
     "idloc": 16476,
@@ -39214,120 +39214,120 @@
     "idloc": 16477,
     "strid": "Clan_LabelPreviousClan",
     "source_sha256": "2b9e31475b626ae8b4a3e23045d7dccdf52fe9888d89721c4e71b2c3badd4985",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "之前的战队",
+    "status": "auto"
   },
   {
     "idloc": 16478,
     "strid": "Clan_LabelJoinRequestDate",
     "source_sha256": "8f02dc6742f34790480fbf3b6b4ff53afc86a30fd7452c30da5414351aebbfe7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "申请日期",
+    "status": "auto"
   },
   {
     "idloc": 16479,
     "strid": "Clan_ServerMessage_ClanCreated",
     "source_sha256": "674207d84b43de1152507fb0c950c5b3377f981f07c0511e793a5cd533107c99",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "创建 $CLAN 战队",
+    "status": "auto"
   },
   {
     "idloc": 16480,
     "strid": "Clan_ServerMessage_ClanUserJoined",
     "source_sha256": "f1bc9ce68460b08c0ffb9f11da3877fdf0592887fe8e3a15065057cd58550e12",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$USER 加入了战队",
+    "status": "auto"
   },
   {
     "idloc": 16481,
     "strid": "Clan_ServerMessage_ClanUserLeft",
     "source_sha256": "2a1ca6bdafffdc8c83cb92f40deb7cf9eb2ddacd40a050b913ae7611bd484861",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$USER 离开了战队",
+    "status": "auto"
   },
   {
     "idloc": 16482,
     "strid": "Clan_ServerMessage_ClanUserPromoted",
     "source_sha256": "8ebcacf8b935290bc6ff726c423bc261a8581e513606cdbe1eaa8b71defb8359",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$USER 成为管理员",
+    "status": "auto"
   },
   {
     "idloc": 16483,
     "strid": "Clan_ServerMessage_ClanUserDemoted",
     "source_sha256": "a2f28958d9bc72425d9588cb7956b5e418e0df39dadd380f7482ea10556fee1a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$USER 不再是管理员",
+    "status": "auto"
   },
   {
     "idloc": 16484,
     "strid": "Clan_ServerMessage_ClanUserPromotedOwner",
     "source_sha256": "67b04d8ad63728ad62342004684d57af8b7a44092db8ec3d5661c2ed4daf7cf2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$USER 成为战队管理员",
+    "status": "auto"
   },
   {
     "idloc": 16485,
     "strid": "Clan_ServerMessage_ClanNameUpdated",
     "source_sha256": "1e00e92f8fcb18075a157e3dc11191ff43b61578dd64ec45c59ecc3ddf62f7c7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "新名称 $NAME",
+    "status": "auto"
   },
   {
     "idloc": 16486,
     "strid": "Clan_ServerMessage_ClanMiniJerseyUpdated",
     "source_sha256": "9228af51c071477f8015b596996d47482d9762954682f3b91348cd1b2d15847b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "新战队队服",
+    "status": "auto"
   },
   {
     "idloc": 16487,
     "strid": "Clan_ConfirmationKick",
     "source_sha256": "ecd95467b909e1a56e5b5524710d9b36e961610ea9fc3ed7f7c0d93abf384eba",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "确定要将 $USER 踢出战队吗？",
+    "status": "auto"
   },
   {
     "idloc": 16488,
     "strid": "Clan_ConfirmationTransferOwnership",
     "source_sha256": "69313aa5c36d9185a86c53c4384e7dbe420a0a7e5a5510a2d79080c329eb0f33",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "确定要把战队转让给 $USER 吗？",
+    "status": "auto"
   },
   {
     "idloc": 16489,
     "strid": "Clan_ConfirmationPromote",
     "source_sha256": "efc1e487f9764f8c6b8297ab1b24b8a62bfe232c15784d226284383cb3001726",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "确定要授予 $USER 管理员权限吗？",
+    "status": "auto"
   },
   {
     "idloc": 16490,
     "strid": "Clan_ConfirmationDemote",
     "source_sha256": "a60510ddd2710527f440b4e633b9c24cd055395e8388e1023047d39b854e0e4e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "确定要移除 $USER 的管理员权限吗？",
+    "status": "auto"
   },
   {
     "idloc": 16491,
     "strid": "Clan_ConfirmationAcceptJoinRequest",
     "source_sha256": "cfe63abceaf15d7418a5c5e530734a6c0ca21bccea91b6bef45f939e50e1c739",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "确定接受 $USER 的申请吗？",
+    "status": "auto"
   },
   {
     "idloc": 16492,
     "strid": "Clan_ConfirmationRefuseJoinRequest",
     "source_sha256": "37428ffe3af7aced11ccadb5a027c2e2153dc81f1e24b3e95d5e76312b4ade86",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "确定拒绝 $USER 的申请吗？",
+    "status": "auto"
   },
   {
     "idloc": 16493,
     "strid": "Clan_ServerMessage_ClanUserKicked",
     "source_sha256": "263bae0efd8e695ed7749ed4a0204739020d01a8a6b0b22b5b0b79fd52c923b4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$USER1 被 $USER2 踢出",
+    "status": "auto"
   },
   {
     "idloc": 16494,
@@ -39340,8 +39340,8 @@
     "idloc": 16495,
     "strid": "Clan_Edition",
     "source_sha256": "6c4d2ddcd44347c1777857a32ce774a3320d2a172711e6dc73123ec5622feb30",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "修改战队",
+    "status": "auto"
   },
   {
     "idloc": 16496,
@@ -40753,8 +40753,8 @@
     "idloc": 16853,
     "strid": "MailSenderAgent",
     "source_sha256": "500720b86cbd5782994b56dbba43a06d574ac9d74df519f971b671b5d50e2a17",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "agent@cyagents.com",
+    "status": "auto"
   },
   {
     "idloc": 16854,
@@ -40795,8 +40795,8 @@
     "idloc": 16859,
     "strid": "Sponsors_RangePercent",
     "source_sha256": "02990f82fad569f10afbbfcfc519f0cdff9e9f011124609a56cee8d95027d224",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$RANGEPERCENTMIN - $RANGEPERCENTMAX %",
+    "status": "auto"
   },
   {
     "idloc": 16865,
@@ -41866,15 +41866,15 @@
     "idloc": 17997,
     "strid": "InfoWizard_SkPerfMental_Bonuses",
     "source_sha256": "c6d9d6f62a489ca7a412a22d82f36fcdf823968e7e398f156d59695fecbff568",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你的预期比赛日状态为负。你可以使用意志力技能扭转局面，在本赛段获得更好的比赛日状态。\n注意奖励次数有限，取决于你的技能等级。",
+    "status": "auto"
   },
   {
     "idloc": 17998,
     "strid": "InfoWizard_SkPerfMental_NoBonuses",
     "source_sha256": "f5a55938e38a14e8f84f896e4f834a5d227fb52800137c5ea9700349d0c6e9c1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你的预期比赛日状态为负，但本赛季的意志力奖励已用完。",
+    "status": "auto"
   },
   {
     "idloc": 17999,
@@ -42034,22 +42034,22 @@
     "idloc": 18022,
     "strid": "Sk_Descr_Perf_Mental_1",
     "source_sha256": "10fd1b192a9c682c2e6e4028f819c84e0ce391b4fdfadb1794c0622fbd8a814c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "本赛季 2 次奖励。",
+    "status": "auto"
   },
   {
     "idloc": 18023,
     "strid": "Sk_Descr_Perf_Mental_2",
     "source_sha256": "16f92eecbda5596632021ee8c4faaafa7f7dba730f1994e7ff3965b7eb50b1f1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "本赛季 4 次奖励。",
+    "status": "auto"
   },
   {
     "idloc": 18024,
     "strid": "Sk_Descr_Perf_Mental_3",
     "source_sha256": "52552b9920bca31bb77bb6d30b5da62a4e1e7dd267143f9956a89ee62b9d6881",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "本赛季 6 次奖励。",
+    "status": "auto"
   },
   {
     "idloc": 18025,
@@ -42762,8 +42762,8 @@
     "idloc": 18126,
     "strid": "ChooseCharacProgressOrPotentialEvolution",
     "source_sha256": "55a4749b33b4defca354a400766d25a89b9a016c104f086789f5e621b3854c2b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你可以在属性成长或潜力变化之间选择。",
+    "status": "auto"
   },
   {
     "idloc": 18127,
@@ -42783,8 +42783,8 @@
     "idloc": 18129,
     "strid": "ChooseSpecialisation",
     "source_sha256": "9c473283ecd059c45152e28511e5dbf7a7363a41c32717216d9b47bf0da921fb",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你可以选择一项专精。",
+    "status": "auto"
   },
   {
     "idloc": 18130,
@@ -43573,8 +43573,8 @@
     "idloc": 18247,
     "strid": "MailSenderRosterAssistant",
     "source_sha256": "a8439dfb1eb164ac06394ccdc7b11454e08f82625ede595e566a1fbad9704cc7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "assistant@",
+    "status": "auto"
   },
   {
     "idloc": 18248,
@@ -43664,15 +43664,15 @@
     "idloc": 18260,
     "strid": "ReturnPeriodInjury",
     "source_sha256": "e4058858a3b3cca4f4cdef3367ae552cc4f65053ed39659872afa25aaf6e60f6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$PERIOD $MONTH",
+    "status": "auto"
   },
   {
     "idloc": 18261,
     "strid": "ReturnPeriodInjuryWithYear",
     "source_sha256": "6fe60a6ad4b769dfc129b32e1734a895307141fbebf5be36dad2ee71ae7cba74",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$PERIOD $MONTH ($YEAR)",
+    "status": "auto"
   },
   {
     "idloc": 18262,
@@ -43741,15 +43741,15 @@
     "idloc": 18271,
     "strid": "EtapesDebutFin",
     "source_sha256": "0bd7962b14f52332b264945efe4e0d821927156c2afe5ae156053af4892f9fe9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$STAGE ($NUM/$MAX)",
+    "status": "auto"
   },
   {
     "idloc": 18272,
     "strid": "Key_Ctrl",
     "source_sha256": "e2ee2909fe279f5cbcfc09de8e6daf6c238a3af213840182b679ac4997c50eab",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "Ctrl",
+    "status": "auto"
   },
   {
     "idloc": 18273,
@@ -43820,8 +43820,8 @@
     "idloc": 18283,
     "strid": "GameModeAndModName",
     "source_sha256": "043c3ed2a84d93b30933ba6bc5d0591afc007140c5ae7679e5e3b3e006fb909d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$GAMEMODE - $MODNAME",
+    "status": "auto"
   },
   {
     "idloc": 18284,
@@ -43834,8 +43834,8 @@
     "idloc": 18285,
     "strid": "PercentageInterval",
     "source_sha256": "e973768e2cac160b05cd5d3b8ede08d647d5fcf1e4790d46fbc0f7981012972c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$PERCENTAGE1 - $PERCENTAGE2 %",
+    "status": "auto"
   },
   {
     "idloc": 18286,
@@ -43960,8 +43960,8 @@
     "idloc": 18306,
     "strid": "PercentageInterval2",
     "source_sha256": "961353032dd91678c6fb5f4a2a2af9b352be864e20a399b20e3bd3505fa46c4a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$PERCENTAGE1 % - $PERCENTAGE2 %",
+    "status": "auto"
   },
   {
     "idloc": 18307,
@@ -44065,8 +44065,8 @@
     "idloc": 18321,
     "strid": "NewsGS2WildCard",
     "source_sha256": "9a49ae03f7853e0df823dfbcdc6bac0f0bd4164cf92e67dcf218dc40a009b205",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "本赛季，$DIVNAMEGS2 级别的以下车队获得奖励：\n* $TEAM1 在 $DIVNAMEGS1 赛历所有赛事中拥有邀请优先权。\n* $TEAM2 在 $DIVNAMEGS1 赛历所有单日赛中拥有邀请优先权。\n\n$NEXTYEAR 的奖励将根据本赛季末车队排名，分配给 $DIVNAMEGS2 级别前两支车队。",
+    "status": "auto"
   },
   {
     "idloc": 18322,
@@ -44079,8 +44079,8 @@
     "idloc": 18323,
     "strid": "NewsGS2WildCardPlayer",
     "source_sha256": "d1e5991358e03446163df14955d84ab7ee6df379ec091dee2dc4781f4f495742",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "恭喜，你的车队获得了赛季奖励。\n* $TEAM1 在 $DIVNAMEGS1 赛历所有赛事中拥有邀请优先权。\n* $TEAM2 在 $DIVNAMEGS1 赛历所有单日赛中拥有邀请优先权。\n\n$NEXTYEAR 的奖励将根据本赛季末车队排名，分配给 $DIVNAMEGS2 级别前两支车队。",
+    "status": "auto"
   },
   {
     "idloc": 18324,
@@ -44473,8 +44473,8 @@
     "idloc": 18385,
     "strid": "CyclistLastNameFirstName",
     "source_sha256": "137fc6e1380caebc775c7955f6fe9f8d982d31bae3fa2b7ed40cc127bfe38f35",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$LASTNAME $FIRSTNAME",
+    "status": "auto"
   },
   {
     "idloc": 18386,
@@ -44970,8 +44970,8 @@
     "idloc": 18457,
     "strid": "StaffSigned",
     "source_sha256": "847f4e8a5ed9c449c17262209569efb949f20fb8b48703339716e047819a1f96",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$TYPE $NAME",
+    "status": "auto"
   },
   {
     "idloc": 18458,
@@ -45103,8 +45103,8 @@
     "idloc": 18478,
     "strid": "BestResultsCat",
     "source_sha256": "2383e0ae773b9470fa46f7cb95b18455a7788161b1095cf2d774dde88f5f4aba",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$CAT ($NUM)",
+    "status": "auto"
   },
   {
     "idloc": 18479,
@@ -45124,8 +45124,8 @@
     "idloc": 18481,
     "strid": "HoverRankTime",
     "source_sha256": "79b0098797f9a7f2adec36db00928ba13fe58e0e10547019b3b2479cddfe94fe",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$RACENAME : $RANK $TYPE",
+    "status": "auto"
   },
   {
     "idloc": 18482,
@@ -45560,8 +45560,8 @@
     "idloc": 18544,
     "strid": "TutoNew_Career_RidersObjectives_T5",
     "source_sha256": "fcefc2d28350fdb26c5d317ad8a83671734151b83ae38e0376e9d01503cabaf4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§LOC Title Pop Up 5",
+    "status": "preserved"
   },
   {
     "idloc": 18545,
@@ -45840,15 +45840,15 @@
     "idloc": 18585,
     "strid": "ChampionshipCandidateSelectionRow",
     "source_sha256": "88544b0d0304af39ab4faf1ac7bf7b0f32562334059c71bfb7343ea90e531eb9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "- $CITY ($COUNTRY)",
+    "status": "auto"
   },
   {
     "idloc": 18586,
     "strid": "NewsObjectChampionshipCandidateFinalSelection",
     "source_sha256": "d8cedf038306bd68bf2a6bcd00c375ec3a3afa654176aba1fb26881bc90401f5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$CHAMPIONSHIP $YEAR",
+    "status": "auto"
   },
   {
     "idloc": 18587,
@@ -46410,8 +46410,8 @@
     "idloc": 18667,
     "strid": "VariableColonVariable",
     "source_sha256": "143ad72d547604913a9ecd9070a78d25a4b878afa20e55e602f2a2e37dfe3055",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$VALUE1: $VALUE2",
+    "status": "auto"
   },
   {
     "idloc": 18668,
@@ -46599,8 +46599,8 @@
     "idloc": 18698,
     "strid": "CaracUp_NoWorkedSpecialization",
     "source_sha256": "fe007b999e776e91613d2fb16e8831dd2cdee99ba2a6fa47f3384cb825e1c2f2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "没有专精达到足够水平（最低 75%）",
+    "status": "auto"
   },
   {
     "idloc": 18699,
@@ -46858,15 +46858,15 @@
     "idloc": 18737,
     "strid": "LessRight",
     "source_sha256": "b1d2af73fba091da7fbf2b304126b2310de517f439da209606eeed28851e8804",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "< $NUM",
+    "status": "auto"
   },
   {
     "idloc": 18738,
     "strid": "GreaterRight",
     "source_sha256": "ad7c5afdd59a603c6d5029326ea8b45dc87dbbb52b24f802298a23287b680f7e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "> $NUM",
+    "status": "auto"
   },
   {
     "idloc": 18739,
@@ -46907,8 +46907,8 @@
     "idloc": 18744,
     "strid": "ProSeries",
     "source_sha256": "a4e7a8907633d6fbac603371b89e9eac7d9760d135558dfdbdcf593bafa471e5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "Cya 职业系列赛",
+    "status": "auto"
   },
   {
     "idloc": 18745,
@@ -47208,15 +47208,15 @@
     "idloc": 18793,
     "strid": "RaceNameWithDateBeginEnd",
     "source_sha256": "ebff288d623b4f32fc84f67b082c8c0c1b255ba81f6c560e33da4525261bda72",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$RACENAME ($DATEBEGIN - $DATEEND)",
+    "status": "auto"
   },
   {
     "idloc": 18794,
     "strid": "RaceNameWithDate",
     "source_sha256": "5e8f73508d0525ef94467fe65ce25c1fb3844d1e64abb679e7da531ede2a2450",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$RACENAME ($DATEBEGIN)",
+    "status": "auto"
   },
   {
     "idloc": 18796,
@@ -47243,8 +47243,8 @@
     "idloc": 18799,
     "strid": "Preseason_WithValues",
     "source_sha256": "a617ae7f4c563cfd758548d6cfc3840c199f1d9c219567de42f406732d239abd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "$TEXT ($VALUEMIN - $VALUEMAX)",
+    "status": "auto"
   },
   {
     "idloc": 18800,
@@ -47264,8 +47264,8 @@
     "idloc": 18802,
     "strid": "GreaterThanPercentage",
     "source_sha256": "523b6b56198e3e1afe97bb02d5811dab1c47c93ab3d952b1fedeefab18da1cb5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "> $NUMBER %",
+    "status": "auto"
   },
   {
     "idloc": 18803,
@@ -47670,8 +47670,8 @@
     "idloc": 18902,
     "strid": "ZoomTimes",
     "source_sha256": "58efded2fb04776d96bb93806b87cd52a10b030a05336457ee0955151d713173",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "X$NUMBER",
+    "status": "auto"
   },
   {
     "idloc": 18903,
@@ -48006,15 +48006,15 @@
     "idloc": 18951,
     "strid": "TeamObjectives_StrID_descriptionRecord",
     "source_sha256": "05343194fbb2fc6ea5cfe476e83467639ff4f65d084d10dbcfa3ac3dcef584a5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description record",
+    "status": "preserved"
   },
   {
     "idloc": 18952,
     "strid": "TeamObjectives_StrID_descriptionEffectif",
     "source_sha256": "14819e118e5dd14a79b7179967c6513a62106799e66e501057d4b098048cff69",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description effectif",
+    "status": "preserved"
   },
   {
     "idloc": 18953,
@@ -48041,43 +48041,43 @@
     "idloc": 18956,
     "strid": "TeamObjectives_StrID_descriptionVisibility3",
     "source_sha256": "d00401f79b47a40a46f128d7d2da3f8a97a96cafa11571145e1fa2a0ca57ec48",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description visibility 3",
+    "status": "preserved"
   },
   {
     "idloc": 18957,
     "strid": "TeamObjectives_StrID_descriptionVisibility4",
     "source_sha256": "178c73b7a58c94d00930bc7fda6caa44ce901b6b401f2b7c4fe89bbf6baceec4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description visibility 4",
+    "status": "preserved"
   },
   {
     "idloc": 18958,
     "strid": "TeamObjectives_StrID_descriptionVisibility5",
     "source_sha256": "835151fbce7beeb417ef790682f5758025f2cd368d8a84fe6e90e3e8e8c2d426",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description visibility 5",
+    "status": "preserved"
   },
   {
     "idloc": 18959,
     "strid": "TeamObjectives_StrID_descriptionVisibility6",
     "source_sha256": "514a12b73b9f24d511f39c4badcf698dea8579f2f07a5ad1e3a71223cccd51d8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description visibility 6",
+    "status": "preserved"
   },
   {
     "idloc": 18960,
     "strid": "TeamObjectives_StrID_descriptionVisibility7",
     "source_sha256": "50e0c9393fa194a79f02a73fed7d057235b9cdb3cdf9c0684bc11aa57a61f2a5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description visibility 7",
+    "status": "preserved"
   },
   {
     "idloc": 18961,
     "strid": "TeamObjectives_StrID_descriptionVisibility8",
     "source_sha256": "42e8705ecfa4df60835cf897672f0b838c025526159f77b6295413189a43b9d7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§Description visibility 8",
+    "status": "preserved"
   },
   {
     "idloc": 18962,
@@ -48412,8 +48412,8 @@
     "idloc": 19011,
     "strid": "News_SponsorObjectives_CommitObjectives",
     "source_sha256": "58f61c104374871e684f0bb471c2b71c28dc1f6dfa60d3283600f0f948f77a6a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "向赞助商提交比赛目标的截止日期临近。\n目标将于 1 月 9 日自动确认。\n可在此选择：#PAGESPONSOR{$PAGESPONSORNAME}",
+    "status": "auto"
   },
   {
     "idloc": 19015,
@@ -48687,8 +48687,8 @@
     "idloc": 19053,
     "strid": "AbbrevMilliSeconds",
     "source_sha256": "f785c3ce1d580c8f22c1db8a14cf1268e44279ff5d461361dbbfaf19e8b11578",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "毫秒",
+    "status": "auto"
   },
   {
     "idloc": 19054,
@@ -48939,8 +48939,8 @@
     "idloc": 19096,
     "strid": "CopyrightOnboarding",
     "source_sha256": "0a468a3a8283e6410f11bf639a031bbe601df694275c7d643f561f7e4b68d101",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "© 2025 Cyanide SAS, NACON. Published by NACON. Developed by Cyanide SAS. Tour de France, Critérium du Dauphiné, Paris-Nice, Paris-Roubaix, Liège-Bastogne-Liège are registrered trademarks of Société du Tour de France or Performance Sport Organisation. All rights reserved.",
+    "status": "preserved"
   },
   {
     "idloc": 19097,
@@ -49016,8 +49016,8 @@
     "idloc": 19107,
     "strid": "HelpLink",
     "source_sha256": "cc01f880dfeed25447d78561dfec95248ba3eeff2b2892360729d0d31610e806",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "#URL{https://web.cyanide-studio.com/games/cycling/2025/pcm/guide/?_xm=203059.367540523369496590}",
+    "status": "preserved"
   },
   {
     "idloc": 19108,
@@ -49039,8 +49039,8 @@
     "idloc": 19110,
     "strid": "CyanideDB",
     "source_sha256": "fbb772f75c82c890a02c0d01745d722771dae14e4cd7c405a38bc5b1394f8857",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "Pro Cycling Manager 25",
+    "status": "auto"
   },
   {
     "idloc": 19111,
@@ -49246,15 +49246,15 @@
     "idloc": 19143,
     "strid": "url_HelpLink",
     "source_sha256": "09492a2bc09fcbffdd103d684c75e37a285687e898eb560c8f88d71b86db88ae",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "https://web.cyanide-studio.com/games/cycling/2025/pcm/guide/?_xm=203059.367540523369496590",
+    "status": "preserved"
   },
   {
     "idloc": 19144,
     "strid": "url_Nacon",
     "source_sha256": "2751df6083b6f60e312712fef9fc8ac218aa6d6d0ba024e75608f07ac263d1d1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "https://my.nacongaming.com",
+    "status": "preserved"
   },
   {
     "idloc": 19145,
@@ -49365,8 +49365,8 @@
     "idloc": 19160,
     "strid": "MyNacon",
     "source_sha256": "5bad47c37670c849936d4b3fc3c19c108bbcc73eb9f775b02b7bbb487bc527b4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "MyNacon",
+    "status": "auto"
   },
   {
     "idloc": 19161,
@@ -49617,29 +49617,29 @@
     "idloc": 19198,
     "strid": "GamePreferences_CaracProgressSpeed",
     "source_sha256": "8a835d6a94893b72bddab3b68a36480aed2c7f07f021ad5c76f5cb46809b3d08",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§ Speed of characteristic progression",
+    "status": "preserved"
   },
   {
     "idloc": 19199,
     "strid": "GamePreferences_CaracProgressSpeed_Hint",
     "source_sha256": "8535bf08f55260e34c7224a6e999f59c2bc248439247fe33298ad96e5b5c81ad",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§ Riders progress +/- quickly on their characteristics",
+    "status": "preserved"
   },
   {
     "idloc": 19200,
     "strid": "GamePreferences_SponsorVariability",
     "source_sha256": "c13410353796c0bca1f6ccb7c1999f1693baa53beff613165d9fafd219e61831",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§ Sponsor Variability",
+    "status": "preserved"
   },
   {
     "idloc": 19201,
     "strid": "GamePreferences_SponsorVariability_Hint",
     "source_sha256": "3a21d8183e87b6f08edf93a8247798fe13b68d601bcf6bab6039c61021d46cd7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§ Sponsor Variability Hint",
+    "status": "preserved"
   },
   {
     "idloc": 19202,
@@ -50180,8 +50180,8 @@
     "idloc": 19281,
     "strid": "Picture",
     "source_sha256": "34825c360dc9443e37284bc37ca2bc40fd496cd905dbea72e512cef7fed1f4be",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "§§§ Picture",
+    "status": "preserved"
   },
   {
     "idloc": 19282,
@@ -50201,15 +50201,15 @@
     "idloc": 19284,
     "strid": "Modding_SteamAgreementLink",
     "source_sha256": "0cd5717157b052cc3df0033a7052cf9cfdeb39320f5d4e67dbbf447cdedfd566",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "#URL{https://steamcommunity.com/sharedfiles/workshoplegalagreement}",
+    "status": "preserved"
   },
   {
     "idloc": 19285,
     "strid": "Modding_url_SteamAgreementLink",
     "source_sha256": "4def5b29b2d7ce57d2886a5a280315ca2459cd5502a1c92484517addc7ffb52d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "https://steamcommunity.com/sharedfiles/workshoplegalagreement",
+    "status": "preserved"
   },
   {
     "idloc": 19286,
@@ -50392,8 +50392,8 @@
     "idloc": 19313,
     "strid": "Assistant_SponsorsProspecting_AssistantWelcome",
     "source_sha256": "3b1c6385897c0fb43ec80fd36b16f3c15b4e5ee25336a92a96b4f82ca784fe3f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你好，我可以介绍一下这个系统，或简要说明当前情况。",
+    "status": "auto"
   },
   {
     "idloc": 19314,
