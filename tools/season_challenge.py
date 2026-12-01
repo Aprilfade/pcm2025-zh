@@ -229,17 +229,16 @@ def challenge_target(ch, snapshot):
 def progress(ch, m, snap):
     kind = ch["kind"]
     if kind == "delta":
-        # DYN_result_season / ranking are cleared at each season turn, so these
-        # counters are already season-scoped: use the absolute value instead of
-        # a delta from the challenge-creation snapshot.
+        # 从创建挑战时的快照算增量：这样中途生成的挑战不会因为本赛季已有
+        # 成绩而瞬间达成；每赛季计数器本身也会被游戏清零。
         if ch["id"] in ("stage_wins", "stage_wins_mid", "stage_wins_hard"):
-            return m["stage_wins"]
+            return m["stage_wins"] - snap["stage_wins"]
         if ch["id"] == "podiums":
-            return m["podiums"]
+            return m["podiums"] - snap["podiums"]
         if ch["id"] == "race_wins":
-            return m["race_wins"]
+            return m["race_wins"] - snap["race_wins"]
         if ch["id"] == "team_points":
-            return m["team_points"]
+            return m["team_points"] - snap["team_points"]
     if kind == "budget":
         return m["budget"]
     if kind == "rank":
