@@ -50,14 +50,23 @@ CHALLENGES = [
     ("podiums", "easy", "赛季登上领奖台 {target} 次", 10, 300_000, "delta"),
     ("team_points", "easy", "车队赛季积分增加 {target}", 3000, 300_000, "delta"),
     ("budget_floor", "easy", "赛季末预算不低于 {target:,} EUR", None, 300_000, "budget"),
+    ("race_wins_e", "easy", "赢得 {target} 场总冠军/单日赛冠军", 1, 300_000, "delta"),
+    ("podiums_e2", "easy", "赛季登上领奖台 {target} 次", 6, 300_000, "delta"),
     ("stage_wins_mid", "medium", "赛季赢得 {target} 个赛段", 8, 1_000_000, "delta"),
-    ("race_wins", "medium", "赢得 {target} 个总冠军/单日赛冠军", 1, 1_000_000, "delta"),
+    ("race_wins", "medium", "赢得 {target} 个总冠军/单日赛冠军", 2, 1_000_000, "delta"),
+    ("podiums_mid", "medium", "赛季登上领奖台 {target} 次", 20, 1_000_000, "delta"),
+    ("team_points_mid", "medium", "车队赛季积分增加 {target}", 6000, 1_000_000, "delta"),
     ("rider_rank_50", "medium", "队内车手进入世界排名前 50", None, 1_000_000, "rank"),
     ("team_rank_10", "medium", "车队世界排名进入前 10", None, 1_000_000, "team_rank"),
+    ("budget_plus", "medium", "赛季末预算不低于 {target:,} EUR", None, 1_000_000, "budget"),
     ("stage_wins_hard", "hard", "赛季赢得 {target} 个赛段", 15, 2_000_000, "delta"),
+    ("race_wins_hard", "hard", "赢得 {target} 个总冠军/单日赛冠军", 4, 2_000_000, "delta"),
+    ("podiums_hard", "hard", "赛季登上领奖台 {target} 次", 35, 2_000_000, "delta"),
     ("rider_rank_10", "hard", "队内车手进入世界排名前 10", None, 2_000_000, "rank"),
     ("team_rank_1", "hard", "车队世界排名保持第 1", None, 2_000_000, "team_rank"),
     ("young_growth", "hard", "一名 23 岁以下车手能力提升 {target}", 3, 2_000_000, "growth"),
+    ("young_growth_e", "easy", "一名 23 岁以下车手能力提升 {target}", 1, 300_000, "growth"),
+    ("young_growth_m", "medium", "一名 23 岁以下车手能力提升 {target}", 2, 1_000_000, "growth"),
 ]
 TARGETS = {
     "rider_rank_50": 50, "rider_rank_10": 10, "team_rank_10": 10, "team_rank_1": 1,
@@ -256,25 +265,71 @@ def state_path(save, season):
     return STATE_DIR / f"{save.stem}-{season}.json"
 
 
-def pick_challenges(factor):
+METRIC_OF = {
+    "stage_wins": "stage_wins", "stage_wins_mid": "stage_wins", "stage_wins_hard": "stage_wins",
+    "podiums": "podiums", "podiums_e2": "podiums", "podiums_mid": "podiums", "podiums_hard": "podiums",
+    "race_wins": "race_wins", "race_wins_e": "race_wins", "race_wins_hard": "race_wins",
+    "team_points": "team_points", "team_points_mid": "team_points",
+}
+
+
+def season_factor(m):
+    return min(1.0, max(1, 13 - m["month"]) / 12.0)
+
+
+def make_challenge(template, m, factor, seq):
+    cid, tier, label, base, reward, kind = template
+    ch = dict(id=f"{cid}#{seq}", template=cid, tier=tier, kind=kind,
+              reward=reward, label=label)
+    if kind == "delta":
+        metric = METRIC_OF.get(cid, "stage_wins")
+        ch["target"] = max(1, round(base * factor))
+        ch["base_value"] = m[metric]
+        ch["metric"] = metric
+        ch["label"] = label.format(target=ch["target"])
+    elif kind == "growth":
+        ch["target"] = max(1, round(base * factor))
+        ch["label"] = label.format(target=ch["target"])
+        ch["base_riders"] = {rid: ab for rid, (age, ab, _n) in m["riders"].items() if age <= 23}
+    elif kind == "budget":
+        ch["target"] = int(max(3_000_000, m["budget"] + round(3_000_000 * factor)))
+        ch["label"] = label.format(target=ch["target"])
+    else:  # rank / team_rank
+        ch["target"] = TARGETS.get(cid, 10)
+        ch["label"] = label
+    return ch
+
+
+def pick_challenges(m, factor):
     rng = random.Random()
     chosen = []
+    seq = 0
     for tier in ("easy", "medium", "hard"):
         pool = [c for c in CHALLENGES if c[1] == tier]
-        cid, _tier, label, base, reward, kind = rng.choice(pool)
-        if kind in ("delta", "growth") and base is not None:
-            base = max(1, round(base * factor))
-        chosen.append(dict(id=cid, tier=tier, kind=kind, reward=reward,
-                           label=label.format(target=base if base is not None else 0),
-                           base=base))
+        tpl = rng.choice(pool)
+        seq += 1
+        chosen.append(make_challenge(tpl, m, factor, seq))
     return chosen
 
 
+def next_challenge(state, m):
+    """Pick a fresh task not used in the current challenge list."""
+    used = {ch.get("template") for ch in state["challenges"]}
+    pool = [c for c in CHALLENGES if c[0] not in used]
+    if not pool:
+        pool = CHALLENGES
+    tpl = random.choice(pool)
+    seq = max(int(ch["id"].split("#")[-1]) for ch in state["challenges"]) + 1 if state["challenges"] else 1
+    return make_challenge(tpl, m, season_factor(m), seq)
+
+
 def challenge_target(ch, snapshot):
+    if "target" in ch:
+        return ch["target"]
     kind = ch["kind"]
     if kind in ("delta", "growth"):
         return ch["base"]
-    target = TARGETS.get(ch["id"])
+    target = TARGETS.get(ch.get("template") or ch["id"])
     if target is None:
         target = ch.get("base") or 0
     return target
@@ -283,16 +338,11 @@ def challenge_target(ch, snapshot):
 def progress(ch, m, snap):
     kind = ch["kind"]
     if kind == "delta":
-        # 从创建挑战时的快照算增量：这样中途生成的挑战不会因为本赛季已有
-        # 成绩而瞬间达成；每赛季计数器本身也会被游戏清零。
-        if ch["id"] in ("stage_wins", "stage_wins_mid", "stage_wins_hard"):
-            return m["stage_wins"] - snap["stage_wins"]
-        if ch["id"] == "podiums":
-            return m["podiums"] - snap["podiums"]
-        if ch["id"] == "race_wins":
-            return m["race_wins"] - snap["race_wins"]
-        if ch["id"] == "team_points":
-            return m["team_points"] - snap["team_points"]
+        metric = ch.get("metric") or METRIC_OF.get(ch.get("template") or ch["id"], "stage_wins")
+        base = ch.get("base_value")
+        if base is None:
+            base = snap.get(metric, 0)
+        return m[metric] - base
     if kind == "budget":
         return m["budget"]
     if kind == "rank":
@@ -300,11 +350,13 @@ def progress(ch, m, snap):
     if kind == "team_rank":
         return m["team_rank"]
     if kind == "growth":
+        baseline = ch.get("base_riders")
+        if baseline is None:
+            baseline = {rid: v[1] for rid, v in snap.get("riders", {}).items() if v[0] <= 23}
         gained = 0.0
         for rid, (age, ability, _name) in m["riders"].items():
-            if age <= 23 and rid in snap["riders"]:
-                old = snap["riders"][rid][1]
-                gained = max(gained, ability - old)
+            if age <= 23 and rid in baseline:
+                gained = max(gained, ability - baseline[rid])
         return gained
     return 0
 
@@ -312,9 +364,7 @@ def progress(ch, m, snap):
 def achieved(ch, value):
     kind = ch["kind"]
     target = challenge_target(ch, None)
-    if kind in ("delta", "growth"):
-        return value >= target
-    if kind == "budget":
+    if kind in ("delta", "growth", "budget"):
         return value >= target
     if kind in ("rank", "team_rank"):
         return value <= target
@@ -329,14 +379,8 @@ def fmt_value(ch, value):
 
 def build_state(m, save_name):
     """Create the challenge state dict for one season (no file writes)."""
-    months_left = max(1, 13 - m["month"])
-    factor = min(1.0, months_left / 12.0)
-    challenges = pick_challenges(factor)
-    budget_target = int(max(5_000_000, m["budget"] + 3_000_000))
-    for ch in challenges:
-        if ch["kind"] == "budget":
-            ch["base"] = budget_target
-            ch["label"] = f"赛季末预算不低于 {budget_target:,} EUR"
+    factor = season_factor(m)
+    challenges = pick_challenges(m, factor)
     snap = {k: v for k, v in m.items() if k != "riders"}
     snap["riders"] = {rid: (age, ability, name) for rid, (age, ability, name) in m["riders"].items()}
     return dict(save=save_name, season=m["season"], date=m["date"],
@@ -471,8 +515,8 @@ CUMULATIVE_KINDS = {"delta", "growth"}
 
 
 def is_season_end(m):
-    """12 月 / 跨年时视为赛季结束，排名类挑战此时才允许结算。"""
-    return m["month"] >= 12 or m["month"] <= 1
+    """12 月是赛季末，排名/预算类挑战此时结算。"""
+    return m["month"] >= 12
 
 
 def settle_with_metrics(save, data, state, m, news=True):
@@ -675,7 +719,7 @@ def cmd_auto(cloud_dir):
         paid = set(st.get("paid", []))
         season_end = is_season_end(mm)
         newly = []
-        for ch in st["challenges"]:
+        for idx, ch in enumerate(st["challenges"]):
             key = ch.get("id") or ch.get("label")
             if key in paid:
                 continue
@@ -684,14 +728,21 @@ def cmd_auto(cloud_dir):
                 continue
             if ch["kind"] in RANK_KINDS and not season_end:
                 continue
-            newly.append((ch, value, key))
+            newly.append((idx, ch, value, key))
         if newly:
-            reward = sum(ch["reward"] for ch, _v, _k in newly)
-            st.setdefault("paid", []).extend(k for _c, _v, k in newly)
+            reward = sum(ch["reward"] for _i, ch, _v, _k in newly)
+            st.setdefault("paid", []).extend(k for _i, _c, _v, k in newly)
+            # 完成后自动换新任务（赛季末不再换）
+            if not season_end:
+                for idx, _ch, _v, _k in newly:
+                    try:
+                        st["challenges"][idx] = next_challenge(st, mm)
+                    except Exception:
+                        pass
             st["paid_total"] = st.get("paid_total", 0) + reward
             total_sum += reward
             lines = [f"赛季挑战达成奖励（{st['season']} 赛季）："]
-            for ch, value, _k in newly:
+            for _i, ch, value, _k in newly:
                 lines.append(f"达成 {ch['label']}（当前 {fmt_value(ch, value)}） +{ch['reward']:,} EUR")
             lines.append("")
             lines.append(f"本次入账 {'+' if reward > 0 else ''}{reward:,} EUR，已计入车队预算。")
@@ -707,7 +758,8 @@ def cmd_auto(cloud_dir):
         set_team_budget(data, team_id, max(0, m["budget"] + total_sum))
         add_finance_income(data, m["date"], total_sum, "赛季挑战奖励")
         adjust_balance(data, total_sum)
-        # 邮件注入格式有问题会让游戏卡在时间推进，先关闭邮件通知
+        for date, text in msgs:
+            inject_news(data, "board@team.com", date, make_safe(text))
         backup = save_with_backup(save, data)
         print(f"{save.name}: 本次结算 {'+' if total_sum > 0 else ''}{total_sum:,} EUR")
         print(f"预算: {m['budget']:,} -> {max(0, m['budget'] + total_sum):,} EUR（备份 {backup.name}）")
