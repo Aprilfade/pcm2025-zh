@@ -33,7 +33,9 @@ $form.Controls.Add($body)
 
 function Update-Panel {
     try {
-        $raw = & $Python $tool panel 2>$null | Out-String
+        $jsonFile = Join-Path $env:TEMP "pcm25_panel.json"
+        & $Python $tool panel 2>$null | Out-File -FilePath $jsonFile -Encoding utf8
+        $raw = [IO.File]::ReadAllText($jsonFile, [Text.Encoding]::UTF8)
         $st = $raw | ConvertFrom-Json
     } catch {
         $title.Text = "赛季挑战（等待存档）"
