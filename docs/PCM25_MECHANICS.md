@@ -1,0 +1,65 @@
+# PCM2025 新机制（DLL 补丁 + 工具）
+
+本项目在汉化之外新增三个机制，全部基于 PCM25 逆向（PDB 符号可用）与存档数据库编辑。
+游戏版本基本不再更新，因此 DLL 补丁可长期使用。
+
+## ① 合同年限自由化
+
+**原版行为**：职业车手（Pro Cyclist）新签/转会后合同固定 1 年——`OfficializeProcyclistTransfer`
+里结束年写死为 `当前年 + 1`；`ComputeContractLength` 里职业车手长度写死为 1。
+
+**补丁**：`tools/pcm2025_dllpatch.py --contract-years N`（N=1..8，默认构建用 5）
+- `0x280185`：`lea eax,[r12+1]` → `lea eax,[r12+N]`（真正的玩家合同结束年）
+- `0x27C5F8`：`mov eax,1` → `mov eax,N`（ComputeContractLength 中的职业车手分支）
+
+验证：安装后的 `GameCyclingDLL_Master.dll` 中 `lea [r12+5]` 恰好出现 1 次。
+
+## ② 赛季挑战 / 奖金
+
+工具：`tools/season_challenge.py`（从 PCM2026 汉化项目移植并适配 PCM25）
+
+```powershell
+python tools/season_challenge.py init --save <Career_N.cdb>      # 生成挑战 + 中文通知
+python tools/season_challenge.py status --save <Career_N.cdb>    # 查看进度
+python tools/season_challenge.py snapshot --file <周备份.cdb>     # 记录进度
+python tools/season_challenge.py auto --cloud <存档目录>          # 退出游戏后自动结算
+```
+
+- 挑战难度/目标/奖金按存档日期折算剩余赛季
+- 结算时写入预算（DYN_team.value_i_budget）并注入中文收件箱通知
+- 通知使用 LOC 16927（通知）+ 10278（`$CUSTOMNEWS`）+ `DYN_news_tag` 的 `CUSTOMNEWS` 标签
+- PCM25 的 `DYN_news` 列名为 `fkIDformatedObject` / `fkIDformated_string`（与 PCM26 不同，已适配）
+
+已验证：init → snapshot → auto 全流程在 PCM25 存档副本上跑通（2038 赛季结算 +2,300,000 EUR）。
+
+## ③ 国家队 / 世锦赛规则
+
+### 3.1 中国 WC 名额（世界库）
+
+`tools/patch_china_slots.py`：把 `STA_country` 里 China 的
+`gene_i_num_cyclist_WC=8`、`gene_i_num_cyclist_WC_ITT=2`。
+已应用到 PCM25 的 3 个世界库（2 个创意工坊数据包 + `Mod\Default`），自动备份
+`OfficialRelease.cdb.bak-nt-*`。效果：**新生涯**会生成中国国家队并参加世锦赛。
+
+### 3.2 职业车手国家队邀请（存档）
+
+规则（PCM26 已验证）：每年 1 月 30 日的国家队邀请 = **队内能力最高车手所属国家**。
+
+`tools/set_national_invite.py --save <ProCyclist_N.cdb> --country China`
+把队内最强车手的 `fkIDregion` 改到中国（region 2501，country 25），下次邀请即中国国家队。
+
+已在 ProCyclist_1 副本上验证：Liu SKY（id 3688）region → 2501（China）。
+
+## 测试加速工具
+
+- `tools/save_backup.py`：备份/列出/一键还原 Career_* 与 ProCyclist_* 存档（含 cdb/cdi/bkp）
+- `tools/set_contract_years.py`：查看/直接修改车手合同结束年（应急/测试）
+- `启动游戏-自动挑战.cmd`：退出游戏后自动结算赛季挑战
+
+## 状态
+
+| 机制 | 状态 |
+|---|---|
+| ① 合同年限 | 补丁已装（当前年+5），待游戏内新签合同确认 |
+| ② 赛季挑战/奖金 | 工具层全流程验证通过，待游戏内确认通知显示 |
+| ③ 国家队/世锦赛 | 中国名额已入 3 个世界库；邀请工具已验证，待应用到真实存档 |
