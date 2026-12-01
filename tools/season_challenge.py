@@ -278,7 +278,7 @@ def build_state(m, save_name):
     months_left = max(1, 13 - m["month"])
     factor = min(1.0, months_left / 12.0)
     challenges = pick_challenges(factor)
-    budget_target = int(max(5_000_000, m["budget"]))
+    budget_target = int(max(5_000_000, m["budget"] + 3_000_000))
     for ch in challenges:
         if ch["kind"] == "budget":
             ch["base"] = budget_target
