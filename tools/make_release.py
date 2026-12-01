@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAYLOAD = ROOT / "build" / "payload"
-VERSION = "v0.1.0-preview"
+VERSION = "v0.2.0-preview"
 OUT = ROOT / "dist" / f"PCM25-ZH-{VERSION}.zip"
 
 
@@ -20,11 +20,20 @@ def main():
     (PAYLOAD / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     OUT.parent.mkdir(exist_ok=True)
     files = [dll, pak, PAYLOAD / "manifest.json", ROOT / "Install.ps1",
-             ROOT / "安装汉化.cmd", ROOT / "卸载汉化.cmd", ROOT / "使用说明.txt"]
+             ROOT / "安装汉化.cmd", ROOT / "卸载汉化.cmd", ROOT / "使用说明.txt",
+             ROOT / "启动游戏-自动挑战.cmd",
+             ROOT / "docs/PCM25_MECHANICS.md"]
+    tools = ["save_backup.py", "set_contract_years.py", "season_challenge.py",
+             "news_inject.py", "append_row.py", "basedb.py", "patch_china_slots.py",
+             "set_national_invite.py", "auto_play.ps1", "cdb.py", "extract.py",
+             "rewrite_riders.py"]
+    tool_files = [ROOT / "tools" / t for t in tools if (ROOT / "tools" / t).is_file()]
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as z:
         for f in files:
             arc = "payload/" + f.name if f.parent == PAYLOAD else f.name
             z.write(f, arc)
+        for f in tool_files:
+            z.write(f, "tools/" + f.name)
     print(f"release: {OUT}  {OUT.stat().st_size/1024/1024:.1f} MB")
     print("sha256:", sha(OUT))
 
