@@ -412,14 +412,28 @@ def cmd_panel(save, out_path=None):
         print(text)
 
 
+RANK_KINDS = {"rank", "team_rank", "budget"}
+CUMULATIVE_KINDS = {"delta", "growth"}
+
+
+def is_season_end(m):
+    """12 月 / 跨年时视为赛季结束，排名类挑战此时才允许结算。"""
+    return m["month"] >= 12 or m["month"] <= 1
+
+
 def settle_with_metrics(save, data, state, m, news=True):
     """Apply rewards and, when possible, the inbox message. Mutates data."""
     total = 0
     results = []
     lines = []
+    season_end = is_season_end(m)
     for ch in state["challenges"]:
         value = progress(ch, m, state["snapshot"])
         ok = achieved(ch, value)
+        if ok and ch["kind"] in RANK_KINDS and not season_end:
+            # 排名/预算类：等赛季末再结算，先记录进度
+            ok = False
+            results.append((ch, value, False, "赛季末结算"))
         if ok:
             total += ch["reward"]
         results.append((ch, ok, value))
