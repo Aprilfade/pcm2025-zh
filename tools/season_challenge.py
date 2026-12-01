@@ -706,6 +706,12 @@ def cmd_auto(cloud_dir):
             continue
         if st.get("settled"):
             continue
+        # 存档被游戏覆盖（状态日期领先于存档）时，任务链与存档不一致，重建
+        if st.get("date", 0) > m["date"]:
+            fresh = build_state(m, str(save))
+            path.write_text(json.dumps(fresh, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"{save.name}: 存档被游戏覆盖，已按当前存档重建任务链")
+            continue
         team_id = team_id if team_id is not None else st["team_id"]
         if st["season"] < m["season"]:
             lp = st.get("last_progress")

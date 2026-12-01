@@ -82,6 +82,7 @@ def main():
             if ("DisplayPage: Page_Home(1) [from: Page_Principale(7)]" in chunk
                     or "DisplayPage: Page_Principale(7) [from: Page_ConnexionReseau(11)]" in chunk):
                 log("检测到回到主菜单，开始结算存档...")
+                time.sleep(5)   # 等游戏把存档写完
                 try:
                     import io
                     from contextlib import redirect_stdout
@@ -89,6 +90,14 @@ def main():
                     with redirect_stdout(buf):
                         sc.cmd_auto(args.cloud)
                     out = buf.getvalue()
+                    retry = 0
+                    while "Permission denied" in out and retry < 3:
+                        time.sleep(2)
+                        buf = io.StringIO()
+                        with redirect_stdout(buf):
+                            sc.cmd_auto(args.cloud)
+                        out = buf.getvalue()
+                        retry += 1
                     for line in out.splitlines():
                         log(line)
                     amount = None
