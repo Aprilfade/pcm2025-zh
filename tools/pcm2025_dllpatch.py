@@ -40,7 +40,26 @@ def asm(src):
     return bytes(encoding)
 
 
-def build_decoder():
+
+def fix_external_jumps(blob, blob_rva, external_target, expected=1):
+    """keystone resolves numeric jump targets relative to address 0; rewrite the
+    displacement so the jump lands on the real (external) target."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    out = bytearray(blob)
+    found = 0
+    for ins in md.disasm(bytes(blob), 0):
+        if ins.mnemonic == "jmp" and ins.op_str.startswith("0x") and ins.size == 5:
+            rel_pos = ins.address + 1
+            target = blob_rva + ins.address + 5 + struct.unpack_from("<i", out, rel_pos)[0]
+            if not (blob_rva <= target < blob_rva + len(blob)):
+                struct.pack_into("<i", out, rel_pos, external_target - (blob_rva + ins.address + 5))
+                found += 1
+    assert found == expected, (found, expected)
+    return bytes(out)
+
+
+def build_decoder(rva):
     src = f"""
         lea rax, [rsp+0xa0]
         cmp rsi, 0xf
@@ -87,14 +106,15 @@ def build_decoder():
     table:
     """
     code = asm(src)
+    code = fix_external_jumps(code, rva, TAIL)
     # keystone resolves "table" to the label offset; the label is the last byte
     # position, so the table must start exactly at the end of this blob.
     code += b"\x90" * ((4 - len(code) % 4) % 4)
     return code
 
 
-def build_advance():
-    return asm(f"""
+def build_advance(rva):
+    code = asm(f"""
         cmp edx, 0x100
         jb original
         cmp edx, dword ptr [rcx+0x155c]
@@ -112,6 +132,7 @@ def build_advance():
     original:
         jmp {ADVANCE_RET:#x}
     """)
+    return fix_external_jumps(code, rva, ADVANCE_RET)
 
 
 def main():
@@ -148,7 +169,7 @@ def main():
     base = align(max(va + max(vs, rs) for vs, va, rs, ro in sections), sa)
     raw = align(len(data), fa)
 
-    decoder = build_decoder()
+    decoder = build_decoder(base)
     table = bytearray(0x10000 * 4)
     entries = 0
     for ch, pos in glyph.items():
@@ -160,7 +181,7 @@ def main():
             struct.pack_into("<I", table, (((enc[0] << 8) | enc[1])) * 4, pos)
             entries += 1
     decoder += bytes(table)
-    advance = build_advance()
+    advance = build_advance(base + align(len(decoder), 16))
 
     # fix the placeholder byte of the table label: keystone made the lea point at
     # table label (end of pre-padding blob). Because we appended the table right

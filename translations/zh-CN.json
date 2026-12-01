@@ -8600,8 +8600,8 @@
     "idloc": 1566,
     "strid": "News_ProCyclist_ContractRefused",
     "source_sha256": "4940ae2f2c19c9c7b2f6e4dafebd75e6565b5540ce04467f53f9a84df42d5cd5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "我们研究了你 $NUMYEARS 年、月薪 $SALARY€ 的合同要求。这远高于我们的预期，因此我们决定不再谈判，另找要价更合理的车手！",
+    "status": "auto"
   },
   {
     "idloc": 1567,
@@ -8621,15 +8621,15 @@
     "idloc": 1569,
     "strid": "NewsObject_ProCyclist_TeamDeadline",
     "source_sha256": "9ee7e2a3644d0c087c14e9f252247351ad6a144844fa11052f53c13b99f0d738",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "与 $TEAMNAME 签约的最后一天",
+    "status": "auto"
   },
   {
     "idloc": 1570,
     "strid": "News_ProCyclist_TeamDeadline",
     "source_sha256": "4435093d3859195c91d7977a6d45626375f7ae49521c445d32c37582bbbd267d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "今天是你决定是否加入我们 $NEXTYEAR 车队的最后期限。若无回复，我们将视为谈判结束。\n\n请前往 #PAGEPROCYCLISTCONTRACT{$PAGEPROCYCLISTCONTRACTNAME} 页面完成签约。",
+    "status": "auto"
   },
   {
     "idloc": 1571,
@@ -8663,22 +8663,22 @@
     "idloc": 1576,
     "strid": "MaxPlayers",
     "source_sha256": "52d1678d8110599be82e35b70653c177ca09f6638b688ff3fe5884091dde0eef",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "最大玩家数",
+    "status": "auto"
   },
   {
     "idloc": 1578,
     "strid": "OfficialNationality",
     "source_sha256": "bd8c26e1457354b4ba052edca6c8e7d5a8cf56c6484f774bbca17bfabea330a3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "国籍（显示）",
+    "status": "auto"
   },
   {
     "idloc": 1579,
     "strid": "RealNationality",
     "source_sha256": "f22764aa9cda904dcf47088d7ac85b511fee4bafe1cf42a3c71dcd6f2badb8a4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "国籍（真实）",
+    "status": "auto"
   },
   {
     "idloc": 1580,
@@ -8698,29 +8698,29 @@
     "idloc": 1582,
     "strid": "TrainingPlanChoice",
     "source_sha256": "e0fe36788e0c61f908b4df8629f76022d92dce4ef3b265f616ac1d47c1fba86f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "训练方向选择",
+    "status": "auto"
   },
   {
     "idloc": 1583,
     "strid": "TrainingPlanDesc",
     "source_sha256": "6069a44fe9b64230c94c93402d5fae4824d5d79376d2163ce4b8fc594bbc3b70",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "选择训练方向可以引导车手随时间的成长方向。",
+    "status": "auto"
   },
   {
     "idloc": 1584,
     "strid": "TrainingPlanIntendedImpact",
     "source_sha256": "5031e75bdc3dc129a187c14c86c5c3b596cdd2f40bf86c4ffeb45af5d3b3e84a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "预期效果",
+    "status": "auto"
   },
   {
     "idloc": 1587,
     "strid": "CanceledTestStage",
     "source_sha256": "dd845209867cb0ed019e15332c7d2d19734fdbb616005579fa2de40aa3b99734",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "人才选拔活动已取消。",
+    "status": "auto"
   },
   {
     "idloc": 1589,
@@ -8740,15 +8740,15 @@
     "idloc": 1591,
     "strid": "",
     "source_sha256": "63b17becd812dfd30d41d2df47d80377833bcd3216ba9dbcefc637506f2356e2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已邀请",
+    "status": "auto"
   },
   {
     "idloc": 1592,
     "strid": "",
     "source_sha256": "a00fb0c50741f81bb51d35b4475a4357f8039aabd896a21036bc516839401595",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已接受",
+    "status": "auto"
   },
   {
     "idloc": 1593,
@@ -8761,8 +8761,8 @@
     "idloc": 1595,
     "strid": "",
     "source_sha256": "eeab9cd4421baebf0594d54cf60b76f4521b2a1021795bc4ad8f09e29c2bae9a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已确认",
+    "status": "auto"
   },
   {
     "idloc": 1596,
@@ -8796,22 +8796,22 @@
     "idloc": 1600,
     "strid": "GENERAL_MANAGER",
     "source_sha256": "ce8b7dc6dc1fea1ccdd79a01850069caa9895340e329d36cc1b99d39db9858ec",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "总经理",
+    "status": "auto"
   },
   {
     "idloc": 1601,
     "strid": "TEAM_MANAGER",
     "source_sha256": "f9af4c2957735192479bdc9ac01c01fc61c7a743f4d62cdda8718ce74ff71ee2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车队经理",
+    "status": "auto"
   },
   {
     "idloc": 1602,
     "strid": "ASS_TEAM_MANAGER",
     "source_sha256": "f6ed5274bd4764989423d829096ec18f18277d9811bc54d84f35030c22247919",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "助理车队经理",
+    "status": "auto"
   },
   {
     "idloc": 1603,
@@ -8854,8 +8854,8 @@
     "idloc": 1618,
     "strid": "ReportDate",
     "source_sha256": "9deadadee01cde51b7b595992e919d3656f853e60c3496bc2f95f27bccefa93d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "报告日期",
+    "status": "auto"
   },
   {
     "idloc": 1619,
@@ -8875,22 +8875,22 @@
     "idloc": 1625,
     "strid": "Eligibilite",
     "source_sha256": "1889cf7628004753b631f31cd752a9feb13732d5b9ee834ff252e42cfc35cc0a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "合格",
+    "status": "auto"
   },
   {
     "idloc": 1626,
     "strid": "Eligibilite_Hint",
     "source_sha256": "eb1ceb87ec289f7fc7d8acd6114d2fa0ccb6803472aa9f9386b11909ee392ec6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "参加人才选拔活动或近距离观察的资格",
+    "status": "auto"
   },
   {
     "idloc": 1627,
     "strid": "Compete",
     "source_sha256": "ca2db1a646923233abea3bcc0820803f9f2fc13fa0ff95ff9d37606aa7c6aec6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "参赛",
+    "status": "auto"
   },
   {
     "idloc": 1636,
@@ -8903,22 +8903,22 @@
     "idloc": 1637,
     "strid": "NotifyWrongCustomStage",
     "source_sha256": "751ab551b0ccebc7a9326c99bf2faf04752a2f17e9f5e6cad5c5b54bd2cbfb63",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "玩家 $USERNAME 的主办赛段 $STAGENAME 与你不同，请确保你们的 mod 赛段一致。",
+    "status": "auto"
   },
   {
     "idloc": 1638,
     "strid": "AutoRecruit",
     "source_sha256": "3a68f4ba234393a19bb9144fc10a5305795706e2ab5ca373f36da8b4a547a85f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "自动招募",
+    "status": "auto"
   },
   {
     "idloc": 1639,
     "strid": "RecruitZone",
     "source_sha256": "bfd3237f68536338f7658eb02729eb4658451b5d2179a2f2d297045c372d64ea",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "招募区域",
+    "status": "auto"
   },
   {
     "idloc": 1640,
@@ -8938,8 +8938,8 @@
     "idloc": 1642,
     "strid": "TRPreference",
     "source_sha256": "f3118ec02b95c48dd19d86fca16646d339fcbb7e5a381748ea34b4b688cad720",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "偏好车手类型",
+    "status": "auto"
   },
   {
     "idloc": 1643,
@@ -8959,15 +8959,15 @@
     "idloc": 1645,
     "strid": "WarningU23Team",
     "source_sha256": "90fe803cb706938336c1112ed55f487f5ef6d9e7045451eac414cc1f303f1ed8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "只能在 11 月至次年 2 月（含）之间创建发展车队",
+    "status": "auto"
   },
   {
     "idloc": 1646,
     "strid": "CreateDevTeam",
     "source_sha256": "72c5fc19f5c69426e866a00504bc1757f60e9e1d2372e7c87709127c4fc6ea18",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "创建发展车队",
+    "status": "auto"
   },
   {
     "idloc": 1647,
@@ -9008,57 +9008,57 @@
     "idloc": 1652,
     "strid": "SignForMainTeam",
     "source_sha256": "1041c6b6c5ba6be797e9ce7f557c165dff90bbdced6d23e4b9eefccb1b63b154",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "主队合同",
+    "status": "auto"
   },
   {
     "idloc": 1653,
     "strid": "SignStagiaire",
     "source_sha256": "1949fc4481a905c73a60b04fc47d9e0eb9e1ba28098ca91dc8955d8b83b768a8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "自 8 月起生效的合同（新秀实习）",
+    "status": "auto"
   },
   {
     "idloc": 1654,
     "strid": "SignForDevTeam",
     "source_sha256": "4044f63da772ac3ce1def689d9761ee31c7cb674eae940b364fb0145649926fa",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "发展车队合同",
+    "status": "auto"
   },
   {
     "idloc": 1655,
     "strid": "News_Object_DevTeamGameOver",
     "source_sha256": "5d2b1ed94c58b12d7367f619fb530efeb396528fc05b56eafa90907408ef5bd7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "发展车队解散",
+    "status": "auto"
   },
   {
     "idloc": 1656,
     "strid": "News_Object_DevTeam_Reminder",
     "source_sha256": "1966c8c4fd6dd987e71d48b3fc8bcd50f0eea115ec00efabc5876324374897f8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "发展车队招募汇总",
+    "status": "auto"
   },
   {
     "idloc": 1657,
     "strid": "News_DevTeamGameOver_Conti",
     "source_sha256": "39965252e841d9f5a382a6b6fb212424d1ea1a51472490ea0133541d3e7181a2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "鉴于你车队当前排名，下赛季将降入大陆级别。该级别不允许拥有发展车队，因此我们立即解散了该车队。",
+    "status": "auto"
   },
   {
     "idloc": 1658,
     "strid": "News_DevTeamGameOver_Solde",
     "source_sha256": "361bdb910fa521d92742a389b188e25129e038ebf0325e536bb23eedd3026c4a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "鉴于车队当前财务状况，你已无法承担发展车队费用，因此我们立即解散了该车队。",
+    "status": "auto"
   },
   {
     "idloc": 1659,
     "strid": "News_DevTeam_Reminder",
     "source_sha256": "6f55701e7fa19b836a7eb4840e6e4fc9e361243318edcb4a53413986ef4c607f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "是时候考虑下赛季了！\n我们想了解你是否愿意继续投资发展车队。\n\n若继续，几天后将有新一批年轻车手加入。招募将依据 #PAGEFORMATION{$PAGEFORMATIONAME} 页面选择的偏好，并考虑你已招募的车手。",
+    "status": "auto"
   },
   {
     "idloc": 1660,
@@ -9092,29 +9092,29 @@
     "idloc": 1664,
     "strid": "ProcyclistPass_1",
     "source_sha256": "1fc5e30a4543b24ed42b9c88f9343b9ed5c8be6dd69f8e9686feeb167b68fb50",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得你的第一场比赛",
+    "status": "auto"
   },
   {
     "idloc": 1665,
     "strid": "ProcyclistPass_2",
     "source_sha256": "2d1b468f88b76878085fe58c54da7c21e4a956e1d165987ff730cb73944ab555",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得一场职业级别比赛或特色领骑衫",
+    "status": "auto"
   },
   {
     "idloc": 1666,
     "strid": "ProcyclistPass_3",
     "source_sha256": "6f9053b83fa38fa3b0b8ddf0342bb8ec0bd09265432893f445fe7bde5bd70667",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在世界巡回赛：进入前 5；赢得特色领骑衫或一个赛段",
+    "status": "auto"
   },
   {
     "idloc": 1667,
     "strid": "ProcyclistPass_4",
     "source_sha256": "1fd74ae0151a21035765ae812735ca643ae054776b2ecba0a486bc72864de9a2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在重要古典赛或大环赛进入前 5；赢得大环赛赛段或特色领骑衫",
+    "status": "auto"
   },
   {
     "idloc": 1668,
@@ -9134,8 +9134,8 @@
     "idloc": 1670,
     "strid": "Body_UnlockPass",
     "source_sha256": "4428dc2dad60b93ade1caad93f3a658d026b2635e2acdc94ec45deafa756dcb6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "恭喜！你在车队发展上又迈过了一个里程碑。现在你可以参加 $PASS 级别赛事。\n\n如果你的车队已注册，现在可以修改赛程并申请参加以下赛事：",
+    "status": "auto"
   },
   {
     "idloc": 1671,
@@ -9169,8 +9169,8 @@
     "idloc": 1675,
     "strid": "WrongStageSelection",
     "source_sha256": "8559c9487b81769e592fdd0f2a3e9e596beabe4c246d7b3878add912d15031b3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你没有选择任何参赛赛段！",
+    "status": "auto"
   },
   {
     "idloc": 1676,
@@ -9190,8 +9190,8 @@
     "idloc": 1678,
     "strid": "CreditsDatabaseHelp",
     "source_sha256": "6642ccf5cadf7306f4885351dd9fd67c5ef0cade67d71d8685b2e8a6083fd44b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "数据库帮助",
+    "status": "auto"
   },
   {
     "idloc": 1700,
@@ -9234,15 +9234,15 @@
     "idloc": 1705,
     "strid": "Tutorial_AdvancedBody",
     "source_sha256": "6f4cae9c1d58abd7945aa29020d0cafa8c820bd13fcd655ec169216d21966b97",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "我熟悉 Pro Cycling Manager，想快速了解生涯模式的主要变化。",
+    "status": "auto"
   },
   {
     "idloc": 1706,
     "strid": "ProgressBar_Caracs",
     "source_sha256": "ed3be1419a5d8a77baa6878dd97d4ca5fc0fcb35d63b07a39d07d5d553ee89aa",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "生成属性",
+    "status": "auto"
   },
   {
     "idloc": 1707,
@@ -9255,8 +9255,8 @@
     "idloc": 1708,
     "strid": "Tutorial_Choix",
     "source_sha256": "30c70525ff6f898e20fdd9ad7290ea43f64f47c83de243c7db203776f374681f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "选择教程",
+    "status": "auto"
   },
   {
     "idloc": 1709,
@@ -9591,8 +9591,8 @@
     "idloc": 1790,
     "strid": "Statement",
     "source_sha256": "6171b2a461207d19928471284b296dd163f75b99d814fb458b7ed7f2b1c9c8eb",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "结算单",
+    "status": "auto"
   },
   {
     "idloc": 1792,
@@ -9605,8 +9605,8 @@
     "idloc": 1793,
     "strid": "Countered",
     "source_sha256": "8e9f341fa5a2f428a1cc1a098dd92322b769dc39e198c1784b85263c87bd3af6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "被反击",
+    "status": "auto"
   },
   {
     "idloc": 1794,
@@ -10200,8 +10200,8 @@
     "idloc": 1979,
     "strid": "fitness_trainer",
     "source_sha256": "6e285143e5b236b59cf7e67db5830875ed41e3f6dfb7e1e683e5bb1b1644ca17",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "体能教练",
+    "status": "auto"
   },
   {
     "idloc": 1980,
@@ -10221,15 +10221,15 @@
     "idloc": 1983,
     "strid": "AddRegion",
     "source_sha256": "e2c0eb7b58481d53936a6c9691c668a9b75340135422be224757c6dd47fc62ec",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "添加区域",
+    "status": "auto"
   },
   {
     "idloc": 1984,
     "strid": "DelRegion",
     "source_sha256": "eeaf0e2a052ea6266cef4a239840e4a5a5f59c9e9ad21e3e09e3d332901a0a83",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "删除区域",
+    "status": "auto"
   },
   {
     "idloc": 2007,
@@ -10244,15 +10244,15 @@
     "idloc": 2008,
     "strid": "RaceIncome",
     "source_sha256": "4d88df23c1d1b47351415b8efd19dc70a88da70f3d4165365407b57601cee6a4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "比赛收入",
+    "status": "auto"
   },
   {
     "idloc": 2009,
     "strid": "WageBasis",
     "source_sha256": "4536b80bc30ced3d90009c16ae46edcd5cff78669e7e86e7d0a6407d3ef0289d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "基本工资",
+    "status": "auto"
   },
   {
     "idloc": 2010,
@@ -10265,57 +10265,57 @@
     "idloc": 2012,
     "strid": "YearStatement",
     "source_sha256": "7bd2f941a60db50aa42374d84211ac31c6bdcf7b797bca134d39f5c2ee84e64f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "年度结算",
+    "status": "auto"
   },
   {
     "idloc": 2013,
     "strid": "MonthStatement",
     "source_sha256": "e384737ca98b0122958c9a0a9df6a6aab34bafc5683d4aa37b18e1851eb7c95a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "月度结算",
+    "status": "auto"
   },
   {
     "idloc": 2015,
     "strid": "Medical",
     "source_sha256": "fec80bef0d8a00b11f126092f35bd5de02a59e23d1edcf8c7e6ea6a53ecfc357",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "医疗",
+    "status": "auto"
   },
   {
     "idloc": 2016,
     "strid": "Assistantship",
     "source_sha256": "391e405152779acc6b0f9429f3a4e27baf2af0deab2c37ba792311efa767d676",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "助理",
+    "status": "auto"
   },
   {
     "idloc": 2017,
     "strid": "Kinesitherapy",
     "source_sha256": "1ec1e7889a44e9bac4b67eaa407358775bc58ef81e3338d31fbebac8daad98ad",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "理疗师",
+    "status": "auto"
   },
   {
     "idloc": 2018,
     "strid": "Manipulation",
     "source_sha256": "82a4c98c0ac2eed19f9e2c2e12ce78baeb04c893709cdebe903fc24d58e99c16",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "推拿",
+    "status": "auto"
   },
   {
     "idloc": 2019,
     "strid": "Massage",
     "source_sha256": "586d6f7d4646f9dfb6f006525ff25615fad4f5d10309548615fd2b9c34c1b675",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "按摩",
+    "status": "auto"
   },
   {
     "idloc": 2020,
     "strid": "Mechanics",
     "source_sha256": "1c74a0e2ceaaeb28e43c382df4ef36b79abc45b23195d293d0c2a4681c1cc9e2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "机械师",
+    "status": "auto"
   },
   {
     "idloc": 2022,
@@ -10328,8 +10328,8 @@
     "idloc": 2023,
     "strid": "Psychology",
     "source_sha256": "131b0658b108704d4660e187234f1e5941af556e6c340bbd7cc26f5578039d3d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "心理",
+    "status": "auto"
   },
   {
     "idloc": 2025,
@@ -10365,8 +10365,8 @@
     "idloc": 2031,
     "strid": "AddToAllDays",
     "source_sha256": "e46e830ee2e11286b9e4494312f2f19bddf456749f1b4f7f3a6a83b924302550",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "添加到所有日期",
+    "status": "auto"
   },
   {
     "idloc": 2032,
@@ -10388,8 +10388,8 @@
     "idloc": 2035,
     "strid": "CopyAs",
     "source_sha256": "c5276e27afba47df67704ededdb5cf2cfaaf0a9d7d1be1eabb0d4087dd2b724b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "自定义",
+    "status": "auto"
   },
   {
     "idloc": 2036,
@@ -10416,8 +10416,8 @@
     "idloc": 2094,
     "strid": "Equipment_Selection",
     "source_sha256": "8d9237840cee0e7c01475e853b5ef1ce6539aa54565c776f959d03bb0e808f4c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "装备选择",
+    "status": "auto"
   },
   {
     "idloc": 2096,
@@ -10430,8 +10430,8 @@
     "idloc": 2097,
     "strid": "Price",
     "source_sha256": "93c91c851e7acc17d881c9b89ea954be1183070254014be03a93d169cf52dbbd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "价格",
+    "status": "auto"
   },
   {
     "idloc": 2099,
@@ -10444,57 +10444,57 @@
     "idloc": 2100,
     "strid": "Tete",
     "source_sha256": "9bb0aacc6d51f1408ed983b84c42e941fca204de70ff5595a4d1b7cff8b22815",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "头部",
+    "status": "auto"
   },
   {
     "idloc": 2113,
     "strid": "DiscussionAimeraisFaire",
     "source_sha256": "3bf05c06ddb40ec38221fe29e4f6dc1671505f33114e1fff1ff39aac5b2fc2e1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "我想参加：",
+    "status": "auto"
   },
   {
     "idloc": 2114,
     "strid": "DiscussionCoursesPrevues",
     "source_sha256": "1f625b430e8810a4e5dde372af27b008f3dccd95a25a8ad3ac0382fe6b47e21c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "我已为你安排了以下赛事：",
+    "status": "auto"
   },
   {
     "idloc": 2115,
     "strid": "DiscussionPlusDeTemps",
     "source_sha256": "c3b233b75c8ee82df6467c86effbe70beb2a8207a1a00bc062452705a484572b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你没有足够时间与车手交谈。",
+    "status": "auto"
   },
   {
     "idloc": 2131,
     "strid": "ValeurMoyenne",
     "source_sha256": "a40381a5122b61fc0937e8f51c9b5a59398559d81875e88f5633a6ab4f99af14",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "属性平均",
+    "status": "auto"
   },
   {
     "idloc": 2132,
     "strid": "Relancer",
     "source_sha256": "ae76d74d7eb8c9460e3646378d5d996e1dbd0e3cbfda5543914314a8d6340477",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "追赶",
+    "status": "auto"
   },
   {
     "idloc": 2133,
     "strid": "Standstill",
     "source_sha256": "d79152f4b055280ffb37e0cae42e93af2ea2856671c4e3776378045e54d19289",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "停滞",
+    "status": "auto"
   },
   {
     "idloc": 2141,
     "strid": "TypeRider",
     "source_sha256": "3d6fa3282d9db56c3947f306f2bd2163ac2a0c63e1938bcc7e7a270fb9753f9e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车手类型",
+    "status": "auto"
   },
   {
     "idloc": 2142,
@@ -10507,78 +10507,78 @@
     "idloc": 2143,
     "strid": "Satisfaction_QuantityRaces",
     "source_sha256": "9d0066e330afc01b727e6ff1601caaee0bafd63dc1e3d212a9c6403464b56093",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "满意度 数量",
+    "status": "auto"
   },
   {
     "idloc": 2144,
     "strid": "Satisfaction_RaceLevel",
     "source_sha256": "0b1353bee95687d63b07683bc2eb6c40fd8c3bc2b8dfd21e45738c0db0bb036e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "满意度 声望",
+    "status": "auto"
   },
   {
     "idloc": 2145,
     "strid": "Satisfaction_RaceProfile",
     "source_sha256": "7a8df8a334a0d8754b45716a1d9bb05966b0281284808e9b2d9b4d45ca37a25c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "满意度 路线",
+    "status": "auto"
   },
   {
     "idloc": 2146,
     "strid": "Satisfaction_Abbr_QuantityRaces",
     "source_sha256": "3908a6ad1f6fe0bce5ad00d75883b0d2d41a84e870c77877670513cfa452d750",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "数量",
+    "status": "auto"
   },
   {
     "idloc": 2147,
     "strid": "Satisfaction_Abbr_RaceLevel",
     "source_sha256": "bda25a0ce4d85ba620ed3360118e619a7395d3b2cd0d18c4d8b1cbd8d0a064ac",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "声望",
+    "status": "auto"
   },
   {
     "idloc": 2148,
     "strid": "Satisfaction_Abbr_RaceProfile",
     "source_sha256": "edf68586eebde7867408f75584c2ebce2f520d9e6d31640d6e72a1d97b7ae5e8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "路线",
+    "status": "auto"
   },
   {
     "idloc": 2149,
     "strid": "RaceDays_Current",
     "source_sha256": "81999ed4ce7b2892535b77f734c4d524d0abfc4c9eeccb7eb6dacabf750b3163",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "当前比赛日",
+    "status": "auto"
   },
   {
     "idloc": 2150,
     "strid": "RaceDays_Planned",
     "source_sha256": "d3301c13f8eee5b505010b367f6636bac03d2efa6fc0669f134deb01b9c9b118",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "计划比赛日",
+    "status": "auto"
   },
   {
     "idloc": 2151,
     "strid": "IndispoDays",
     "source_sha256": "d03f2ace933c6cd6b52fd4405b2d43c605ce2904c5dd63e4dee2ff8c879d0c2b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "不可用天数",
+    "status": "auto"
   },
   {
     "idloc": 2152,
     "strid": "RaceDays_CurrentAndPlanned_Short",
     "source_sha256": "d6787a7d365be72245ad2c13de5a4d3160b71f11f3a607a68e886d25ad669caf",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "比赛日 当前/计划",
+    "status": "auto"
   },
   {
     "idloc": 2153,
     "strid": "RaceDays_CurrentAndPlanned_Long",
     "source_sha256": "d0a72c3d9407b71f8ef44f2dcf89fd58fc5dc08f1aab06852c0d4d9c7778edbc",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已赛/计划天数",
+    "status": "auto"
   },
   {
     "idloc": 2154,
@@ -10733,22 +10733,22 @@
     "idloc": 2175,
     "strid": "Goals_Primary",
     "source_sha256": "db8ffb6577c48f39bc1aa113603066909d7746282d4765370ab0e627d959bdff",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "主要目标",
+    "status": "auto"
   },
   {
     "idloc": 2176,
     "strid": "Goals_Secondary",
     "source_sha256": "e683d922c43f08cb5980f93cec549ca1a03b3195d109d536ff3f61de591ac2fd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "次要目标",
+    "status": "auto"
   },
   {
     "idloc": 2177,
     "strid": "Goals_FitnessCurveGoals",
     "source_sha256": "d83318b102afb124e70270b7bc96876debfdc9947c8efbf7e42421695427f45b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "体能曲线会根据目标调整",
+    "status": "auto"
   },
   {
     "idloc": 2178,
@@ -10761,8 +10761,8 @@
     "idloc": 2179,
     "strid": "TrainingSchedule",
     "source_sha256": "5e00eec2c68d3751a7c67022ed02022a8b3cc95b2dfdf15c22a38cdf6525b69f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "训练计划",
+    "status": "auto"
   },
   {
     "idloc": 2201,
@@ -11597,15 +11597,15 @@
     "idloc": 2705,
     "strid": "GameLoginAction",
     "source_sha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "登录",
+    "status": "auto"
   },
   {
     "idloc": 2706,
     "strid": "LoginWarning_NoServer",
     "source_sha256": "b7979ea873f478602e3e0abcd49fc8a18a1786d41485cc2ecf63de5444bde189",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "检测到连接问题。创建、修改或删除档案需要在线。不过你可以连接现有档案。",
+    "status": "auto"
   },
   {
     "idloc": 2707,
@@ -11639,8 +11639,8 @@
     "idloc": 2711,
     "strid": "TournamentRosterValid",
     "source_sha256": "4a954112efb606f3bf8c0724fa51c2322556c1bca340e5916c8b700bbf3fbf17",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "报名已确认",
+    "status": "auto"
   },
   {
     "idloc": 2712,
@@ -11732,22 +11732,22 @@
     "idloc": 2804,
     "strid": "ig_group_relay_fake",
     "source_sha256": "032d54449530663e5cc1efe60c19b9961d04f66fafa6da3fbc4df450e21a9018",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "集团不领骑",
+    "status": "auto"
   },
   {
     "idloc": 2805,
     "strid": "ig_group_relay_control",
     "source_sha256": "b0addb49ca06b4f484ab334ef4145e49b3b5405031d3f656338e432a54c300ea",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "集团领骑控制",
+    "status": "auto"
   },
   {
     "idloc": 2806,
     "strid": "Disponibility",
     "source_sha256": "12f67f8539c46701e62d1c50254cf025c22a992b06fea6d4c0e19705f21f4cac",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "可用性",
+    "status": "auto"
   },
   {
     "idloc": 2807,
@@ -11762,15 +11762,15 @@
     "idloc": 2808,
     "strid": "StageNumber",
     "source_sha256": "728ac3e4afa43dda3d52e2f162522e97324f5b519dc0520ac05e8d94ef1bb757",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛段数量",
+    "status": "auto"
   },
   {
     "idloc": 2809,
     "strid": "MinRoster",
     "source_sha256": "85a0c8b967928e1630e1808bd32d693326e4d0ea38dd30c3c43f50c62c73087f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "最小阵容",
+    "status": "auto"
   },
   {
     "idloc": 2811,
@@ -11790,43 +11790,43 @@
     "idloc": 2813,
     "strid": "ig_group_relay_no",
     "source_sha256": "37ae6b45fe96c4bbabcf531578d5a1c3c35f9a08d7fbe59dffb6997aafdd53bd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "不领骑",
+    "status": "auto"
   },
   {
     "idloc": 2814,
     "strid": "ig_group_control",
     "source_sha256": "0fcd568a5cb9bdb4677b69354b11ee415af8f784519cff3da49a26f84eaee7f2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "控制",
+    "status": "auto"
   },
   {
     "idloc": 2816,
     "strid": "ig_speed",
     "source_sha256": "ca1f4fb60ae2dfd7485608f7bfcf82f2c52fb99a8f8a858daa81720eecff6b9b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "速度（km/h）",
+    "status": "auto"
   },
   {
     "idloc": 2817,
     "strid": "ig_hr",
     "source_sha256": "2ec438e3542b485d2c8f5c4f9048e350389f6be46d4a36f6cc6ca8cf3a5935a9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "心率（bpm）",
+    "status": "auto"
   },
   {
     "idloc": 2818,
     "strid": "ig_supply",
     "source_sha256": "335970b9166f80f87c9fc342aa952a10321ad04edb7fac9a5fee342423cfeddd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "剩余水壶",
+    "status": "auto"
   },
   {
     "idloc": 2821,
     "strid": "Creator",
     "source_sha256": "88447b83090cded58b10214c752813d476fa21c8c1d8dcbccbd2e2676231aab9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "创建者",
+    "status": "auto"
   },
   {
     "idloc": 2822,
@@ -11839,15 +11839,15 @@
     "idloc": 2825,
     "strid": "AutoAssign",
     "source_sha256": "015e47eac3b2aec02890fe2e6f5dc550b641f88609798c1d2622834fb9668cdd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "自动分配",
+    "status": "auto"
   },
   {
     "idloc": 2826,
     "strid": "MOUNTAIN_GRANDPRIX",
     "source_sha256": "2ca6e75c905156b862aa02891c6256b6f2269faa69383b3c2e494cfc0e88f5b5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "山地大奖赛",
+    "status": "auto"
   },
   {
     "idloc": 2828,
@@ -11876,8 +11876,8 @@
     "idloc": 2831,
     "strid": "igGroupInfo",
     "source_sha256": "a33c20c0d0e86aa2e5aae09d090f2a69eedfde83e0822b60d3df0056c465e29e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "集团信息",
+    "status": "auto"
   },
   {
     "idloc": 2832,
@@ -11904,8 +11904,8 @@
     "idloc": 2836,
     "strid": "REGULARITY_CLASSIFICATION",
     "source_sha256": "44c6ae7ffc47cdbdefb1f253076a237f1a32897049650f84992074e4cf3fb8a5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "稳定",
+    "status": "auto"
   },
   {
     "idloc": 2837,
@@ -11918,8 +11918,8 @@
     "idloc": 2838,
     "strid": "YELLOW_WHITE",
     "source_sha256": "b55cdcbb2d6e0d08c7115bb8b63ac0bd2ade4d1b2bb015ee016b7ce496e65bde",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "黄衫与白衫",
+    "status": "auto"
   },
   {
     "idloc": 2840,
@@ -11946,15 +11946,15 @@
     "idloc": 2845,
     "strid": "igRaceInfo_Contextual",
     "source_sha256": "e54520641c6f6069cc047c1f8ecc5be7a9640e65e45d119666f28f1ce51a6fad",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "比赛信息",
+    "status": "auto"
   },
   {
     "idloc": 2846,
     "strid": "igCyclistInfo_Contextual",
     "source_sha256": "d09e9ab8da5853bc1d9db3093249dc21ce924964d5d6accb567f37eb4c1524be",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车手特点",
+    "status": "auto"
   },
   {
     "idloc": 2847,
@@ -11967,22 +11967,22 @@
     "idloc": 2848,
     "strid": "igGroupInfo_Contextual",
     "source_sha256": "b9ac10de696627b2e2d3e93e1b592a7952fbbedf26bfd08167d6e1d23710b529",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "集团信息",
+    "status": "auto"
   },
   {
     "idloc": 2851,
     "strid": "igCamera_Contextual",
     "source_sha256": "73eb9b9b71fd8fc835c8855f8db651c0eea5bfcec0b66d5a1c6d16d65cc44aeb",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "镜头选择",
+    "status": "auto"
   },
   {
     "idloc": 2852,
     "strid": "igMp3_Contextual",
     "source_sha256": "0d081d0e11e9fe2aeb16f4274a816696ed9dc58a366a602ba67d9d1c1b144a87",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "音乐播放器",
+    "status": "auto"
   },
   {
     "idloc": 2853,
@@ -11995,15 +11995,15 @@
     "idloc": 2854,
     "strid": "igWind_Contextual",
     "source_sha256": "5d021bf0f7774b0ce7ef480e6b004836889e36d600547b332b372373e753b0a1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "风速",
+    "status": "auto"
   },
   {
     "idloc": 2855,
     "strid": "igAngle_Contextual",
     "source_sha256": "2523561c32e9d8dfe5ec6d2e640936e871c0d14f7da0841bd0209943630cb7b6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "坡度",
+    "status": "auto"
   },
   {
     "idloc": 2856,
@@ -12016,43 +12016,43 @@
     "idloc": 2857,
     "strid": "igMp3Play_Contextual",
     "source_sha256": "04f626a36317288953a6f84c89afd5c6e97308e0074edc243de9748c8868a648",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "播放音乐",
+    "status": "auto"
   },
   {
     "idloc": 2858,
     "strid": "igMp3Next_Contextual",
     "source_sha256": "33cdd18f2f2513b31d2f7415633ea3139a788a00719788672a5964b2d4703b93",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "下一首",
+    "status": "auto"
   },
   {
     "idloc": 2859,
     "strid": "igMp3Stop_Contextual",
     "source_sha256": "51e2a1ac4a5933a33140ed50c3ffd8bf9610c11c591deb8629c1b8e3793fec02",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "停止音乐",
+    "status": "auto"
   },
   {
     "idloc": 2860,
     "strid": "igProfile_Contextual",
     "source_sha256": "1c5d01d5bde950b8c85faeb71d425b42487711d60a8ec217885db9aa30a3216a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "比赛路书",
+    "status": "auto"
   },
   {
     "idloc": 2863,
     "strid": "igGroupName",
     "source_sha256": "8e7526fdcc5cc34f34e420cbf90edb89c12522dc03e124cf8f9327f8ec5bdead",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "集团名称",
+    "status": "auto"
   },
   {
     "idloc": 2864,
     "strid": "igTimeAdvance",
     "source_sha256": "dc32198a0474faa8338b8dee673f8e2a7fce6b2bd3cbdbf5e27b46ce77b210a3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "时间差",
+    "status": "auto"
   },
   {
     "idloc": 2865,
@@ -12065,8 +12065,8 @@
     "idloc": 2866,
     "strid": "igNextSprint",
     "source_sha256": "3278ff2a8343b4229e5d23cfaf5bc2c88730a6807d6e5df96a3f593cd093662d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "下一冲刺点",
+    "status": "auto"
   },
   {
     "idloc": 2867,
@@ -12079,50 +12079,50 @@
     "idloc": 2868,
     "strid": "igSecond",
     "source_sha256": "c21365c7ea5b3c9d9326726c52d1ba5f14961d6767619fb1aa14255d4c42e759",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "第 2",
+    "status": "auto"
   },
   {
     "idloc": 2869,
     "strid": "igThird",
     "source_sha256": "c0d751710cfbad24e24253b4d0c0a8f8080450e0ace66c5b3014b15190a80f2c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "第 3",
+    "status": "auto"
   },
   {
     "idloc": 2870,
     "strid": "igFourth",
     "source_sha256": "136ef4431c42aa1bc554e274e04396ee317a1e94ebb91116a697d90e60d103d4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "第 4",
+    "status": "auto"
   },
   {
     "idloc": 2871,
     "strid": "Account",
     "source_sha256": "2b98b27bb3158dfc4140d4fc29d29f42aefd603be3ba2f6c01fdb8daea3e526e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "当前账户",
+    "status": "auto"
   },
   {
     "idloc": 2872,
     "strid": "SponsorFees",
     "source_sha256": "cce0442f054a63594dcc6723d90f39e94b591f448514a7d87ae63c7b76a9d5e6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赞助收入",
+    "status": "auto"
   },
   {
     "idloc": 2873,
     "strid": "RetirerProgramme",
     "source_sha256": "82e24c1817319d18b6324bf93bb123160c671a805bdf5af3291c5ce24e82e302",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "点击移除",
+    "status": "auto"
   },
   {
     "idloc": 2875,
     "strid": "Entre4et10",
     "source_sha256": "61115c0d0d9e69a9ee1ab0764cb398cdf3b78f20835a101da9ca2c9aeaad05b3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "第 4-10",
+    "status": "auto"
   },
   {
     "idloc": 2884,
@@ -12135,8 +12135,8 @@
     "idloc": 2885,
     "strid": "SubscribeOk",
     "source_sha256": "9af331a9df8d08afdad3e027e7c03b706c4960165156d280ea3c943a259003d1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "报名完成",
+    "status": "auto"
   },
   {
     "idloc": 2886,
@@ -12149,8 +12149,8 @@
     "idloc": 2887,
     "strid": "igTimeDelay",
     "source_sha256": "061894fc926ddd8e93121290e1d026ae9398d5369c68b28071e631590416024c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "时间延迟",
+    "status": "auto"
   },
   {
     "idloc": 2894,
