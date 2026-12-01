@@ -32,6 +32,26 @@ def log(msg):
         pass
 
 
+
+
+def notify(title, text):
+    """Window notification (safe, does not touch the game)."""
+    ps = f"""
+Add-Type -AssemblyName System.Windows.Forms
+$n = New-Object System.Windows.Forms.NotifyIcon
+$n.Icon = [System.Drawing.SystemIcons]::Information
+$n.Visible = $true
+$n.ShowBalloonTip(6000, "{title}", "{text}", [System.Windows.Forms.ToolTipIcon]::Info)
+Start-Sleep -Seconds 7
+$n.Dispose()
+"""
+    try:
+        subprocess.run(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps],
+                       capture_output=False, timeout=15)
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
@@ -77,7 +97,22 @@ def main():
             if "DisplayPage: Page_Principale(7)" in chunk:
                 log("检测到回到主菜单，开始结算存档...")
                 try:
-                    sc.cmd_auto(args.cloud)
+                    import io
+                    from contextlib import redirect_stdout
+                    buf = io.StringIO()
+                    with redirect_stdout(buf):
+                        sc.cmd_auto(args.cloud)
+                    out = buf.getvalue()
+                    for line in out.splitlines():
+                        log(line)
+                    amount = None
+                    for line in out.splitlines():
+                        if "本次结算" in line and "+" in line:
+                            digits = "".join(ch for ch in line.split("+")[-1].split()[0] if ch.isdigit())
+                            if digits:
+                                amount = int(digits)
+                    if amount:
+                        notify("PCM2025 赛季挑战", f"任务达成，奖金 +{amount:,} EUR 已入账（存档）")
                 except Exception as exc:
                     log(f"结算失败: {exc}")
         time.sleep(args.interval)
