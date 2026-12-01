@@ -66,11 +66,37 @@ def main():
     pos = game_log.stat().st_size
     log(f"菜单结算守护启动（等待回到主菜单），日志: {game_log.name}")
 
+    # 备用触发：存档文件变化后空闲 8 秒（游戏写完存档）
+    save_probe = None
+    for f in Path(args.cloud).glob("*.cdb"):
+        if "-" in f.stem:
+            continue
+        if save_probe is None or f.stat().st_mtime > save_probe.stat().st_mtime:
+            save_probe = f
+    last_mtime = save_probe.stat().st_mtime if save_probe else 0
+    last_change = 0.0
+
     while True:
         try:
             size = game_log.stat().st_size
         except FileNotFoundError:
-            time.sleep(args.interval)
+            # 备用触发：存档改动后静置 8 秒再结算
+        try:
+            if save_probe is not None:
+                mt = save_probe.stat().st_mtime
+                if mt != last_mtime:
+                    last_mtime = mt
+                    last_change = time.time()
+                elif last_change and time.time() - last_change >= 8:
+                    last_change = 0.0
+                    log("检测到存档已写完（静置 8 秒），开始结算...")
+                    try:
+                        sc.cmd_auto(args.cloud)
+                    except Exception as exc:
+                        log(f"结算失败: {exc}")
+        except FileNotFoundError:
+            pass
+        time.sleep(args.interval)
             continue
         if size < pos:          # 日志被截断/重建
             pos = 0
@@ -120,6 +146,22 @@ def main():
                         notify("PCM2025 赛季挑战", f"任务达成，奖金 +{amount:,} EUR 已入账（存档）")
                 except Exception as exc:
                     log(f"结算失败: {exc}")
+        # 备用触发：存档改动后静置 8 秒再结算
+        try:
+            if save_probe is not None:
+                mt = save_probe.stat().st_mtime
+                if mt != last_mtime:
+                    last_mtime = mt
+                    last_change = time.time()
+                elif last_change and time.time() - last_change >= 8:
+                    last_change = 0.0
+                    log("检测到存档已写完（静置 8 秒），开始结算...")
+                    try:
+                        sc.cmd_auto(args.cloud)
+                    except Exception as exc:
+                        log(f"结算失败: {exc}")
+        except FileNotFoundError:
+            pass
         time.sleep(args.interval)
 
 
