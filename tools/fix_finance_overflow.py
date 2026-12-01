@@ -86,6 +86,7 @@ def main():
         ("DYN_sponsor", ["value_i_budget", "value_i_budget_min", "value_i_budget_max"]),
         ("DYN_sponsor_offer", ["value_i_budget"]),
         ("DYN_contract_cyclist", ["finan_i_period_wage"]),
+        ("DYN_finance", ["gene_i_value"]),
     ):
         for col in cols:
             try:
@@ -98,6 +99,21 @@ def main():
         total += fix_year(data, "DYN_brand_contract", "gene_i_year_contract", year + 5, args.dry_run, log)
     except Exception:
         pass
+
+    # 财务流水里的 INT_MIN (0x80000000) 会让财务图表 min>max 断言死循环
+    if "DYN_finance" in ("DYN_finance",):
+        c = load(data, "DYN_finance")
+        vals = c["gene_i_value"]
+        fixed = 0
+        for i in range(len(vals)):
+            v = vals[i]
+            signed = v - 2**32 if v >= 2**31 else v
+            if signed <= -2**31 + 1:
+                log.append(f"DYN_finance.gene_i_value[{i}] {signed:,} -> 0")
+                if not args.dry_run:
+                    set_int(data, "DYN_finance", "gene_i_value", i, 0)
+                fixed += 1
+        total += fixed
 
     print(f"存档日期 {date}，上限 {args.limit:,}，需要修复 {total} 处")
     for line in log[:40]:
