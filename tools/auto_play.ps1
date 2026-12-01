@@ -39,6 +39,12 @@ $overlayProc = $null
 if (Test-Path $overlay) {
     $overlayProc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$overlay`"" -PassThru
 }
+$menuSettleProc = $null
+$menuTool = Join-Path $root "tools\menu_settle.py"
+if ((Test-Path $menuTool) -and (Test-Path $python)) {
+    Write-Host "启动菜单结算守护..."
+    $menuSettleProc = Start-Process -FilePath $python -ArgumentList "`"$menuTool`"" -WorkingDirectory $root -WindowStyle Hidden -PassThru
+}
 # PCM25 使用 Steam DRM：直接运行 exe 会以 exit 53 退出，必须经 Steam 启动。
 # 用 steam:// 协议可以不在前台打开 Steam 界面（Steam 后台运行即可）。
 Write-Host "正在启动游戏（经 Steam 后台，不打开 Steam 界面）..."
@@ -80,6 +86,9 @@ foreach ($p in (Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -E
 }
 if ($overlayProc -and -not $overlayProc.HasExited) {
     Stop-Process -Id $overlayProc.Id -Force -ErrorAction SilentlyContinue
+}
+if ($menuSettleProc -and -not $menuSettleProc.HasExited) {
+    Stop-Process -Id $menuSettleProc.Id -Force -ErrorAction SilentlyContinue
 }
 Write-Host "辅助程序已全部关闭，本窗口 3 秒后自动退出。"
 Start-Sleep -Seconds 3
