@@ -187,15 +187,21 @@ def build_realtime_stub(rva, mailbox_rva, finish_rva):
 def build_realtime_probe(rva, mailbox_rva, finish_rva):
     src = f"""
         push rbx
+        push rbp
         sub rsp, 0x28
         mov eax, dword ptr [rip + mailbox + 4]
         test eax, eax
         je done
         mov eax, dword ptr [rip + mailbox]
         mov dword ptr [rip + mailbox + 12], eax
+        mov dword ptr [rip + mailbox + 16], ecx
+        mov rax, qword ptr [rcx + 0x38]
+        mov dword ptr [rip + mailbox + 20], eax
+        mov dword ptr [rip + mailbox + 24], edx
         mov dword ptr [rip + mailbox + 4], 0
     done:
         add rsp, 0x28
+        pop rbp
         pop rbx
         mov [rsp + 8], rbx
         jmp {finish_rva:#x}
@@ -203,7 +209,9 @@ def build_realtime_probe(rva, mailbox_rva, finish_rva):
     """
     code = asm(src)
     code = fix_external_targets(code, rva)
-    return fix_rip_refs(code, rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 12, mailbox_rva + 4])
+    return fix_rip_refs(code, rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 12,
+                                    mailbox_rva + 16, mailbox_rva + 20, mailbox_rva + 24,
+                                    mailbox_rva + 4])
 
 
 def build_prize_mult(rva, get_primes, resume, factor):
