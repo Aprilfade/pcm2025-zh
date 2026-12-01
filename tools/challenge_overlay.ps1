@@ -1,4 +1,9 @@
-﻿param([string]$Python = "D:\Desktop\work\pcm2026-汉化\.venv\Scripts\python.exe")
+﻿param([string]$Python = "")
+if (-not $Python) {
+    $cand = @("D:\Desktop\work\pcm2026-汉化\.venv\Scripts\python.exe", (Join-Path (Split-Path $PSScriptRoot -Parent) ".venv\Scripts\python.exe"))
+    $Python = $cand | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $Python) { $Python = "python" }
+}
 $ErrorActionPreference = "Continue"
 $root = Split-Path $PSScriptRoot -Parent
 $tool = Join-Path $root "tools\season_challenge.py"

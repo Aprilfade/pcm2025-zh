@@ -10,6 +10,11 @@ param(
 $ErrorActionPreference = "Continue"
 $root = Split-Path $PSScriptRoot -Parent
 $python = Join-Path $root ".venv\Scripts\python.exe"
+if (-not (Test-Path $python)) {
+    $py26 = "D:\Desktop\work\pcm2026-汉化\.venv\Scripts\python.exe"
+    if (Test-Path $py26) { $python = $py26 }
+    else { $python = "python" }
+}
 $tool = Join-Path $root "tools\season_challenge.py"
 $steamId = Split-Path $CloudDir -Leaf
 $appRoot = Split-Path (Split-Path $CloudDir -Parent) -Parent
