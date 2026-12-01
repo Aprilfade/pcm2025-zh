@@ -21957,8 +21957,8 @@
     "idloc": 5814,
     "strid": "SponsorNoProposition",
     "source_sha256": "b6c8f12be1f3cc45efba713087fc9901e3959e2626686649f901ed6b8a984721",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "无报价",
+    "status": "auto"
   },
   {
     "idloc": 5815,
@@ -21978,22 +21978,22 @@
     "idloc": 5829,
     "strid": "Ajouter_tout",
     "source_sha256": "f0a1581b60978b57a0bf885fd2c69b853253c7b50c474f08066c3a1a0401e879",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "全部添加",
+    "status": "auto"
   },
   {
     "idloc": 5830,
     "strid": "Automatique",
     "source_sha256": "d461a493a3753877c9486cffa3444265a33370af8a7fff242fb119b71750839c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "自动",
+    "status": "auto"
   },
   {
     "idloc": 5831,
     "strid": "Officielle",
     "source_sha256": "c409c66f71f2750e0262d81f0816938f6b8b1ffccb55fc59a4a6c5c8aae81c1e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "官方",
+    "status": "auto"
   },
   {
     "idloc": 5832,
@@ -22006,43 +22006,43 @@
     "idloc": 5833,
     "strid": "Composition_Equipes",
     "source_sha256": "fb3bd36a00f76c073767402abb13aac7d56e283e885a28043b7cf4b15a620666",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车队构成",
+    "status": "auto"
   },
   {
     "idloc": 5834,
     "strid": "Fichiers_Equipes",
     "source_sha256": "520c09c282944bfe80c750abdc255f3f74d05a2a2710c0bec67de9000e669f70",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车队名称文件",
+    "status": "auto"
   },
   {
     "idloc": 5835,
     "strid": "Priorite_Humains",
     "source_sha256": "2bb08f5ae73e6de37c576d35b5b2c1a4678095da1b6107570cb86cfaaad040db",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "非 AI 车队优先（“真人”玩家在 AI 车队选秀前有两轮选秀机会）。",
+    "status": "auto"
   },
   {
     "idloc": 5836,
     "strid": "Nombre_Cyclistes_Engager",
     "source_sha256": "2b5ec255b50967489854d566ae2ab19f2c261d567afc0221aed181f769f05d08",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "签约车手数量",
+    "status": "auto"
   },
   {
     "idloc": 5837,
     "strid": "Temps_Disponible_Draft",
     "source_sha256": "4b20d611799248f021091f20853528944ed9c607191bf496d026a3ae12c48c05",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "每轮选秀时间",
+    "status": "auto"
   },
   {
     "idloc": 5838,
     "strid": "Nombre_Pauses",
     "source_sha256": "7a5cdf8ada5d6757c5ef663c487e1b767986ba93c40aeb9edeaa8f61a3853db5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "每位玩家的暂停次数",
+    "status": "auto"
   },
   {
     "idloc": 5839,
@@ -22062,50 +22062,50 @@
     "idloc": 5842,
     "strid": "Pauses",
     "source_sha256": "395dbf54520c9437f53db7ce7aebbd0ffd15e255c4d7752e0c0bcd23b43654a3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "暂停",
+    "status": "auto"
   },
   {
     "idloc": 5843,
     "strid": "Options_Draft",
     "source_sha256": "b8fa17886af033825e66c269304fc0c4eb77e95f8a7933c9649c2d267546a530",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "选秀选项",
+    "status": "auto"
   },
   {
     "idloc": 5844,
     "strid": "Warning_Perte_Donnees",
     "source_sha256": "5521ebe8665bf2754dc064e0eab5bd8b6ee566c5c92bf8b0d6c1d9e01bfa6599",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "注意：删除可能丢失对其他存档有用的数据。确定删除该文件吗？",
+    "status": "auto"
   },
   {
     "idloc": 5845,
     "strid": "Up",
     "source_sha256": "c66feb5eb8f217c76bfb0f1b41e3ee73ab41cb9959fae8284911bd3ad3816086",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "上移",
+    "status": "auto"
   },
   {
     "idloc": 5846,
     "strid": "Down",
     "source_sha256": "40bb50da160cdc21d6029a927b68f92b07fd450688e609826cbc70d202db96da",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "下移",
+    "status": "auto"
   },
   {
     "idloc": 5847,
     "strid": "Prochains_Choix",
     "source_sha256": "b92430e5ee1d4e8aa1741dcc574ea4098fa09713113a01b621866e988d3f33c3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "下一个选择",
+    "status": "auto"
   },
   {
     "idloc": 5848,
     "strid": "Mode_Absent",
     "source_sha256": "4aee5c1c95681db6b6f852a8ee0a8753db633e4056773347ff185e5ad5bfd464",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "缺席模式",
+    "status": "auto"
   },
   {
     "idloc": 5849,
@@ -22258,50 +22258,50 @@
     "idloc": 5871,
     "strid": "Denivele_Positif",
     "source_sha256": "a378095427e1dbffc006339cf0db9d41db898e610c9b35b37e8d390842ca136b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "累计爬升",
+    "status": "auto"
   },
   {
     "idloc": 5872,
     "strid": "Pente_Max",
     "source_sha256": "40000f176d6dea74a66dbc8216cf6492d08c1e50eb7fb7d2456825720ec7909c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "最大坡度",
+    "status": "auto"
   },
   {
     "idloc": 5873,
     "strid": "Start_Altitude",
     "source_sha256": "52fb009d57d3799438b6e33df6b0d824493fd59345a0fac80a58a99974399d28",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "起点海拔",
+    "status": "auto"
   },
   {
     "idloc": 5874,
     "strid": "End_Altitude",
     "source_sha256": "bf24612d1cb7ba122363871bf7f42af019a474711532c6d66d136f3d15d77cd5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "终点海拔",
+    "status": "auto"
   },
   {
     "idloc": 5875,
     "strid": "Km_Ascension",
     "source_sha256": "c7007a12e76d6780b75a91ae3cf459b6a4e15fc16ac99e965be3cbd6becb082d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "爬升里程",
+    "status": "auto"
   },
   {
     "idloc": 5876,
     "strid": "Cobble_Distance",
     "source_sha256": "f6a27d6249eb56110b3291767c5ebd033f6403bc8da1a031e874d54d7d472f6b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "石板路距离",
+    "status": "auto"
   },
   {
     "idloc": 5877,
     "strid": "InformationsEtape",
     "source_sha256": "5c8403a4fa4d6ad12fded5d64cb8e553d389368f851e9e6c266d566dba69bfaf",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛段信息：",
+    "status": "auto"
   },
   {
     "idloc": 5879,
@@ -22321,15 +22321,15 @@
     "idloc": 5881,
     "strid": "Options_IsolatedBuildings",
     "source_sha256": "324c67271bda8914b6c35873e1469c95a49f268bfa57577a73a4126249ca89bf",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "孤立建筑质量",
+    "status": "auto"
   },
   {
     "idloc": 5882,
     "strid": "Options_Clouds",
     "source_sha256": "754bd283502d3a6ef397fa4530e103cebc38b5f791cce3e0a038611a1401f162",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "3D 云层",
+    "status": "auto"
   },
   {
     "idloc": 5883,
@@ -22356,8 +22356,8 @@
     "idloc": 5887,
     "strid": "igFifth",
     "source_sha256": "a2dc69ccc8c948b19c70b1ef6de69fef23b442897560fed83e73387f30922acb",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "第 5",
+    "status": "auto"
   },
   {
     "idloc": 5888,
@@ -22370,50 +22370,50 @@
     "idloc": 5889,
     "strid": "SeasonInit_TeamsNotValid",
     "source_sha256": "2b8a2097560bff7d78e5102fb7f1c31ee6141f34f5bf05162da1ab2f72cc6fa9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "至少选择 14 支车队",
+    "status": "auto"
   },
   {
     "idloc": 5890,
     "strid": "SeasonInit_RacesNotValid",
     "source_sha256": "740615de40b96b01b06cd23d3e1b550045f2951b36536d0cb221168845e381df",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "至少选择 3 个赛段（可来自一场或多场比赛）。",
+    "status": "auto"
   },
   {
     "idloc": 5892,
     "strid": "Reglage",
     "source_sha256": "c416069b7f61a4a678ec1a5b87e47cf2aa9761988165a3b6d08d38634f9c5327",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "调整",
+    "status": "auto"
   },
   {
     "idloc": 5893,
     "strid": "FatigueCaption0",
     "source_sha256": "2db89d8c6664e732a87ab9595e186133775965b6a3dd27def443c0d3f99b9a87",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "无影响",
+    "status": "auto"
   },
   {
     "idloc": 5894,
     "strid": "FatigueCaption1",
     "source_sha256": "edaca9955404251a103e5ea5b9a5e152f9efa96caaeb597b5affec443f9e4f1a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "体能：-1 到 -2",
+    "status": "auto"
   },
   {
     "idloc": 5895,
     "strid": "FatigueCaption2",
     "source_sha256": "8126a8b52abbf61199f2d1f832c88eb924e471d2d550a44eec5a49dc8aafd4b4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "体能：-2 到 -4.5",
+    "status": "auto"
   },
   {
     "idloc": 5896,
     "strid": "FatigueCaption3",
     "source_sha256": "86fff5c91175ed801c65010f3dfa5426486d683a93e690ae0a72747b87cb7f25",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "体能：-4.5 到 -20",
+    "status": "auto"
   },
   {
     "idloc": 5897,
@@ -22433,15 +22433,15 @@
     "idloc": 5899,
     "strid": "AnisotropyQuality",
     "source_sha256": "8d92c2498f5ca083b4554452796bb60e0c21fed9667a057002c36465571d949d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "各向异性",
+    "status": "auto"
   },
   {
     "idloc": 5900,
     "strid": "ImageFiltering",
     "source_sha256": "7e215c548227cc974bea8ed5fa129d47a215a9227705e8944e0dfcb647cca3df",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "图像过滤",
+    "status": "auto"
   },
   {
     "idloc": 5901,
@@ -22454,8 +22454,8 @@
     "idloc": 5902,
     "strid": "DepthOfField",
     "source_sha256": "1ac61dd43218616af150d3a9bf4451fd82bad79d8492e220c33fa2c790538d8d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "景深",
+    "status": "auto"
   },
   {
     "idloc": 5903,
@@ -22493,22 +22493,22 @@
     "idloc": 5907,
     "strid": "SimuCLM_MemeEffort",
     "source_sha256": "373721cd98467b3258942111a6bff72f3d8ba18b382015616f4c76f454acd266",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "所有地形保持相同努力度",
+    "status": "auto"
   },
   {
     "idloc": 5908,
     "strid": "SimuCLM_AccMontees",
     "source_sha256": "3d340bc372e7f1e86d6c310ecdfe6ccf2380fb9070d44efaf8a990caa2bc1589",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "上坡时加速",
+    "status": "auto"
   },
   {
     "idloc": 5909,
     "strid": "SimuCLM_AccPlat",
     "source_sha256": "04d1184a481beeaadff8871c19efdf0f0cd6fae6eb82dc9fd75531031cf0f846",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "平路时加速",
+    "status": "auto"
   },
   {
     "idloc": 5910,
@@ -22521,120 +22521,120 @@
     "idloc": 5911,
     "strid": "Secondes",
     "source_sha256": "381a8e9699052f3a958001510611a9634e7cef8aa6a1421cb7e7f6e119f91edc",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "秒",
+    "status": "auto"
   },
   {
     "idloc": 5912,
     "strid": "SimuNormal_TactiqueEquipe",
     "source_sha256": "2cdbf6bfcfa2e4d22e05755404dc8f9c674dae7bb071ceb095a80f018dc4f190",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车队战术",
+    "status": "auto"
   },
   {
     "idloc": 5914,
     "strid": "SimuNormal_CL",
     "source_sha256": "57bce4dadf62559524d537fcaee97ceb20bd1ddae92afcfada0271e4e24a51dc",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "追上领先者",
+    "status": "auto"
   },
   {
     "idloc": 5915,
     "strid": "SimuNormal_FP",
     "source_sha256": "a17bce87b9b85e6bc495f0352f823a329987059be0f27b8d888af8f9590489bc",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "加快节奏",
+    "status": "auto"
   },
   {
     "idloc": 5916,
     "strid": "SimuNormal_AccILD",
     "source_sha256": "940ed21841bdd78722abba37e213d958a4431086f967f993805d3e884de8db5b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "领袖落后时加速",
+    "status": "auto"
   },
   {
     "idloc": 5917,
     "strid": "SimuNormal_SPm",
     "source_sha256": "28bf79978aca80c5a33fa432bf8635d98b01ada56e5b17bec1c7420f95f79943",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "冲刺距离",
+    "status": "auto"
   },
   {
     "idloc": 5918,
     "strid": "SimuNormal_ResterDevant",
     "source_sha256": "0a0a5b48ae040414199cf301efc1f53a133c897140988e56f5ed02e6e4aa6a77",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "保持在前面",
+    "status": "auto"
   },
   {
     "idloc": 5919,
     "strid": "SimuNormal_AssILD",
     "source_sha256": "56df0d9080ff078d2e263c9f0f4e0c9bad63da6702d025c06b83482873b69e6f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "领袖落后时帮助他",
+    "status": "auto"
   },
   {
     "idloc": 5920,
     "strid": "SimuNormal_PL",
     "source_sha256": "31a0fa07ae88721b44c7b6314c4e635949de627d5971aae33b9af5262b7ba77e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "保护领袖",
+    "status": "auto"
   },
   {
     "idloc": 5921,
     "strid": "SimuNormal_PP",
     "source_sha256": "3aa3afd5f5f06d2064b7b84e176889a01d5428fc538ac0a799612586dbf0f9a4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "最后冲刺时帮助冲刺手",
+    "status": "auto"
   },
   {
     "idloc": 5922,
     "strid": "SimuNormal_FFPJ",
     "source_sha256": "cbcc2fcfff5e5b391efaf7ac7f24ac33d75b32ee3f5d1fd22c29f66e61e0c2f7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "争夺积分王衫",
+    "status": "auto"
   },
   {
     "idloc": 5923,
     "strid": "SimuNormal_FFMJ",
     "source_sha256": "adddeac9c69f2b8c6b2a03f93816af951ef7224138d46f25b9ed1bf175ea1ee2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "争夺爬坡王衫",
+    "status": "auto"
   },
   {
     "idloc": 5924,
     "strid": "SimuNormal_SprinterAlert",
     "source_sha256": "d2a5e0a5a3c701a158c8766681b8fefa551b7735723a8af47b369b249451e7ef",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "因地势原因，冲刺手将担任领袖",
+    "status": "auto"
   },
   {
     "idloc": 5925,
     "strid": "SimuNormal_ProtectedBy",
     "source_sha256": "77952c9a0a25a991abb7cb0f4b43ed9e412d8ec4f3f4f9d78972ad1f8f8582a0",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "将受保护，由",
+    "status": "auto"
   },
   {
     "idloc": 5926,
     "strid": "SimuCLM_Comment",
     "source_sha256": "ff89f265d25a8c77ede7452a0efe6ea008a33ab7850d9a6e53952f327f43e868",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "个人计时赛战术：根据赛道和车手属性在 3 种战术中选择。若下坡路段可恢复体力，可提高努力度；比赛距离超过 50 公里时尝试降低努力度。",
+    "status": "auto"
   },
   {
     "idloc": 5927,
     "strid": "SimuTCLM_Comment",
     "source_sha256": "73bca0f9dc991d1dc4e9414ad62bf0d089635d60ab21bf204fb26df503dae462",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "团体计时赛战术：\n目标是充分利用你最好的“平路快车”（计时属性）而不耗尽他们。尝试让 4-5 名车手轮流领骑（若实力均衡可更多），然后调整领骑时间。计时属性越高，车手领骑时间越长。",
+    "status": "auto"
   },
   {
     "idloc": 5928,
     "strid": "SimuNormal_LeaderAttack",
     "source_sha256": "41089d5efbdb9f1084ad646f69c4ea4b5dcd4cc498711bcfd96ba58fea6a7806",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在终点前指定距离发起进攻",
+    "status": "auto"
   },
   {
     "idloc": 5929,
@@ -22647,8 +22647,8 @@
     "idloc": 5930,
     "strid": "TM_Subscriptions",
     "source_sha256": "0d1e69b12e4ee3ccd4151e4d6bc5a0c3f3c9943f284489a2c203093a0d0b55ee",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "预报名",
+    "status": "auto"
   },
   {
     "idloc": 5931,
@@ -22661,8 +22661,8 @@
     "idloc": 5932,
     "strid": "SimuNormal_NoSprinter",
     "source_sha256": "757715662f8dce3a1c18ba4f6ba986ac8109e171c4e9f852c07e0ade44c6a081",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "无冲刺手",
+    "status": "auto"
   },
   {
     "idloc": 5933,
@@ -22682,36 +22682,36 @@
     "idloc": 5937,
     "strid": "url_CYANIDE",
     "source_sha256": "9f1684b7a0a8a48beb403c0dc8db343cf013718c4fc7dfebd7c7a9c0738b6045",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "http://www.cyanide-studio.com/",
+    "status": "auto"
   },
   {
     "idloc": 5939,
     "strid": "",
     "source_sha256": "f48244c2676a90299a5c1174e819a8882170fc780e4ca8c5b50d22099dd01125",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "首席程序员",
+    "status": "auto"
   },
   {
     "idloc": 5940,
     "strid": "",
     "source_sha256": "7944ba7572b9e3f0137b55bff0d8440233c636d0a3405b9c602c590c55c1c4d6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "程序员（玩法）",
+    "status": "auto"
   },
   {
     "idloc": 5941,
     "strid": "",
     "source_sha256": "5aa343cab601a6d2a193488a2a3640c9fe4a7ff561b191997767491d51c42e1f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "首席游戏设计师",
+    "status": "auto"
   },
   {
     "idloc": 5943,
     "strid": "",
     "source_sha256": "50dd6e27965c9a1831af213a207de0358c194d21fbe53286ca23256bb0e01de6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "附加游戏设计师",
+    "status": "auto"
   },
   {
     "idloc": 5944,
@@ -22733,22 +22733,22 @@
     "idloc": 5946,
     "strid": "OptionTooHightWarning",
     "source_sha256": "2628887a6aa135b7837dafbec6995a0d0b9f06388e341471b00627f51c5867ce",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "某些选项设置高于你系统推荐值。\n我们会自动将设置过高的选项重置为普通。\n若想强制使用高于推荐值的设置，请勾选“强制图形选项”。\n为获得最佳稳定性与性能，建议保留默认选项。",
+    "status": "auto"
   },
   {
     "idloc": 5947,
     "strid": "Shader20",
     "source_sha256": "f9b5e2a1a4f425aee6c497f3898c709c3ec755425effc518dbbd525c23bb5e3c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "着色器模型 2.0",
+    "status": "auto"
   },
   {
     "idloc": 5948,
     "strid": "Shader30",
     "source_sha256": "8be24a26e9997c433e3b26d99587926b310f0cea92ee433faf1a03e166b25f1f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "着色器模型 3.0",
+    "status": "auto"
   },
   {
     "idloc": 5949,
@@ -22761,36 +22761,36 @@
     "idloc": 5950,
     "strid": "ImageFiltering_Desc_0",
     "source_sha256": "a075e2fb6c76dc521b0e884b3fd777ccc30499bdc0a8da8762470b495a76803c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "无滤镜的原始画面",
+    "status": "auto"
   },
   {
     "idloc": 5951,
     "strid": "ImageFiltering_Desc_1",
     "source_sha256": "1dc2a2b072ce3f1e7727f3245e7379cebfddf16176c82286d9107d6503f64120",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "低自动曝光的明亮画面：柔和均衡（推荐设置）。",
+    "status": "auto"
   },
   {
     "idloc": 5952,
     "strid": "ImageFiltering_Desc_2",
     "source_sha256": "e5540b76e450928c55fbfb58a27c385a8a87e1f07832784c8071d5ffbe3e2bac",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "更灵敏自动曝光的更亮画面：更柔和。",
+    "status": "auto"
   },
   {
     "idloc": 5953,
     "strid": "ImageFiltering_Desc_3",
     "source_sha256": "f0d481b7b78762acc447ec00dda055da27a776ede7943a2e1bc25dd99f80525f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "更灵敏自动曝光带来的高动态对比：柔和画面，色彩略偏暖。",
+    "status": "auto"
   },
   {
     "idloc": 5954,
     "strid": "ImageFiltering_Label_0",
     "source_sha256": "0d36872c3da4d636998e88bb80b7d4b44e266d775c8920d787e88220e0137259",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "无滤镜",
+    "status": "auto"
   },
   {
     "idloc": 5958,
@@ -22866,15 +22866,15 @@
     "idloc": 5968,
     "strid": "Prestige",
     "source_sha256": "75a9809cc8844c015912da8af97da03e4a3299416c0639cf0aea6f1361713162",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "声望",
+    "status": "auto"
   },
   {
     "idloc": 5969,
     "strid": "Parcours",
     "source_sha256": "adc74704d65d5cc96612c15b073209d3de7e93c93b8fdc3362ee50596d18587f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "路线",
+    "status": "auto"
   },
   {
     "idloc": 5970,
@@ -22936,15 +22936,15 @@
     "idloc": 5978,
     "strid": "ResultatsRemarquables",
     "source_sha256": "c5d93e443112c3c2fdee86e4e4384a9f29a1140b541a5e27b421cd232fe23513",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "值得注意的成绩",
+    "status": "auto"
   },
   {
     "idloc": 5979,
     "strid": "NeedSponsorToRenew",
     "source_sha256": "1c59fadc26f8ac1542337339db4739b345ac05308ec1cd356b972fb1641db66a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你下赛季还没有赞助商，因此无法与车手续约。",
+    "status": "auto"
   },
   {
     "idloc": 5980,
@@ -22964,50 +22964,50 @@
     "idloc": 5982,
     "strid": "SponsorCaptionBudgetMin",
     "source_sha256": "ddcb7eb063e981737017a2ad8f6e7cceaaaaf5e8a7a72225109713a1ae3bd3d4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "我们对车队的报价：",
+    "status": "auto"
   },
   {
     "idloc": 5983,
     "strid": "SponsorCaptionBudgetNegociated",
     "source_sha256": "8450a0c541cdd00b3a56e90f60e8b0fa9a30c0e4e61b5f9998fb16d58a1ecf95",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "请输入你希望获得的金额：",
+    "status": "auto"
   },
   {
     "idloc": 5987,
     "strid": "GameCenterAccountUsernameTooShort",
     "source_sha256": "64413622b0a4d24b4ae15d2a1a58da0489a38d416a8e85df38224382d5b3afc2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "档案名称太短",
+    "status": "auto"
   },
   {
     "idloc": 5988,
     "strid": "GameCenterAccountUsernameTooLong",
     "source_sha256": "21f8cf505b4f1411d22bcec6865c2c5043e33fe9050383eb706f79b1bc3ce0f9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "档案名称太长",
+    "status": "auto"
   },
   {
     "idloc": 5989,
     "strid": "GameCenterAccountPasswordInvalidChar",
     "source_sha256": "5febaae7be224d01f0a7447442654982f982981f1e7675731b74edac0c3c5ef2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "密码包含无效字符",
+    "status": "auto"
   },
   {
     "idloc": 5990,
     "strid": "GameCenterAccountPasswordTooShort",
     "source_sha256": "f782b35b6f3fe4377d4c81f424cee95c6c166d79e7c36a5e7dc597719080b816",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "密码太短",
+    "status": "auto"
   },
   {
     "idloc": 5991,
     "strid": "GameCenterAccountPasswordTooLong",
     "source_sha256": "1c9fae3f720e7d86e191e3359c817c8e7fed6762ab9445de600dd68f25308d5b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "密码太长",
+    "status": "auto"
   },
   {
     "idloc": 5992,
@@ -23020,120 +23020,120 @@
     "idloc": 5993,
     "strid": "GameCenterAccountServerInternalError",
     "source_sha256": "559086ee06f8e27d0b2a34b3820603a95fd5745108e1760076ef27e38d217626",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "服务器处理错误",
+    "status": "auto"
   },
   {
     "idloc": 5994,
     "strid": "GameCenterAccountInvalide",
     "source_sha256": "5b435b416a859e72295fc0bf0eff8f794bb7096d2aeb746e96462d460e3521fd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "档案信息无效",
+    "status": "auto"
   },
   {
     "idloc": 5995,
     "strid": "GameCenterAccountUsernameDisallowed",
     "source_sha256": "55427b49d8bd2e099a1db7dc95fed92b092d0561f59d2fa958b19e0aa9f68e8c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "档案名称被禁用",
+    "status": "auto"
   },
   {
     "idloc": 5996,
     "strid": "GameCenterAccountEmailInvalid",
     "source_sha256": "f6a98736081f89bbe1642ce8f755b624a18f7dc36829ddb2629b48ab0e308caa",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "邮箱地址无效",
+    "status": "auto"
   },
   {
     "idloc": 5997,
     "strid": "GameCenterAccountEmailDisallowed",
     "source_sha256": "9843b8f1a43b9dd652a62eb98e6b9c2f58b7988a3c185186b325af7b7453b6d0",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "该邮箱地址被禁用",
+    "status": "auto"
   },
   {
     "idloc": 5998,
     "strid": "GameCenterAccountPlayerKeyBanned",
     "source_sha256": "c52c5d3b8ba8de202df453a8b3db497cb533385ef6a551780406c55e55b8540e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "该玩家密钥已被封禁",
+    "status": "auto"
   },
   {
     "idloc": 5999,
     "strid": "GameCenterAccountPlayerKeyMaxAccountReached",
     "source_sha256": "e15e6f98bebce758e0b278c81ff63802db8a1f14941d0a00d3ebcf18408645fa",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "该玩家密钥可创建的多人档案已达上限（最多 3 个）。\n可以在游戏启动页点击“管理档案”删除档案：选择要删除的档案并点击“删除”，下页勾选“删除多人档案”后点击“确定”。注意这会删除该档案的所有数据：存档、生涯、回放等。\n若忘记在线多人档案信息，可通过“找回档案”按钮恢复：输入玩家密钥并点击“确定”，随后会收到包含信息的邮件。",
+    "status": "auto"
   },
   {
     "idloc": 6000,
     "strid": "GameCenterAccountPlayerKeyNotFound",
     "source_sha256": "2e18d0196263649d336e4243f49fe86b643d75f29c9386cf3ec7df635a713695",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "未找到玩家密钥",
+    "status": "auto"
   },
   {
     "idloc": 6001,
     "strid": "GameCenterAccountNotOnThisKey",
     "source_sha256": "946b37b1a873a2a4b36c8bbff7174a58ea19d5c18353e36caed84a65f743efaa",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "该档案名称已存在，请换一个名称连接。",
+    "status": "auto"
   },
   {
     "idloc": 6002,
     "strid": "GameCenterBuddyActionSuccessfull",
     "source_sha256": "aaab8e9d7e9fcbe394c0202a171d61237701350b78c6aa1025e928bd071b7844",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "操作成功完成",
+    "status": "auto"
   },
   {
     "idloc": 6003,
     "strid": "GameCenterBuddyOfferAlreadyExist",
     "source_sha256": "514b06c6b63272fc1133eb76e8c367ff33836775c1c1b8b6f0c2d679f99ef57c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已向该玩家发出邀请",
+    "status": "auto"
   },
   {
     "idloc": 6004,
     "strid": "GameCenterBuddyOfferDoNotExist",
     "source_sha256": "a4a73b5fe103024f80e7c0e838578d2214c1f454e3abf1b78218cf35c50b50cb",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "未找到邀请",
+    "status": "auto"
   },
   {
     "idloc": 6005,
     "strid": "GameCenterBuddyRelationShipAlreadyExist",
     "source_sha256": "807d5e7f74379d8e2db146baf663ed158b0a6113f6e45415913d2143c108f3c6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你已与该玩家建立联系",
+    "status": "auto"
   },
   {
     "idloc": 6006,
     "strid": "GameCenterBuddyRelationShipDoNotExist",
     "source_sha256": "5c6212b1971c5b3d52dd8282af085e3246fc880026ecaf0ebf2768e40ec91124",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "未找到你与该玩家的联系",
+    "status": "auto"
   },
   {
     "idloc": 6007,
     "strid": "GameCenterBuddyPlayerDoNotExist",
     "source_sha256": "29b01b2e35877975adf623171a529221908ad63c64bb941eef258dcb5caa1eb1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "未找到该玩家",
+    "status": "auto"
   },
   {
     "idloc": 6008,
     "strid": "GameCenterBuddyEmptyPlayerName",
     "source_sha256": "19b0cd60a4abcd815704dce14aec3742e065805951a8c2c463563403ddeaca5c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "玩家名称为空",
+    "status": "auto"
   },
   {
     "idloc": 6009,
     "strid": "GameCenterBuddyPlayerNameIsYours",
     "source_sha256": "63abf44bad67e52f7bdb095075d69994af25b9f8d21f3189b19292614b1e7eab",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "这是你自己的玩家名称",
+    "status": "auto"
   },
   {
     "idloc": 6010,
@@ -23155,64 +23155,64 @@
     "idloc": 6012,
     "strid": "GameCenterJoinRoomCannotJoinRoomNotFound",
     "source_sha256": "842f72ecdb145039e934917d784db23133acd869b0ce51c319224e648b7a0b5a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "未找到游戏",
+    "status": "auto"
   },
   {
     "idloc": 6013,
     "strid": "GameCenterJoinRoomCannotJoin",
     "source_sha256": "4d380a266328d52c4f47950ec12e40ea8c5bf1bf9fd5782f315648f50215573e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "无法加入游戏",
+    "status": "auto"
   },
   {
     "idloc": 6014,
     "strid": "GameCenterBadGameVersion",
     "source_sha256": "62551d83ae3ad2cc75a68469ee4424469770b306f454893699d23436dd6e54d1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "此版本不支持在线游戏",
+    "status": "auto"
   },
   {
     "idloc": 6015,
     "strid": "GameCenterAccountWrongLoginPassword",
     "source_sha256": "bc90bcd8e3a644d6732435d761a8a2bbf8a7ab2f2b0ed91321446a75373d6e63",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "登录名或密码错误。",
+    "status": "auto"
   },
   {
     "idloc": 6016,
     "strid": "GameCenterAccountAlreadyConnected",
     "source_sha256": "9d97994c5931e4b1bbd4f5b234017f649c0c47ef56a957f0da360ae2b79bb413",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "该档案已连接",
+    "status": "auto"
   },
   {
     "idloc": 6017,
     "strid": "GameCenterAccountLoginMappedToAnotherKey",
     "source_sha256": "9bbd28f324f5311f2de36ef05f5311fa1777073bb211772ec0ea4745487e88a2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "该档案已关联其他密钥",
+    "status": "auto"
   },
   {
     "idloc": 6018,
     "strid": "GameCenterGameCreationInProgess",
     "source_sha256": "4390344c8e18c05bc081dd777021f9dae2ba92374e3ad8f263a8f180e6ea75fd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "正在创建游戏",
+    "status": "auto"
   },
   {
     "idloc": 6019,
     "strid": "GameCenterLobby",
     "source_sha256": "911ea89c43d9dbb85f5f25fdebc52e6f20816903b5946e36a1163d94d74c2040",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "房间",
+    "status": "auto"
   },
   {
     "idloc": 6020,
     "strid": "GameCenterGame",
     "source_sha256": "5c412a262086b9701cda06302f6667f9265b1807d0368fcec6cc03bf64fc250b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "游戏",
+    "status": "auto"
   },
   {
     "idloc": 6021,
@@ -23225,15 +23225,15 @@
     "idloc": 6022,
     "strid": "GameCenterStatusOnline",
     "source_sha256": "0d21bd52022ca7f7e97109d28d327da1e68cc0bedd9713b2dc2b49d3aa104392",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在线",
+    "status": "auto"
   },
   {
     "idloc": 6024,
     "strid": "GameCenterStatusIngame",
     "source_sha256": "0a6a1ac999b5e96c355af900b2ddae235cfab663c0c2b6ac9edc49437941538c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在游戏中",
+    "status": "auto"
   },
   {
     "idloc": 6025,
