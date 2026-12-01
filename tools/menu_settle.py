@@ -79,8 +79,18 @@ def main():
                 fh.seek(pos)
                 chunk = fh.read()
                 pos = fh.tell()
-            if ("DisplayPage: Page_Home(1) [from: Page_Principale(7)]" in chunk
-                    or "DisplayPage: Page_Principale(7) [from: Page_ConnexionReseau(11)]" in chunk):
+            # 退出生涯/回主菜单的多种标记
+            trigger = False
+            for marker in (
+                "DisplayPage: Page_Home(1) [from: Page_Principale(7)]",
+                "DisplayPage: Page_Home(1) [from: Page_PreRace(16)]",
+                "[game] switching from state MainPage to state Home with action QuitGame",
+                "DisplayPage: Page_Home(1) [from: Page_Intro(12)]",
+            ):
+                if marker in chunk:
+                    trigger = True
+                    break
+            if trigger:
                 log("检测到回到主菜单，开始结算存档...")
                 time.sleep(5)   # 等游戏把存档写完
                 try:
