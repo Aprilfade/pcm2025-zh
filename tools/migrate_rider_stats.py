@@ -97,11 +97,11 @@ def main():
             v = old_cy[col][oi]
             if isinstance(v, int) and v not in SENT:
                 set_int(new_data, "DYN_cyclist", col, ni, v)
-        # 合同继承
-        old_cid = old_cy.get("fkIDcontract", [0] * len(old_cy["IDcyclist"]))[oi]
-        old_ci = contract_by_cyclist.get(old_cid)
-        new_cid = new_cy.get("fkIDcontract", [0] * len(new_cy["IDcyclist"]))[ni]
-        new_ci = new_contract_by_cyclist.get(new_cid)
+        # 合同继承：按车手 ID 找新车手的生效合同行
+        old_rid = old_cy["IDcyclist"][oi]
+        new_rid = new_cy["IDcyclist"][ni]
+        old_ci = contract_by_cyclist.get(old_rid)
+        new_ci = new_contract_by_cyclist.get(new_rid)
         if new_ci is not None:
             if old_ci is not None:
                 set_int(new_data, "DYN_contract_cyclist", "finan_i_period_wage", new_ci,
@@ -111,6 +111,7 @@ def main():
             set_int(new_data, "DYN_contract_cyclist", "iYearBegin", new_ci, 2025)
             set_int(new_data, "DYN_contract_cyclist", "iYearEnd", new_ci, args.contract_end)
             set_int(new_data, "DYN_contract_cyclist", "fkIDteam", new_ci, new_team)
+            set_int(new_data, "DYN_contract_cyclist", "gene_b_active_contract", new_ci, 1)
         copied += 1
 
     print(f"继承数值/合同的队员: {copied} 人")
