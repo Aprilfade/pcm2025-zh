@@ -88,6 +88,7 @@ def main():
     save = newest_save(args.cloud)
     last_mtime = save.stat().st_mtime if save else 0
     last_change = 0.0
+    last_refresh = 0.0
     log(f"菜单结算守护启动（日志触发 + 存档静置 {args.idle:.0f}s 触发）")
 
     while True:
@@ -125,6 +126,21 @@ def main():
                     settle(args.cloud)
         except Exception:
             pass
+
+        # 游戏运行中：定期刷新任务（完成即换新，奖励进待结算池）
+        now = time.time()
+        if now - last_refresh >= 15:
+            last_refresh = now
+            try:
+                import io as _io
+                from contextlib import redirect_stdout as _rd
+                buf = _io.StringIO()
+                with _rd(buf):
+                    sc.refresh_tasks(args.cloud)
+                for line in buf.getvalue().splitlines():
+                    log(line)
+            except Exception as exc:
+                log(f"刷新任务失败: {exc}")
 
         time.sleep(args.interval)
 

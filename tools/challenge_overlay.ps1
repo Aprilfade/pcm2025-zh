@@ -59,7 +59,8 @@ function Update-Panel {
         $lines.Add(("     当前 " + $it.current + " / 目标 " + $it.target + "   奖金 " + ("{0:N0}" -f [double]$it.reward) + " EUR"))
     }
     $lines.Add("")
-    $lines.Add("已达成奖金合计: " + ("{0:N0}" -f [double]$st.total) + " EUR")
+    $lines.Add("待结算奖励: " + ("{0:N0}" -f [double]$st.pending) + " EUR（回主菜单入账）")
+    $lines.Add("累计已发: " + ("{0:N0}" -f [double]$st.total) + " EUR")
     if ($st.settled) { $lines.Add("状态: 本赛季已结算") } else { $lines.Add("状态: 进行中（实时刷新）") }
     $title.Text = "PCM2025 赛季挑战 " + $st.season
     $body.Text = ($lines -join "`r`n")

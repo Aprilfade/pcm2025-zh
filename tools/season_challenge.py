@@ -493,10 +493,12 @@ def cmd_panel(save, out_path=None):
         path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
         created = True
     out = {"save": save.name, "season": m["season"], "date": m["date"],
-           "items": [], "total": 0, "settled": False, "has_state": True, "created": created}
+           "items": [], "total": 0, "pending": 0, "settled": False,
+           "has_state": True, "created": created}
     if True:
         state = json.loads(path.read_text(encoding="utf-8-sig"))
         out["settled"] = bool(state.get("settled"))
+        out["pending"] = int(state.get("pending", 0))
         if not out["settled"]:
             for ch in state["challenges"]:
                 value = progress(ch, m, state["snapshot"])
@@ -673,108 +675,107 @@ def settle_msg(state, total, results, prefix=""):
     return make_safe("\n".join(msg))
 
 
-def cmd_auto(cloud_dir):
-    """Exit hook: pay every newly achieved challenge reward right away.
-
-    Cumulative challenges are paid as soon as they are reached (no need to
-    wait for the season end); rank/budget challenges are paid at the season
-    end.  Already paid challenges are recorded in state["paid"] so nothing is
-    paid twice.
-    """
-    cloud = Path(cloud_dir)
-    saves = []
-    for pat in ("Career_*.cdb", "ProCyclist_*.cdb", "*.cdb"):
-        for f in cloud.glob(pat):
-            if f.stem in ("Career", "") or "-" in f.stem:
-                continue
-            if f not in saves:
-                saves.append(f)
-    if not saves:
-        print("没有找到生涯存档")
-        return
-    save = max(saves, key=lambda f: f.stat().st_mtime)
+def refresh_tasks(cloud_dir):
+    """Live: 完成的任务立即换新，奖励累计到 pending（不写存档）。"""
+    save = latest_save_in(Path(cloud_dir))
+    if save is None:
+        return None
     data = bytearray(read_cdb(str(save)))
     m = metrics(data)
+    path = state_path(save, m["season"])
+    if not path.exists():
+        return None
+    state = json.loads(path.read_text(encoding="utf-8-sig"))
+    if state.get("settled"):
+        return None
+    collected = set(state.get("collected", []))
+    changed = False
+    season_end = is_season_end(m)
+    for idx, ch in enumerate(state["challenges"]):
+        key = ch.get("id") or ch.get("label")
+        if key in collected:
+            continue
+        value = progress(ch, m, state["snapshot"])
+        if not achieved(ch, value):
+            continue
+        if ch["kind"] in RANK_KINDS and not season_end:
+            continue
+        state["pending"] = int(state.get("pending", 0)) + int(ch["reward"])
+        collected.add(key)
+        changed = True
+        if not season_end:
+            try:
+                state["challenges"][idx] = next_challenge(state, m)
+            except Exception:
+                pass
+        print(f"任务达成: {ch['label']} +{ch['reward']:,} EUR（累计待结算）")
+    if changed:
+        state["collected"] = sorted(collected)
+        path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    return save, m, path, state
 
-    total_sum = 0
-    msgs = []
-    team_id = None
-    for path in sorted(STATE_DIR.glob(save.stem + "-*.json")):
-        try:
-            st = json.loads(path.read_text(encoding="utf-8-sig"))
-        except Exception:
-            continue
-        if st.get("settled"):
-            continue
-        # 存档被游戏覆盖（状态日期领先于存档）时，任务链与存档不一致，重建
-        if st.get("date", 0) > m["date"]:
-            fresh = build_state(m, str(save))
-            path.write_text(json.dumps(fresh, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"{save.name}: 存档被游戏覆盖，已按当前存档重建任务链")
-            continue
-        team_id = team_id if team_id is not None else st["team_id"]
-        if st["season"] < m["season"]:
-            lp = st.get("last_progress")
-            if not lp:
-                print(f"{save.name}: 赛季 {st['season']} 没有进度快照，跳过")
-                continue
-            mm = lp["metrics"]
-        elif st["season"] == m["season"]:
-            mm = m
-            st["last_progress"] = {"date": m["date"], "season": m["season"],
-                                   "metrics": {k: v for k, v in m.items()}}
-        else:
-            continue
 
-        paid = set(st.get("paid", []))
-        season_end = is_season_end(mm)
-        newly = []
-        for idx, ch in enumerate(st["challenges"]):
-            key = ch.get("id") or ch.get("label")
-            if key in paid:
-                continue
-            value = progress(ch, mm, st["snapshot"])
-            if not achieved(ch, value):
-                continue
-            if ch["kind"] in RANK_KINDS and not season_end:
-                continue
-            newly.append((idx, ch, value, key))
-        if newly:
-            reward = sum(ch["reward"] for _i, ch, _v, _k in newly)
-            st.setdefault("paid", []).extend(k for _i, _c, _v, k in newly)
-            # 完成后自动换新任务（赛季末不再换）
-            if not season_end:
-                for idx, _ch, _v, _k in newly:
-                    try:
-                        st["challenges"][idx] = next_challenge(st, mm)
-                    except Exception:
-                        pass
-            st["paid_total"] = st.get("paid_total", 0) + reward
-            total_sum += reward
-            lines = [f"赛季挑战达成奖励（{st['season']} 赛季）："]
-            for _i, ch, value, _k in newly:
-                lines.append(f"达成 {ch['label']}（当前 {fmt_value(ch, value)}） +{ch['reward']:,} EUR")
-            lines.append("")
-            lines.append(f"本次入账 {'+' if reward > 0 else ''}{reward:,} EUR，已计入车队预算。")
-            msgs.append((mm["date"], "\n".join(lines)))
-            paid_now = set(st["paid"])
-            if all((c.get("id") or c.get("label")) in paid_now for c in st["challenges"]) and season_end:
-                st["settled"] = True
-                st["settled_at"] = datetime.now().isoformat()
-                st["result"] = st.get("paid_total", 0)
-        path.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+def latest_save_in(cloud):
+    best = None
+    for f in Path(cloud).glob("*.cdb"):
+        if "-" in f.stem:
+            continue
+        if best is None or f.stat().st_mtime > best.stat().st_mtime:
+            best = f
+    return best
 
-    if total_sum:
-        set_team_budget(data, team_id, max(0, m["budget"] + total_sum))
-        add_finance_income(data, m["date"], total_sum, "赛季挑战奖励")
-        adjust_balance(data, total_sum)
-        for date, text in msgs:
-            inject_news(data, "board@team.com", date, make_safe(text))
+
+def cmd_auto(cloud_dir):
+    """Menu trigger: refresh completed tasks, then pay the pending pool at once."""
+    save = latest_save_in(Path(cloud_dir))
+    if save is None:
+        print("没有找到生涯存档")
+        return
+    data = bytearray(read_cdb(str(save)))
+    m = metrics(data)
+    path = state_path(save, m["season"])
+    if not path.exists():
+        print(f"{save.name}: 本赛季还没有任务（回到菜单后自动生成）")
+        return
+    state = json.loads(path.read_text(encoding="utf-8-sig"))
+    if state.get("settled"):
+        print(f"{save.name}: 本赛季已结算")
+        return
+    collected = set(state.get("collected", []))
+    season_end = is_season_end(m)
+    for idx, ch in enumerate(state["challenges"]):
+        key = ch.get("id") or ch.get("label")
+        if key in collected:
+            continue
+        value = progress(ch, m, state["snapshot"])
+        if not achieved(ch, value):
+            continue
+        if ch["kind"] in RANK_KINDS and not season_end:
+            continue
+        state["pending"] = int(state.get("pending", 0)) + int(ch["reward"])
+        collected.add(key)
+        print(f"任务达成: {ch['label']} +{ch['reward']:,} EUR")
+        if not season_end:
+            try:
+                state["challenges"][idx] = next_challenge(state, m)
+            except Exception:
+                pass
+    state["collected"] = sorted(collected)
+
+    pending = int(state.get("pending", 0))
+    if pending > 0:
+        set_team_budget(data, state["team_id"], max(0, m["budget"] + pending))
+        add_finance_income(data, m["date"], pending, "赛季挑战奖励")
+        adjust_balance(data, pending)
+        state["pending"] = 0
+        state["paid_total"] = state.get("paid_total", 0) + pending
         backup = save_with_backup(save, data)
-        print(f"{save.name}: 本次结算 {'+' if total_sum > 0 else ''}{total_sum:,} EUR")
-        print(f"预算: {m['budget']:,} -> {max(0, m['budget'] + total_sum):,} EUR（备份 {backup.name}）")
+        path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"{save.name}: 本次结算 {'+' if pending > 0 else ''}{pending:,} EUR")
+        print(f"预算: {m['budget']:,} -> {max(0, m['budget'] + pending):,} EUR（备份 {backup.name}）")
     else:
-        print(f"{save.name}: 暂无新增达成的挑战")
+        path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"{save.name}: 暂无新增达成的任务")
 
 
 def main():
