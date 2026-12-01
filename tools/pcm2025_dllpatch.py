@@ -1,4 +1,4 @@
-"""Patch the PCM2025 game DLL so the UI font can render the added CJK glyphs.
+﻿"""Patch the PCM2025 game DLL so the UI font can render the added CJK glyphs.
 
 The atlases built by tools/pcm2025_font.py append the translated CJK glyphs at
 sprite positions 256.. (after 32 placeholders) and keep Latin text untouched.
@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from pcm2025_font import PAK_NAME  # noqa: F401  (keeps build ordering explicit)
 
 ORIGINAL_SHA = "4e8027f7db6975dd86128c74c42c22eb18a7f08ccae2776cfeaa26076e44e80a"
-SECTION_NAME = b".cjkext\0\0"
+SECTION_NAME = b".cjkext\0"   # exactly 8 bytes (PE section name)
 TABLE_ENTRIES = 0x10000
 PAYLOAD = ROOT / "build" / "payload"
 PLAN = ROOT / "build" / "fontbuild" / "plan.json"
@@ -45,6 +45,8 @@ def main():
     ap.add_argument("--dll", type=Path, required=True, help="original GameCyclingDLL_Master.dll")
     ap.add_argument("--out", type=Path, default=PAYLOAD / "GameCyclingDLL_Master.dll")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--plan", type=Path, default=PLAN)
+    ap.add_argument("--trace", action="store_true", help="log char codes reaching the map hook into the injected section")
     args = ap.parse_args()
 
     data = bytearray(args.dll.read_bytes())
@@ -52,7 +54,7 @@ def main():
     if digest != ORIGINAL_SHA:
         raise SystemExit(f"unexpected DLL sha256 {digest}; restore the original DLL first")
 
-    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
     mapping = {ord(ch): pos for ch, pos in plan["mapping"].items()}
     if not mapping:
         raise SystemExit("plan.json has no mapping")
@@ -92,6 +94,22 @@ def main():
 
     # ---- 1) UTF8 -> sprite index map -----------------------------------
     label("map")
+    if args.trace:
+        emit("8B05")                        # mov eax,[rip+idx]
+        fixups.append((len(code), "trace_idx"))
+        code.extend(b"\0\0\0\0")
+        emit("89C1 81E1FF030000")           # mov ecx,eax; and ecx,0x3FF
+        emit("488D05")                      # lea rax,[rip+buf]
+        fixups.append((len(code), "trace_buf"))
+        code.extend(b"\0\0\0\0")
+        emit("891488")                      # mov [rax+rcx*4],edx
+        emit("8B05")                        # mov eax,[rip+idx]
+        fixups.append((len(code), "trace_idx"))
+        code.extend(b"\0\0\0\0")
+        emit("FFC0")                        # inc eax
+        emit("8905")                        # mov [rip+idx],eax
+        fixups.append((len(code), "trace_idx"))
+        code.extend(b"\0\0\0\0")
     emit("81FAFFFF0000")                    # cmp edx,0xFFFF
     jmp("0F87", "fallback")                 # ja fallback
     emit("488D05")                          # lea rax,[rip+table]
@@ -135,6 +153,15 @@ def main():
     for codepoint, index in mapping.items():
         struct.pack_into("<I", table, codepoint * 4, index)
     code.extend(table)
+    trace_area = None
+    if args.trace:
+        code.extend(b"\0" * (align(len(code), 16) - len(code)))
+        label("trace_idx")
+        code.extend(struct.pack("<I", 0))
+        code.extend(b"\0" * 12)
+        label("trace_buf")
+        code.extend(b"\0" * (1024 * 4))
+        trace_area = (labels["trace_idx"], labels["trace_buf"])
 
     for pos, target in fixups:
         dest = labels[target] if isinstance(target, str) else target
@@ -189,8 +216,11 @@ def main():
     for p in patches:
         print(f"  {p['rva']}: {p['before']} -> {p['after']}")
     print(f"注入段: rva {base:#x}, 代码 {endcode} 字节 + 表 {len(table)} 字节")
+    if trace_area:
+        print(f"TRACE idx rva={trace_area[0]:#x} buf rva={trace_area[1]:#x}")
     print(f"输出: {out}  ({len(data)} 字节)")
 
 
 if __name__ == "__main__":
     main()
+
