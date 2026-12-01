@@ -12163,43 +12163,43 @@
     "idloc": 2895,
     "strid": "RAINBOW_JERSEY",
     "source_sha256": "b1f7b2eed6414eebfeccbd1552c80e93b5c70209cc660cb6a62bf90b14e76b71",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "彩虹",
+    "status": "auto"
   },
   {
     "idloc": 2898,
     "strid": "VIOLET",
     "source_sha256": "2a36428839a37e680cdce701c1100a695cf2cac101f81f594ba4ec8c8c8a8d3b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "紫罗兰",
+    "status": "auto"
   },
   {
     "idloc": 2905,
     "strid": "igSupply",
     "source_sha256": "409b4a12ca324304dd2f23d71a03f92d4a81d8337e9ac3cfb0e9f8b052e5398b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "水壶",
+    "status": "auto"
   },
   {
     "idloc": 2906,
     "strid": "Accepted",
     "source_sha256": "a00fb0c50741f81bb51d35b4475a4357f8039aabd896a21036bc516839401595",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已接受",
+    "status": "auto"
   },
   {
     "idloc": 2907,
     "strid": "ProgramType",
     "source_sha256": "af4af737751dc08076fc29c3e4e753ffd62bab0afde4e0b1b26ab710eee0c849",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "计划类型",
+    "status": "auto"
   },
   {
     "idloc": 2908,
     "strid": "ExerciceType",
     "source_sha256": "9bc3516b784aceb156fb7e182b697e3f2aae96fa300e13aaad39085a986f02a6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "训练",
+    "status": "auto"
   },
   {
     "idloc": 2909,
@@ -12240,8 +12240,8 @@
     "idloc": 2924,
     "strid": "AGRESSIVENESS",
     "source_sha256": "b09b92d9bb269728f8ed0b6e3c6c891def776ebeac8525cfe884a6a2b4c15297",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "攻击性",
+    "status": "auto"
   },
   {
     "idloc": 2929,
@@ -12261,15 +12261,15 @@
     "idloc": 2932,
     "strid": "SimulationRapide",
     "source_sha256": "a4f10f6607d99f7c697eaf9b28867476292c8b81b3251338ca7f31ef28be611d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "快速模拟",
+    "status": "auto"
   },
   {
     "idloc": 2933,
     "strid": "",
     "source_sha256": "1f61437f1345c81b92ab015275a93355effee137ef148208332f67676b317bd3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "训练计划",
+    "status": "auto"
   },
   {
     "idloc": 2934,
@@ -12282,36 +12282,36 @@
     "idloc": 2935,
     "strid": "TrainingWeek",
     "source_sha256": "6602a390a830a9d2c1aa5835cceef3e3a1ebeacdfe770544dc65511a992bb0ad",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "训练周",
+    "status": "auto"
   },
   {
     "idloc": 2938,
     "strid": "Repetition",
     "source_sha256": "8dba6bdfdceaf274ccb781dcd2300e053993b8791fc6ccc6eeb6531d4bd423e7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "重复次数",
+    "status": "auto"
   },
   {
     "idloc": 2940,
     "strid": "MedicalReport",
     "source_sha256": "252c957ab8ccc772e2e94eb2b8936529470fc10b1502bdda25dc124abca40405",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "医疗报告",
+    "status": "auto"
   },
   {
     "idloc": 2941,
     "strid": "MedicalDistribution",
     "source_sha256": "b4fedf0728a721ef948e0cf4388687303c8b50b497e1b529f7602443b94ba3b8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "医疗分配",
+    "status": "auto"
   },
   {
     "idloc": 2942,
     "strid": "MedicalDiagram",
     "source_sha256": "c3350a04e1d0626b5e24850bf5d0eb1b8e55b3bd7b42a705fc0c5a9a550a3ca3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "医疗图表",
+    "status": "auto"
   },
   {
     "idloc": 2946,
@@ -12354,57 +12354,57 @@
     "idloc": 2959,
     "strid": "new_login",
     "source_sha256": "c8507ef3862f562a24cde5418d41436c93cccac2cdd273498ccb7e14bd5a6a44",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "请输入登录名",
+    "status": "auto"
   },
   {
     "idloc": 2961,
     "strid": "AlwaysInvited",
     "source_sha256": "0d510f1fb3787d6c31755be7cc5fcf29f3d38300ef13a8fda2afd4f3e3e9951a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "总是被邀请",
+    "status": "auto"
   },
   {
     "idloc": 2966,
     "strid": "Prerace",
     "source_sha256": "e955fef4cadac44ce542d135655e31ce343841ac36d1bff296c2c9562a1d050b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛前",
+    "status": "auto"
   },
   {
     "idloc": 2967,
     "strid": "Cyclist_orders",
     "source_sha256": "e82b8d36e25b72641e2019a0424e5986c55644642f7e1d71f12ae45871dd48a8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车手指令",
+    "status": "auto"
   },
   {
     "idloc": 2968,
     "strid": "DescrDirection",
     "source_sha256": "f4b05c3c4cf64d87fd1bbf300be408bbd07e88bd0e04bed25ab4fd8880a191d6",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "负责车队、战术和训练营监督",
+    "status": "auto"
   },
   {
     "idloc": 2969,
     "strid": "DescrFormation",
     "source_sha256": "f6723eee7cbd80d9461c57e223c9f6a5ae4cfd0d4284f575076208fc860b5212",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "训练和指导年轻车手的能力",
+    "status": "auto"
   },
   {
     "idloc": 2970,
     "strid": "DescrFinances",
     "source_sha256": "798bed0877b06be7a63ba739fa78ff3722436cd75a029b0646c98869910c73ef",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "更容易签下合同",
+    "status": "auto"
   },
   {
     "idloc": 2971,
     "strid": "DescrRelations",
     "source_sha256": "d0da0858fed56e32abd771055e6f4a4abefa36e3b63dc4715d84fcf0bb5056f1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "有助于经理与车手之间的沟通。",
+    "status": "auto"
   },
   {
     "idloc": 2972,
@@ -12424,8 +12424,8 @@
     "idloc": 2976,
     "strid": "Effort",
     "source_sha256": "4387e5d3966fc436532792769763cd1ab7cccd6464d4c01c2b91261894e96b77",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "努力",
+    "status": "auto"
   },
   {
     "idloc": 2977,
@@ -12473,15 +12473,15 @@
     "idloc": 2983,
     "strid": "YouCannotKickTheHostPlayer",
     "source_sha256": "859f8a4a0f90d054e35eea9fcb11e3e60d76b0ba1b0e7933e1d16a3478d03351",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "不能踢出房主。",
+    "status": "auto"
   },
   {
     "idloc": 2984,
     "strid": "SelectPlayerToKick",
     "source_sha256": "7fd481118a4badd1d778f8a3783112ab4f261679734d2642d3171c364188e108",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "必须选择要踢出的玩家",
+    "status": "auto"
   },
   {
     "idloc": 2985,
@@ -12508,8 +12508,8 @@
     "idloc": 2988,
     "strid": "ModeSolo",
     "source_sha256": "a6db480094950db2d05e772472f669cdee70c7fe22fe107a3cb97891424bbd19",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "单人",
+    "status": "auto"
   },
   {
     "idloc": 2989,
@@ -12727,8 +12727,8 @@
     "idloc": 3021,
     "strid": "TM_Echange",
     "source_sha256": "9709653fc80ceb83ff874034ac132929f62898d352847637481cb96ac5cf2c76",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "交易",
+    "status": "auto"
   },
   {
     "idloc": 3022,
@@ -12755,15 +12755,15 @@
     "idloc": 3025,
     "strid": "TM_Casques",
     "source_sha256": "244284e3263e10ebc6fb777042ae5850eef509cc9b72d501ae0f6a254e359e66",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "头盔",
+    "status": "auto"
   },
   {
     "idloc": 3026,
     "strid": "TM_Choix_Materiel",
     "source_sha256": "b6328384586fc0637326acb37389853302953c00227d990636b8a6ee1f42fd4b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "装备选择",
+    "status": "auto"
   },
   {
     "idloc": 3027,
@@ -12776,8 +12776,8 @@
     "idloc": 3029,
     "strid": "TM_Info_Etape",
     "source_sha256": "5ed1a87c5d57a77d5b3587dd5ad914129f18d5120b362a1c8a36a13fd6ea23b4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛段信息",
+    "status": "auto"
   },
   {
     "idloc": 3030,
@@ -12804,8 +12804,8 @@
     "idloc": 3034,
     "strid": "TM_Palmares_Courses",
     "source_sha256": "f673d3ab97cf9cd0053ed559d3d5d3dea5644d9d37c0db98d1b110894df07b74",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "比赛冠军",
+    "status": "auto"
   },
   {
     "idloc": 3035,
@@ -12818,29 +12818,29 @@
     "idloc": 3036,
     "strid": "TM_Resultats_Equipe",
     "source_sha256": "1650b66accfb0731f2b3136008f1f92a521471de8953a836f6fb87fd0b73c5ab",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "车队成绩",
+    "status": "auto"
   },
   {
     "idloc": 3037,
     "strid": "TM_Palmares_Manager",
     "source_sha256": "f03212b43eec17322372c32347ae1caca22795119ebd50ef4115354aaa5ca04b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "经理记录",
+    "status": "auto"
   },
   {
     "idloc": 3038,
     "strid": "Aptitude",
     "source_sha256": "9c40ae32bd6bd868d855635f6d295120e965580a1182c2930a44c845569d1851",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "能力",
+    "status": "auto"
   },
   {
     "idloc": 3039,
     "strid": "CourbeProgression",
     "source_sha256": "fcdf657b8d0ed1dfe7f73481822d56e691b66ebaa62cd55bea72247d1fe7b840",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "成长曲线",
+    "status": "auto"
   },
   {
     "idloc": 3040,
@@ -12860,8 +12860,8 @@
     "idloc": 3042,
     "strid": "CyclistInfo_Custom",
     "source_sha256": "608d45c2e1cf969adc3df9c4c99895789af9f4bb7ad5a8f455dc37d668a255e4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "自定义选择",
+    "status": "auto"
   },
   {
     "idloc": 3043,
@@ -12909,15 +12909,15 @@
     "idloc": 3067,
     "strid": "Carbon",
     "source_sha256": "694c87c2e0b088915a129be46bb6ee159fa76d67625aeb705c3fc891a2544f43",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "碳纤维",
+    "status": "auto"
   },
   {
     "idloc": 3068,
     "strid": "Material",
     "source_sha256": "616cb218a65b982f61fd738e24ebe00d5a2ae039c0d386fed975a51d51b772f8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "材质",
+    "status": "auto"
   },
   {
     "idloc": 3069,
@@ -12953,15 +12953,15 @@
     "idloc": 3073,
     "strid": "Aluminium",
     "source_sha256": "3266ed9804f031b73f921416171ae481cb13f71ae6eba349ce732a9614d60de4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "铝合金",
+    "status": "auto"
   },
   {
     "idloc": 3074,
     "strid": "TitaniumCarbon",
     "source_sha256": "fb6f623221593f9d1f6aea7cf7106e98d0cb39f18ec91835d33c5339ed9a2f5f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "钛合金与碳纤维",
+    "status": "auto"
   },
   {
     "idloc": 3075,
@@ -12974,8 +12974,8 @@
     "idloc": 3100,
     "strid": "ListeObjectifs",
     "source_sha256": "fbb3a87d35e7d42b20d5c3e98c75c64c267d46218c1ff169cf1eec28a7f14703",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛季初设定的目标列表。",
+    "status": "auto"
   },
   {
     "idloc": 3101,
@@ -12988,8 +12988,8 @@
     "idloc": 3102,
     "strid": "TotalPoints",
     "source_sha256": "04c5a346ca27b78c9637778ea3cb517686b1302579bce3e383b3d8a6ec8f6e5e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已获得总积分",
+    "status": "auto"
   },
   {
     "idloc": 3103,
@@ -13002,8 +13002,8 @@
     "idloc": 3104,
     "strid": "InfoDialBoxChoixObjectifs",
     "source_sha256": "b687e45de8a941d0bbc3a394ccce61a7397481c4cbcc403c37ecf542fe5915d2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "这是我们与赞助商设定的目标列表，请从中选择。列表越难，可获得的奖金越高。",
+    "status": "auto"
   },
   {
     "idloc": 3105,
@@ -13037,15 +13037,15 @@
     "idloc": 3109,
     "strid": "Liste1",
     "source_sha256": "f384d24b168c99a263ab850cc0a514579a0fa985c2a9e1c52fb3b110650a80ec",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "列表 1",
+    "status": "auto"
   },
   {
     "idloc": 3110,
     "strid": "Liste2",
     "source_sha256": "bf8982cae8da1846451d52de84dc1424c24e2feb87dca0d0be954e18d2a1cf64",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "列表 2",
+    "status": "auto"
   },
   {
     "idloc": 3111,
@@ -13065,8 +13065,8 @@
     "idloc": 3115,
     "strid": "AskWildCard",
     "source_sha256": "b71f17195b2690d450704b3c6326cca31fbc6077fdfefdd52de55ab54482bf6d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "申请外卡",
+    "status": "auto"
   },
   {
     "idloc": 3116,
@@ -13100,29 +13100,29 @@
     "idloc": 3134,
     "strid": "BonusSensation",
     "source_sha256": "7853f2fa2ddb1e9056e34d8033a1ea9b0c52012ee3d48b524c915db64c65c226",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "多人模式下关闭比赛日状态和“感觉良好”",
+    "status": "auto"
   },
   {
     "idloc": 3135,
     "strid": "Indemnite",
     "source_sha256": "2b99b4d70435e95aac2a5b0fe9f1286ac033b46dec731828b7de558a17d869f5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "津贴",
+    "status": "auto"
   },
   {
     "idloc": 3136,
     "strid": "InscriptionsOver",
     "source_sha256": "f2d821044b6cd461da8a00ffacd67a5945e28edf6dc862343a7f299bdab0055f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "报名已截止，无法再回复此消息。",
+    "status": "auto"
   },
   {
     "idloc": 3137,
     "strid": "OfferEnded",
     "source_sha256": "752be58ac60f477273e338bc476c4d956d18f44fe1e34b408ce7025278294dca",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "该报价已失效。",
+    "status": "auto"
   },
   {
     "idloc": 3138,
@@ -13870,29 +13870,29 @@
     "idloc": 3400,
     "strid": "CarEasy001Name",
     "source_sha256": "5efdec896b6c05824a51314d904e76194177510b9d48342253f19a99319f7852",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "签下一名车手",
+    "status": "auto"
   },
   {
     "idloc": 3401,
     "strid": "CarEasy001Desc",
     "source_sha256": "7f01bb4bb0b6a8dcb43c69dc0a25b864db25d34d315f076aa95a30aef4e2c9f0",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你必须与一名新车手签约",
+    "status": "auto"
   },
   {
     "idloc": 3402,
     "strid": "CarEasy002Name",
     "source_sha256": "64a3efc23b3909ec3f4f533e1eac863eaadeb58e6a7a9610e853b362a1a7cb5a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "已过 1 周",
+    "status": "auto"
   },
   {
     "idloc": 3403,
     "strid": "CarEasy002Desc",
     "source_sha256": "ad0b7b4aa2a939065bcb5542bd31db527d7672689f6f4254221e4b4b13b2ec30",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "生涯推进一周",
+    "status": "auto"
   },
   {
     "idloc": 3404,
@@ -13905,22 +13905,22 @@
     "idloc": 3405,
     "strid": "CarEasy003Desc",
     "source_sha256": "005ee09b903b2569fc86eaf4e2d534e96dbbc6ab3f28cac5175f1d5173c0b463",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得一场比赛",
+    "status": "auto"
   },
   {
     "idloc": 3406,
     "strid": "CarEasy004Name",
     "source_sha256": "a613b5c54780008c4934c7764971065ff1c3e93d62a609b76fd136768971557c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "外卡",
+    "status": "auto"
   },
   {
     "idloc": 3407,
     "strid": "CarEasy004Desc",
     "source_sha256": "c034dc05ddd7956f38f21c6d39d39c8bf8ca4ed46815b59b4b714a8bf024cb39",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "以大陆车队身份获得外卡参加 Cya 世界巡回赛",
+    "status": "auto"
   },
   {
     "idloc": 3408,
@@ -13935,176 +13935,176 @@
     "idloc": 3409,
     "strid": "CarEasy005Desc",
     "source_sha256": "940ef57c82785c5ae9fa565c5b7f0ed6b5caf6921f6edde671cc184fc7689fdc",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "同一赛季为赞助商完成 3 个目标",
+    "status": "auto"
   },
   {
     "idloc": 3410,
     "strid": "CarMedi001Name",
     "source_sha256": "529441523bec75ececf4b98d5c326b733439d0312de1a334fa01e3f6720d1425",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "双冠",
+    "status": "auto"
   },
   {
     "idloc": 3411,
     "strid": "CarMedi001Desc",
     "source_sha256": "c963f6f9e13832417b9f34120d36f64f7d4216017ea32141a0fe4b05ae700391",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在一场比赛中包揽第一、第二名",
+    "status": "auto"
   },
   {
     "idloc": 3412,
     "strid": "CarMedi002Name",
     "source_sha256": "9805fd18f10a76774764a77b66ff687e033d8373373b0c0abed35bc49118f3f8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "塞尼德奖杯",
+    "status": "auto"
   },
   {
     "idloc": 3413,
     "strid": "CarMedi002Desc",
     "source_sha256": "d58c13b9d4777dcef04a4649e27fbdbff9daaa4c0dd0dff52378157d2cdbd7fd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你的车手赢得塞尼德奖杯",
+    "status": "auto"
   },
   {
     "idloc": 3414,
     "strid": "CarMedi003Name",
     "source_sha256": "8dbeeb6701a54760332a0d91a7c53e8a3421227a105659637be2d9a32d3edd2b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得 2.1 级赛事",
+    "status": "auto"
   },
   {
     "idloc": 3415,
     "strid": "CarMedi003Desc",
     "source_sha256": "afd8f528d321f57c5a6ee433845d26a96403618b5058866d5fe3acf2bd77f169",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得 2.1 级多日赛",
+    "status": "auto"
   },
   {
     "idloc": 3416,
     "strid": "CarMedi004Name",
     "source_sha256": "932080e53a6a7aa44c3509ab5e1e1e53d368e06156c062b0fba02c564e6cb5e7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得 2.Pro 级赛事",
+    "status": "auto"
   },
   {
     "idloc": 3417,
     "strid": "CarMedi004Desc",
     "source_sha256": "30f619270e6e53f5f62b7f70550208f10b6e24bd7c607c14ed39f08475023eb5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得 2.Pro 级多日赛",
+    "status": "auto"
   },
   {
     "idloc": 3418,
     "strid": "CarMedi005Name",
     "source_sha256": "e3c5d0799ce4c5123c755c6f66f03b1f7ba068038340a91cf55b11e4586d11cd",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "威望胜利",
+    "status": "auto"
   },
   {
     "idloc": 3419,
     "strid": "CarMedi005Desc",
     "source_sha256": "45b579555078feb9478af782e0be93a00e74a9f96a99019d5ea81aff578af2be",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得 CWT TOURS 级多日赛",
+    "status": "auto"
   },
   {
     "idloc": 3420,
     "strid": "CarMedi006Name",
     "source_sha256": "b1f7b2eed6414eebfeccbd1552c80e93b5c70209cc660cb6a62bf90b14e76b71",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "彩虹",
+    "status": "auto"
   },
   {
     "idloc": 3421,
     "strid": "CarMedi006Desc",
     "source_sha256": "343d5205b479ed1cc960a17a942c9711f62b830f8a2fe4af4f3f52ca98f38ecf",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "随国家队赢得公路世锦赛",
+    "status": "auto"
   },
   {
     "idloc": 3422,
     "strid": "CarMedi007Name",
     "source_sha256": "5e7461474e870ab966685e838e7280cfb63074289465b22cd7a5a86ba2a6ddcc",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "生意人",
+    "status": "auto"
   },
   {
     "idloc": 3423,
     "strid": "CarMedi007Desc",
     "source_sha256": "0c86a1a655eb0aa1af065d65bedcb950b5ccbf807d505ae540f9d2d2156bc7f7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "与赞助商签约",
+    "status": "auto"
   },
   {
     "idloc": 3424,
     "strid": "CarMedi008Name",
     "source_sha256": "dfc61d7c99c2ab6d2d5a8111ce7fa74f8fe6cfe2ea7edaced047adc8a79b1971",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "世界第一",
+    "status": "auto"
   },
   {
     "idloc": 3425,
     "strid": "CarMedi008Desc",
     "source_sha256": "fe59bab6e9e97b2a0824d9d0287ea1947e75881d796d3c54e44a3931d996a658",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛季末你的车手位列 Cya 世界巡回赛个人排名世界第一。",
+    "status": "auto"
   },
   {
     "idloc": 3426,
     "strid": "CarMedi009Name",
     "source_sha256": "6624962aaf4d57c9315ff0e7b96110a0a122d3fc59b38e4be521f372325d6e5c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "最佳车队",
+    "status": "auto"
   },
   {
     "idloc": 3427,
     "strid": "CarMedi009Desc",
     "source_sha256": "e33d68e737358418ce7ff39a26c55f5a179e1fe7bed2d396f345d142ac94e1ff",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛季末你的车队位列 Cya 世界巡回赛车队排名世界第一。",
+    "status": "auto"
   },
   {
     "idloc": 3428,
     "strid": "CarMedi010Name",
     "source_sha256": "6c5847491d2f6e1e55a6dde1f7c33c537dcde9a7c7a32115a06f705dc4e934af",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "顶级",
+    "status": "auto"
   },
   {
     "idloc": 3429,
     "strid": "CarMedi010Desc",
     "source_sha256": "20c6eee7236e04a5cb68e1eedc178e76d7475bc3d3af868cd420741a883a5190",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "率领大陆车队升入 Cya 世界巡回赛级别",
+    "status": "auto"
   },
   {
     "idloc": 3430,
     "strid": "CarMedi011Name",
     "source_sha256": "da87db242bdad1dc6e9459133d122408f1d99fd8b87c78c7fe252658941f5124",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "胃口大开",
+    "status": "auto"
   },
   {
     "idloc": 3431,
     "strid": "CarMedi011Desc",
     "source_sha256": "d57f71dcae7292a7970f1e81f866ba70aca229c350ec8589e4375b3515312d14",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你的车手同一赛季赢得超过 20 场比赛",
+    "status": "auto"
   },
   {
     "idloc": 3432,
     "strid": "CarMedi012Name",
     "source_sha256": "4e20ec43985017ca4131276e818d8c14c0069796e329f57d8bf859e94bf2671a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "默克斯",
+    "status": "auto"
   },
   {
     "idloc": 3433,
     "strid": "CarMedi012Desc",
     "source_sha256": "fae617058f34e891e9ca6bbda4d4c0ce6cd0513012bcc10632a7a891051b9952",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "你的车手同一赛季赢得超过 50 场比赛",
+    "status": "auto"
   },
   {
     "idloc": 3434,
@@ -14119,8 +14119,8 @@
     "idloc": 3435,
     "strid": "CarMedi013Desc",
     "source_sha256": "5b274a8a15ece63644d7b2874efdf98fd980dec236b437a6943438cef182842e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "同一赛季为赞助商完成 5 个目标",
+    "status": "auto"
   },
   {
     "idloc": 3436,
@@ -14133,288 +14133,288 @@
     "idloc": 3437,
     "strid": "CarHard001Desc",
     "source_sha256": "3fb004df3e1310b2dfd0cbbac92dceeec0d9fc5b99dfb6011282ef7839d09d36",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "同一赛季用同一名车手赢得阿登三冠（阿姆斯特尔黄金赛、瓦隆之箭、列日-巴斯通-列日）。",
+    "status": "auto"
   },
   {
     "idloc": 3438,
     "strid": "CarHard002Name",
     "source_sha256": "5e5caf575edde61096272a0397f853ac99609a6b8eb462ee822d4afcb52e6a74",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "世界之王",
+    "status": "auto"
   },
   {
     "idloc": 3439,
     "strid": "CarHard002Desc",
     "source_sha256": "7b8918f44b4b5273f5639cfc3d4d3e149f77eddc6aaee6622a3f774b7b9763df",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "同一年用同一名车手赢得两项世锦赛冠军",
+    "status": "auto"
   },
   {
     "idloc": 3440,
     "strid": "CarHard003Name",
     "source_sha256": "e805131efcc5c60f651606f614015686922ea30ebb58ba1bf862435b70a46f47",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "外星人",
+    "status": "auto"
   },
   {
     "idloc": 3441,
     "strid": "CarHard003Desc",
     "source_sha256": "a43f8142cf15130a87b24cd065cc41f24700f7e5b2f17de7dd98407922b39a09",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "同一年用同一名车手赢得 3 个大环赛",
+    "status": "auto"
   },
   {
     "idloc": 3442,
     "strid": "CarHard004Name",
     "source_sha256": "aafcf66017907edc2ed85b0af94e19d465b10f9749fbd7dde6744a57fa2a59f9",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "攻占巴士底狱",
+    "status": "auto"
   },
   {
     "idloc": 3443,
     "strid": "CarHard004Desc",
     "source_sha256": "c7826f5cb4e0a9c33ed06110b9d90f60e4b84b9e0cce6938013e0ad309cef935",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "用法国车手赢得环法！",
+    "status": "auto"
   },
   {
     "idloc": 3444,
     "strid": "CarHard005Name",
     "source_sha256": "4fb13bff94599e7875187ad7b1e60ff45b2558a91b17aa50cbc22d4f5f6679f1",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "10 个目标",
+    "status": "auto"
   },
   {
     "idloc": 3445,
     "strid": "CarHard005Desc",
     "source_sha256": "95f460e8bf19db5446ac82f9ce2c1ae1ab7cc2786b44cb453e9477578651db7c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "同一赛季为赞助商完成 10 个目标",
+    "status": "auto"
   },
   {
     "idloc": 3446,
     "strid": "CarHard006Name",
     "source_sha256": "dab037a002e6b54b5ec84d33a28709dcd0e926718d3fb33a2963ee20494856b8",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "5 年！",
+    "status": "auto"
   },
   {
     "idloc": 3447,
     "strid": "CarHard006Desc",
     "source_sha256": "140e21cc8b270a2aff956ed235ede93fc911025ae64baaa62399fdc72afe2b42",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在生涯模式中进入第 5 个赛季",
+    "status": "auto"
   },
   {
     "idloc": 3448,
     "strid": "RaceEasy001Name",
     "source_sha256": "263f32e3289024a43a5116d812429b8be594476833652f9a2db1c0c57a96958a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "前方视野",
+    "status": "auto"
   },
   {
     "idloc": 3449,
     "strid": "RaceEasy001Desc",
     "source_sha256": "5da97b7688613008c42295e04bc5f242cefb7cb6b214705691d52e815fd3f5f3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "至少在比赛最前方领骑 20 公里",
+    "status": "auto"
   },
   {
     "idloc": 3450,
     "strid": "RaceEasy002Name",
     "source_sha256": "005ee09b903b2569fc86eaf4e2d534e96dbbc6ab3f28cac5175f1d5173c0b463",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得一场比赛",
+    "status": "auto"
   },
   {
     "idloc": 3451,
     "strid": "RaceEasy002Desc",
     "source_sha256": "15184edd59e029e910571e2b45ebed9689840a9092c9e975ce7fea4fb4a2df15",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢下除计时赛外的任意比赛",
+    "status": "auto"
   },
   {
     "idloc": 3452,
     "strid": "RaceEasy003Name",
     "source_sha256": "2887700a363c07d7f216ca37f313c2ed3e005ba489b256f10006e089768d7c20",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得个人计时赛",
+    "status": "auto"
   },
   {
     "idloc": 3453,
     "strid": "RaceEasy003Desc",
     "source_sha256": "918327856d04f4df7fed862cb01b376fba394281f94d7cd32281809f561960a3",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得个人计时赛",
+    "status": "auto"
   },
   {
     "idloc": 3454,
     "strid": "RaceEasy004Name",
     "source_sha256": "cb7b0ca5bac1c91772957d27e6ddd0e5002bc1a2a16d5afb2ef2efdbe1fdb15a",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得团体计时赛",
+    "status": "auto"
   },
   {
     "idloc": 3455,
     "strid": "RaceEasy004Desc",
     "source_sha256": "bb586a9f96f6a85f7ea7826a849b6f0d6074a6158e929e945012750b9ea19a3f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得团体计时赛",
+    "status": "auto"
   },
   {
     "idloc": 3456,
     "strid": "RaceEasy005Name",
     "source_sha256": "f0e980436ce7796b507819e64c31364f065ff9fdf0e0fbfd9968f01c41a7a6a7",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "黄衫",
+    "status": "auto"
   },
   {
     "idloc": 3457,
     "strid": "RaceEasy005Desc",
     "source_sha256": "92024624a45ffe54f1bc5daa5ad759427682113bc9bf4f1ebe73db4d49975d32",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "穿上环法黄衫",
+    "status": "auto"
   },
   {
     "idloc": 3458,
     "strid": "RaceMedi001Name",
     "source_sha256": "8f9664485b426a0d4e6af16a7d34926a244e28d73ab6c52423a6eb452110841b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得环法",
+    "status": "auto"
   },
   {
     "idloc": 3459,
     "strid": "RaceMedi001Desc",
     "source_sha256": "bee028869bf382735ab0503a6c28779400d4bfa45ea43e0d9026d83bb32bdc53",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得环法总成绩冠军",
+    "status": "auto"
   },
   {
     "idloc": 3460,
     "strid": "RaceMedi002Name",
     "source_sha256": "660d7eb580abef169e04998cccc34d98c9686228676180e042df32156bc4db4e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得意大利超级环赛",
+    "status": "auto"
   },
   {
     "idloc": 3461,
     "strid": "RaceMedi002Desc",
     "source_sha256": "4bda24882a0c0dc90f4b36fa360ba146861c9e0030d613605003555e5504e8a4",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得意大利超级环赛总成绩冠军",
+    "status": "auto"
   },
   {
     "idloc": 3462,
     "strid": "RaceMedi003Name",
     "source_sha256": "240c11afd34c057bba4cf36aae6161d5fa05daa95cd793c316abfd391123fb26",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得环西班牙",
+    "status": "auto"
   },
   {
     "idloc": 3463,
     "strid": "RaceMedi003Desc",
     "source_sha256": "090b99a1a6a9302308edc1fd7689b2fd91cd30dfb64f14a96c7194bf8db01686",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得环西班牙总成绩冠军",
+    "status": "auto"
   },
   {
     "idloc": 3464,
     "strid": "RaceMedi004Name",
     "source_sha256": "086c4de9b174dcdb3ea87c7c070c998e260e388dbe13d9025b58bb07f41c778e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "古典赛猎手",
+    "status": "auto"
   },
   {
     "idloc": 3465,
     "strid": "RaceMedi004Desc",
     "source_sha256": "335165d40833d48bf052f4c676ea4848173b38c138a01fb7e0d49ef690f5c74f",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得五大古典赛（米兰-圣雷莫、环弗兰德斯、巴黎-鲁贝、列日-巴斯通-列日、伦巴第环赛）",
+    "status": "auto"
   },
   {
     "idloc": 3466,
     "strid": "RaceMedi005Name",
     "source_sha256": "4499f776cc22272e171133f73a40d1cea42721a68b4a3b0fe4feeaed9b275ca2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "七场颠簸之战",
+    "status": "auto"
   },
   {
     "idloc": 3467,
     "strid": "RaceMedi005Desc",
     "source_sha256": "aa6e278bb39c15fb7d3bfa56ca22656ac66946bfadf40c1ac219af925e771cf2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得以下 7 场比赛：新闻报环赛、屈尔内-布鲁塞尔-屈尔内、穿越弗兰德斯、E3 哈雷尔贝克、根特-韦弗尔海姆、环弗兰德斯、巴黎-鲁贝",
+    "status": "auto"
   },
   {
     "idloc": 3468,
     "strid": "RaceHard001Name",
     "source_sha256": "e6d91367a8f59aac1d80be23126b4cde2afce03c73ece50cec31374c77d26ebc",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "杜兰先生",
+    "status": "auto"
   },
   {
     "idloc": 3469,
     "strid": "RaceHard001Desc",
     "source_sha256": "3ad2e1f9edcccf9aa731c7641e36e13c94c8604c0869e42017612f1a72a841a0",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在最前方领骑超过 200 公里并最终夺冠",
+    "status": "auto"
   },
   {
     "idloc": 3470,
     "strid": "RaceHard002Name",
     "source_sha256": "246882a899f30e9dac1ac40d82cfa52e8038457d50216e66d9c014d5932bc4e0",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赛段追逐者",
+    "status": "auto"
   },
   {
     "idloc": 3471,
     "strid": "RaceHard002Desc",
     "source_sha256": "4c9d7006a6b75c567fea33cb5ed3ce24b170804464a277b901cd31e19b5c999c",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在大环赛中累计赢得 100 个赛段",
+    "status": "auto"
   },
   {
     "idloc": 3472,
     "strid": "RaceHard003Name",
     "source_sha256": "95f6a4cb2753ebc318e6b0ce931a81ac2d4315735d0db4cd2dc1f75865f03b34",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "巴黎-鲁贝三甲",
+    "status": "auto"
   },
   {
     "idloc": 3473,
     "strid": "RaceHard003Desc",
     "source_sha256": "e44c41b28d21ae412d95d7c2c1366a6c6692178e884247b6dec125d1a052985d",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "在巴黎-鲁贝中包揽前三名",
+    "status": "auto"
   },
   {
     "idloc": 3474,
     "strid": "RaceHard004Name",
     "source_sha256": "f025519bbea16672806d9a895cb301a9c137a8d4aabe5912ab480a0aa315da7e",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "短赛之王",
+    "status": "auto"
   },
   {
     "idloc": 3475,
     "strid": "RaceHard004Desc",
     "source_sha256": "aa14b0a9f876278a4f8a5e377162502dbc432f279d7d1573cc721a3c88a5b900",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得以下赛事：环澳赛、巴黎-尼斯、双海赛、巴斯克大环赛、罗曼迪环赛、加泰罗尼亚环赛、多菲内、环瑞士、环波兰、比荷卢超级巡回赛",
+    "status": "auto"
   },
   {
     "idloc": 3476,
     "strid": "TrackEasy001Name",
     "source_sha256": "f47a87d16f20f91abaa07504d59acd5e98700a3d462ad1dc51dd2f5d243c6995",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "不再是场地新手",
+    "status": "auto"
   },
   {
     "idloc": 3477,
     "strid": "TrackEasy001Desc",
     "source_sha256": "d1b659a990cde24c3905ecc44e524fba6318afe55447993740dfcb1409ce6af2",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得任意场地赛",
+    "status": "auto"
   },
   {
     "idloc": 3478,
@@ -14427,36 +14427,36 @@
     "idloc": 3479,
     "strid": "TrackMedi001Desc",
     "source_sha256": "73a642d44c4211702167863a007f094a4f2b449990761c70ba1ff2d1f6e628c5",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得青年级冲刺赛：从第一轮开始，三局两胜制",
+    "status": "auto"
   },
   {
     "idloc": 3480,
     "strid": "TrackMedi002Name",
     "source_sha256": "abe50eeb8aa5fd8dc3428d19b593747bf90f0a0a89dce9d61a7855781cc47717",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "Scratch 赛",
+    "status": "auto"
   },
   {
     "idloc": 3481,
     "strid": "TrackMedi002Desc",
     "source_sha256": "cab3a49f3133bb28e59c37e3367330fa610a6497b8707752e51eb37668af565b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得青年级 20 圈 Scratch 赛",
+    "status": "auto"
   },
   {
     "idloc": 3482,
     "strid": "TrackMedi003Name",
     "source_sha256": "03adbc24435250c397f34ab88f496858bcc107ff2ff1b01ee6426ca5006fd3da",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "计分赛",
+    "status": "auto"
   },
   {
     "idloc": 3483,
     "strid": "TrackMedi003Desc",
     "source_sha256": "3de3dc621381fa8923d3be531d073344e265ec484e61c7a1d0fbc45614dcd34b",
-    "zh": "",
-    "status": "untranslated"
+    "zh": "赢得青年级包含 6 次冲刺的计分赛",
+    "status": "auto"
   },
   {
     "idloc": 3484,
