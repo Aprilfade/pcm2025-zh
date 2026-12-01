@@ -79,7 +79,8 @@ def main():
                 fh.seek(pos)
                 chunk = fh.read()
                 pos = fh.tell()
-            if "DisplayPage: Page_Principale(7)" in chunk:
+            if ("DisplayPage: Page_Home(1) [from: Page_Principale(7)]" in chunk
+                    or "DisplayPage: Page_Principale(7) [from: Page_ConnexionReseau(11)]" in chunk):
                 log("检测到回到主菜单，开始结算存档...")
                 try:
                     import io
