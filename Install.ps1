@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$GamePath = "",
     [ValidateSet("install", "uninstall", "status")][string]$Action = "install",
     [string]$PayloadDir = ""
