@@ -102,7 +102,30 @@ def write_mem(h, addr, data):
 
 
 
-def scan_memory(h, needle, limit=200 * 1024 * 1024):
+_NAME_CACHE = {}
+
+
+def team_name_ptr(h, name):
+    """Locate the team-name string once and cache the address for this process."""
+    key = name
+    cached = _NAME_CACHE.get(key)
+    if cached:
+        raw = read_mem(h, cached, len(name) + 1)
+        if raw and raw.startswith(name.encode("utf-8")):
+            return cached
+    for pat in (name.encode("utf-8"), name.encode("utf-16-le"),
+                name.split(" - ")[0].encode("utf-8")):
+        hits = scan_memory(h, pat, limit=4096 * 1024 * 1024)
+        for addr in hits:
+            raw = read_mem(h, addr, min(len(pat) + 8, 64))
+            if raw and raw.startswith(pat):
+                _NAME_CACHE[key] = addr
+                log(f"球队名内存地址: {addr:#x}")
+                return addr
+    return None
+
+
+def scan_memory(h, needle, limit=4096 * 1024 * 1024):
     """Find the first readable occurrence of `needle` in the process memory."""
     addr = 0
     found = []
@@ -178,12 +201,11 @@ def settle_once(h, mailbox_rva, save):
             continue
         amount = int(ch["reward"])
         team_name = team_name_of(data, int(m["team_id"]))
-        ptrs = scan_memory(h, team_name.encode("ascii", "ignore") + b"\x00")
-        if not ptrs:
+        ptr = team_name_ptr(h, team_name)
+        if not ptr:
             log(f"找不到球队名内存地址: {team_name}")
             return paid_now
-        # mailbox: amount, flag, team-name pointer
-        payload = struct.pack("<iiQ", amount, 1, ptrs[0])
+        payload = struct.pack("<iiQ", amount, 1, ptr)
         if not write_mem(h, mailbox, payload):
             log("写 mailbox 失败")
             return paid_now
