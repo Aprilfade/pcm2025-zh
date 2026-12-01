@@ -59,6 +59,69 @@ def fix_external_jumps(blob, blob_rva, external_target, expected=1):
     return bytes(out)
 
 
+def fix_external_targets(blob, blob_rva):
+    """keystone treats numeric targets as if the blob were loaded at 0; rewrite
+    every direct 5-byte jmp/call displacement for the real blob address."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    out = bytearray(blob)
+    for ins in md.disasm(bytes(blob), 0):
+        if ins.mnemonic in ("jmp", "call") and ins.size == 5 and ins.op_str.startswith("0x"):
+            target = int(ins.op_str, 16)
+            rel_pos = ins.address + 1
+            struct.pack_into("<i", out, rel_pos, target - (blob_rva + ins.address + 5))
+    return bytes(out)
+
+
+def find_call_sites(data, sections, target):
+    """all E8-relative call sites that call `target` in the image."""
+    sites = []
+    for vs, va, rs, ro in sections:
+        blob = data[ro:ro + rs]
+        for i in range(len(blob) - 5):
+            if blob[i] != 0xE8:
+                continue
+            rel = struct.unpack_from("<i", blob, i + 1)[0]
+            if va + i + 5 + rel == target:
+                sites.append(va + i)
+    return sites
+
+
+def build_race_bonus(rva, bonus):
+    """Stub for the two prize-credit call sites in SendPrizes.
+
+    A: FinancialOperationWithDate(rcx=finance, edx=0x102d, r8=team, r9d=amount)
+    B: DBS_CAccessor::fAdd(accessor, edx=1, r8d=1, xmm3=float(amount))
+    Both receive the amount in esi; we add a fixed bonus before the call.
+    """
+    a = asm(f"""
+        add esi, {bonus}
+        mov r9d, esi
+        call 0x2c4920
+        jmp 0x2c740c
+    """)
+    a = fix_external_targets(a, rva)
+    b_rva = rva + align(len(a), 16)
+    b = asm(f"""
+        add esi, {bonus}
+        movd xmm3, esi
+        cvtdq2ps xmm3, xmm3
+        call 0x6f4d00
+        jmp 0x2c742f
+    """)
+    b = fix_external_targets(b, b_rva)
+    return a, b, b_rva
+
+
+def build_prize_mult(rva, get_primes, resume, factor):
+    code = asm(f"""
+        call {get_primes:#x}
+        imul eax, eax, {factor}
+        jmp {resume:#x}
+    """)
+    return fix_external_targets(code, rva)
+
+
 def build_decoder(rva):
     src = f"""
         lea rax, [rsp+0xa0]
@@ -143,6 +206,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--contract-years", type=int, default=None,
                     help="force pro-cyclist contract length to this many years (1-8); game default is 1")
+    ap.add_argument("--prize-mult", type=int, default=None,
+                    help="(experimental, unused) multiply GetPrimes return value")
+    ap.add_argument("--race-bonus", type=int, default=None,
+                    help="add this many EUR to every prize payout (real-time bonus on race results)")
     args = ap.parse_args()
 
     data = bytearray(args.dll.read_bytes())
@@ -202,7 +269,46 @@ def main():
     decoder = bytes(b)
 
     adv_off = align(len(decoder), 16)
-    code = bytearray(adv_off + len(advance))
+    prize_stubs = []
+    if args.prize_mult:
+        factor = int(args.prize_mult)
+        if factor < 2 or factor > 100:
+            raise SystemExit("--prize-mult must be between 2 and 100")
+        from capstone import Cs, CS_ARCH_X86, CS_MODE_64
+        md = Cs(CS_ARCH_X86, CS_MODE_64)
+        get_primes = 0x2C7900
+        sites = []
+        # GetPrimes call sites: E8 rel32 -> 0x2C7900 (checked below while building)
+        for vs, va, rs, ro in sections:
+            blob = data[ro:ro + rs]
+            for i in range(len(blob) - 5):
+                if blob[i] != 0xE8:
+                    continue
+                rel = struct.unpack_from("<i", blob, i + 1)[0]
+                if va + i + 5 + rel == get_primes:
+                    sites.append(va + i)
+        pos = adv_off + len(advance)
+        for site in sites:
+            stub_rva = base + align(pos, 16)
+            stub = build_prize_mult(stub_rva, get_primes, site + 5, factor)
+            prize_stubs.append((site, stub_rva, stub))
+            pos = align(pos, 16) + len(stub)
+    race_stubs = None
+    if args.race_bonus:
+        bonus = int(args.race_bonus)
+        if bonus < 1000 or bonus > 100_000_000:
+            raise SystemExit("--race-bonus must be between 1,000 and 100,000,000")
+        race_base = base + align(len(decoder) + len(advance) + 0x100, 16)
+        race_stubs = (build_race_bonus(race_base, bonus), race_base)
+    stub_off = align(len(advance), 16)
+    code = bytearray(adv_off + stub_off)
+    code[:len(decoder)] = decoder
+    code[adv_off:adv_off + len(advance)] = advance
+    cur = len(code)
+    for site, stub_rva, stub in prize_stubs:
+        at = (stub_rva - base) - len(code)
+        code.extend(b"\0" * at)
+        code.extend(stub)
     code[:len(decoder)] = decoder
     code[adv_off:adv_off + len(advance)] = advance
     total = len(code)
@@ -246,6 +352,34 @@ def main():
         patch(0x27C5F8, "B8 01 00 00 00", "B8" + struct.pack("<I", years).hex().upper())
         new_lea = bytes([0x41, 0x8D, 0x44, 0x24, years])
         patch(0x280185, "41 8D 44 24 01", new_lea.hex().upper())
+
+    if race_stubs:
+        (a, b, b_rva), race_base = race_stubs
+        want = race_base - base
+        code.extend(b"\0" * (want - len(code)))
+        code.extend(a)
+        code.extend(b"\0" * ((b_rva - base) - len(code)))
+        code.extend(b)
+
+    if race_stubs:
+        (a, b, b_rva), race_base = race_stubs
+        for site, stub_rva in ((0x2C7407, race_base), (0x2C742A, b_rva)):
+            where = off(site)
+            assert data[where] == 0xE8, hex(site)
+            rel = struct.unpack_from("<i", data, where + 1)[0]
+            tgt = site + 5 + rel
+            assert tgt in (0x2C4920, 0x6F4D00), (hex(site), hex(tgt))
+            data[where:where + 5] = b"\xE9" + struct.pack("<i", stub_rva - (site + 5))
+            patches.append(dict(rva=hex(site), before="E8 rel32", after="E9 rel32(race-bonus stub)"))
+
+    for site, stub_rva, _stub in prize_stubs:
+        where = off(site)
+        assert data[where] == 0xE8, hex(site)
+        rel = struct.unpack_from("<i", data, where + 1)[0]
+        assert site + 5 + rel == 0x2C7900, hex(site)
+        new = b"\xE9" + struct.pack("<i", stub_rva - (site + 5))
+        data[where:where + 5] = new
+        patches.append(dict(rva=hex(site), before="E8 rel32(GetPrimes)", after="E9 rel32(prize-mult stub)"))
 
     hdr = bytearray(40)
     hdr[:8] = b".cjkext\0"
