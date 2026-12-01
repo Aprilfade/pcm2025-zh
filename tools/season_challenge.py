@@ -382,9 +382,15 @@ def cmd_panel(save, out_path=None):
     data = bytearray(read_cdb(str(save)))
     m = metrics(data)
     path = state_path(save, m["season"])
+    created = False
+    if not path.exists():
+        # 任意存档首次打开面板时自动生成该档的赛季挑战（不改存档）
+        state = build_state(m, str(save))
+        path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        created = True
     out = {"save": save.name, "season": m["season"], "date": m["date"],
-           "items": [], "total": 0, "settled": False, "has_state": path.exists()}
-    if path.exists():
+           "items": [], "total": 0, "settled": False, "has_state": True, "created": created}
+    if True:
         state = json.loads(path.read_text(encoding="utf-8-sig"))
         out["settled"] = bool(state.get("settled"))
         if not out["settled"]:
