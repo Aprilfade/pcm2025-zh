@@ -207,6 +207,26 @@ def add_finance_income(data, date, amount, label):
     return new_id
 
 
+def bump_sponsor_budget(data, team_id, year, delta):
+    """Increase the current-season sponsor contract budget.
+
+    The HUD balance is computed as (current sponsor budget) - (expenses), so
+    raising the sponsor budget is what makes a reward visible on the HUD and in
+    the finance income line.
+    """
+    sp = {c["name"]: c["values"] for c in table_columns(data, "DYN_team_sponsor")}
+    rows = [i for i in range(len(sp["IDteam_sponsor"]))
+            if sp["fkIDteam"][i] == team_id
+            and sp["value_i_contract_year_start"][i] <= year <= sp["value_i_contract_year_end"][i]]
+    if not rows:
+        rows = [i for i in range(len(sp["IDteam_sponsor"])) if sp["fkIDteam"][i] == team_id]
+    for i in rows:
+        set_int(data, "DYN_team_sponsor", "value_i_budget", i,
+                int(sp["value_i_budget"][i]) + int(delta))
+        set_int(data, "DYN_team_sponsor", "value_i_budget_next", i,
+                int(sp["value_i_budget_next"][i]) + int(delta))
+
+
 def set_team_budget(data, team_id, value):
     teams = load_cols(data, "DYN_team")
     for i in range(len(teams["IDteam"])):
@@ -463,7 +483,7 @@ def settle_with_metrics(save, data, state, m, news=True):
     print("\n".join(lines))
     print(f"  合计: {'+' if total > 0 else ''}{total:,} EUR")
     set_team_budget(data, state["team_id"], max(0, m["budget"] + total))
-    add_finance_income(data, m["date"], total, "赛季挑战奖励")
+    bump_sponsor_budget(data, state["team_id"], m["season"], total)
     if news:
         msg = [f"赛季挑战结算（{state['season']} 赛季）："]
         for ch, ok, value in results:
@@ -514,7 +534,7 @@ def cmd_settle(save, dry_run, news=True):
         print("dry run: 存档未修改")
         return
     set_team_budget(data, state["team_id"], max(0, m["budget"] + total))
-    add_finance_income(data, m["date"], total, "赛季挑战奖励")
+    bump_sponsor_budget(data, state["team_id"], m["season"], total)
     if news:
         msg = [f"赛季挑战结算（{state['season']} 赛季）："]
         for ch, ok, value in results:
@@ -667,7 +687,7 @@ def cmd_auto(cloud_dir):
 
     if total_sum:
         set_team_budget(data, team_id, max(0, m["budget"] + total_sum))
-        add_finance_income(data, m["date"], total_sum, "赛季挑战奖励")
+        bump_sponsor_budget(data, team_id, m["season"], total_sum)
         for date, text in msgs:
             inject_news(data, "board@team.com", date, make_safe(text))
         backup = save_with_backup(save, data)
