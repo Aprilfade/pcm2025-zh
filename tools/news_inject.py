@@ -91,7 +91,7 @@ def append_row(data, table, values):
 
 
 def inject_news(data, sender, date, text, subject_loc=SUBJECT_NOTIFICATIONS,
-                body_loc=BODY_CUSTOM, news_type=1, important=1):
+                body_loc=BODY_CUSTOM, news_type=1, important=0):
     """Append one inbox message whose body is `text` (Chinese is fine).
 
     date is the game date (YYYYMMDD) so the message sorts into the inbox.
@@ -105,7 +105,7 @@ def inject_news(data, sender, date, text, subject_loc=SUBJECT_NOTIFICATIONS,
         "fkIDnews_type": news_type,
         "gene_sz_sender": sender,
         "gene_i_date": date,
-        "bitfield_interactions": 0,
+        "bitfield_interactions": 2,
         "gene_b_read": 0,
         "gene_b_important": important,
         "local_temp_selected": 0,
