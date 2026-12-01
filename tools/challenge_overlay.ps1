@@ -11,7 +11,8 @@ $form.Size = New-Object System.Drawing.Size(380, 330)
 $form.StartPosition = "Manual"
 $form.Location = New-Object System.Drawing.Point(40, 120)
 $form.TopMost = $true
-$form.BackColor = [System.Drawing.Color]::FromArgb(235, 14, 18, 28)
+$form.BackColor = [System.Drawing.Color]::FromArgb(14, 18, 28)
+$form.Opacity = 0.93
 $form.ForeColor = [System.Drawing.Color]::White
 $form.FormBorderStyle = "FixedToolWindow"
 
@@ -20,12 +21,14 @@ $title.Dock = "Top"; $title.Height = 42
 $title.TextAlign = "MiddleCenter"
 $title.Font = New-Object System.Drawing.Font("Microsoft YaHei UI", 12, [System.Drawing.FontStyle]::Bold)
 $title.ForeColor = [System.Drawing.Color]::FromArgb(120, 220, 160)
+$title.BackColor = [System.Drawing.Color]::FromArgb(14, 18, 28)
 $form.Controls.Add($title)
 
 $body = New-Object System.Windows.Forms.Label
 $body.Dock = "Fill"; $body.Padding = New-Object System.Windows.Forms.Padding(12)
 $body.Font = New-Object System.Drawing.Font("Microsoft YaHei UI", 9.5)
 $body.ForeColor = [System.Drawing.Color]::FromArgb(225, 230, 240)
+$body.BackColor = [System.Drawing.Color]::FromArgb(14, 18, 28)
 $form.Controls.Add($body)
 
 function Update-Panel {
