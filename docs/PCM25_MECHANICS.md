@@ -72,3 +72,17 @@ python tools/season_challenge.py auto --cloud <存档目录>          # 退出�
 	ools/patch_china_slots_save.py --save <存档> 把快照里的 China 改为 WC=8 / ITT=2，
 配合 set_national_invite.py（把队内最强车手改为中国）后，下一次赛季转换（1 月）
 应生成中国国家队并发出征召。已应用到 ProCyclist_1（备份 .bak-chinant）。
+## ④ 游戏内实时奖金（DLL 补丁，已安装）
+
+- 注入点：GM2_CGameProcess_Finance::SendPrizes 两处奖金入账调用
+  （FinancialOperationWithDate(op=0x102d) 与 DBS_CAccessor::fAdd）
+- 补丁器参数：python tools/pcm2025_dllpatch.py --race-bonus 500000（每笔奖金额外 +50 万，可调）
+- 效果：比赛结束奖金立即到账（实时，无需退出游戏）；在「车队 → 财务/预算」可见预算增加
+- 当前安装版本：中文 + 合同 5 年 + 每笔奖金 +50 万（DLL sha256 cc97db33...）
+
+## ⑤ 桌面悬浮窗（挑战面板）
+
+- 挑战面板.cmd：置顶半透明小窗，每 5 秒刷新
+- 显示：存档/游戏日期、每项挑战进度（当前/目标）、奖金、已达成奖金合计、结算状态
+- 数据来源：season_challenge.py panel --out <json>（实时读取存档计算进度）
+- 已验证：正确显示 2038 赛季三项挑战与 1,000,000 EUR 已达成奖金
