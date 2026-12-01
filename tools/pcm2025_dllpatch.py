@@ -186,6 +186,10 @@ def main():
     patch(0x67B817, "81 FA 00 01 00 00 7D EC",
           ("E9" + struct.pack("<i", labels["advance"] - 0x67B817 - 5).hex()).replace(" ", ""))
     patch(0x67BFF7, "0F B6 D3", "89 DA")
+    # Force the UTF-32 branch instead of the hardcoded CP1252 conversion
+    # (if CP1252 is valid the shipped code converts UTF-8 -> CP1252 where CJK
+    # becomes "?"; the UTF-32 path below is otherwise unreachable on Windows).
+    patch(0x6C2924, "E9 F5 00 00 00", "E9 00 00 00 00")
 
     # ---- append the section -------------------------------------------
     hdr = bytearray(40)

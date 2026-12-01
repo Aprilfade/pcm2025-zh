@@ -111,3 +111,29 @@ PCM25 的 `Menu_CSpriteMap` 里同时有两套结构：
 - **原版 DLL + 新图集 pak**：游戏正常运行（说明 pak/图集/数据库本身没问题）
 - **补丁 DLL + 新图集 pak**：启动后黑屏并弹出 Crash Reporter → DLL 补丁有问题，需逐点排查
   （下一步：一次只打一个补丁点，定位是 SetMapIndices 注入、GetWOffset 宽度还是 Load 放行导致）
+
+
+## 根因（Round 7 确认）
+
+SetMapIndicesFromUTF8（0x6c2860）内部先判断系统码页：
+
+```
+0x6c28f7  mov dword [rsp+0x48], 0x4E4      ; 1252 = CP1252
+0x6c2908  call GetCPInfo(1252, ...)
+0x6c2917  call IsValidCodePage(1252)
+0x6c2921  xor r12b, r12b ; jmp ANSI路径     ; CP1252 有效 -> UTF-8 转 CP1252 单字节
+0x6c2929  mov r12b, 1                       ; 只有 CP1252 无效才走 UTF-32 分支
+```
+
+Windows 上 CP1252 永远有效，所以游戏永远走 UTF-8 转 CP1252 的分支，中文在这一步
+全部变成 ?，后面按单字节查表（只有 256 个字形）的路径就是死路。
+
+强制改走 UTF-32（4 字节补丁：0x6C2924 跳转目标改到 0x6C2929）后游戏黑屏卡死：这段
+UTF-32 代码在本构建里是从未测试过的死代码，行为不可靠。日志停在 CreateSystem END。
+
+## 下一步方案
+
+A. 弄明白 UTF-32 死代码为何卡死，修好它。
+B. 备选：保持 ANSI 路径，把转换码页改成 936（GBK），并在逐字节映射循环里加入
+   GBK 双字节到扩展字形索引的解码（首字节映射到中文字形，尾字节映射到零宽空白字形）。
+   只改 0x6c28f7 的码页常量和 0x6c2c72 附近的取字节逻辑，不碰死代码。
