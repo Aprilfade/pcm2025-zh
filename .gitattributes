@@ -1,0 +1,27 @@
+# Normalize line endings so git diff/merge operate line-wise instead of
+# treating whole files as binary (the upstream repo committed several files
+# with CR CR LF, which made git classify them as -text).
+* text=auto
+
+# Windows scripting hosts: these are executed by cmd.exe / PowerShell 5.1.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Portable sources, data and docs: LF in the repository and in the worktree.
+*.py    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.txt   text eol=lf
+*.yml   text eol=lf
+*.gitignore text eol=lf
+LICENSE text eol=lf
+
+# Game resources and build artifacts must never be normalized or committed.
+*.dll    binary
+*.pdb    binary
+*.pak    binary
+*.cdb    binary
+*.uexp   binary
+*.uasset binary
+*.bgra   binary
+*.zip    binary

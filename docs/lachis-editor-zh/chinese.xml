@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LachisEditor>
+   <MainWindow Text="Lachi 数据库编辑器">
+      <ApplicationMenu>
+         <DBImport Text="解包 CDB"/>
+         <DBExport Text="导出为 CDB"/>
+         <DBOpen Text="打开数据库"/>
+         <DBSave Text="保存数据库"/>
+         <DBClose Text="关闭数据库"/>
+         <LanguageSelection Text="语言" ToolTip="切换软件界面语言"/>
+         <Options Text="选项" ToolTip="常规设置">
+            <UseTranslatedFields Text="使用列名翻译"/>
+            <UseForeignKeyLookup Text="使用外键查表"/>
+            <UseTeamFilter Text="使用车队筛选"/>
+         </Options>
+         <Exit Text="退出"/>
+      </ApplicationMenu>
+      <TabStart Text="开始">
+         <Databases Text="数据库">
+            <SelectDatebase Text="选择数据库"/>
+            <DeleteDatebase Text="删除数据库"/>
+         </Databases>
+         <Tables Text="数据表">
+            <SelectTable Text="选择数据表"/>
+            <DYN_manager Text="经理"/>
+            <DYN_sponsor Text="赞助商"/>
+            <DYN_objectif Text="赞助商目标"/>
+            <DYN_team Text="车队"/>
+            <DYN_cyclist Text="车手"/>
+            <STA_race Text="赛事"/>
+            <STA_stage Text="赛段"/>
+         </Tables>
+         <Filter Text="筛选">
+            <Apply Text="应用"/>
+            <Clear Text="清除"/>
+         </Filter>
+         <MassEdit Text="批量编辑">
+            <Apply Text="应用"/>
+            <Clear Text="清除"/>
+         </MassEdit>
+         <Layout Text="布局">
+            <DefineLayout Text="定义表格布局"/>
+            <ResetPosition Text="重置列位置"/>
+            <ResetSorting Text="重置排序/分组"/>
+            <ResetSize Text="重置列宽"/>
+         </Layout>
+         <LayoutSubsets Text="布局方案">
+            <Layout0 Text="无布局"/>
+            <Layout1 Text="布局 1"/>
+            <Layout2 Text="布局 2"/>
+         </LayoutSubsets>
+      </TabStart>
+      <Messages>
+         <NoDataLoaded Text="请先打开或解包一个数据库。"/>
+         <DatabaseLoadedAlready Text="已经打开了一个数据库。"/>
+         <NoRecentDatabase Text="请先解包一个数据库。"/>
+         <LoadingWaiting Text="请等待数据加载完成。"/>
+         <SecurityCheckUnsavedData Text="关闭数据库前要保存吗？"/>
+         <FileNameInvalid Text="文件名无效，请去掉名称中的所有空格。"/>
+         <MassEditWarning Text="警告：此操作无法撤销。&#13;&#10;如有需要请先保存。&#13;&#10;&#13;&#10;如果不想改动所有行，请先使用筛选。"/>
+      </Messages>
+   </MainWindow>
+   <LayoutDefinition Text="布局定义">
+      <Buttons>
+         <MoveUp Text="上移"/>
+         <MoveUp5 Text="上移 5"/>
+         <MoveUp10 Text="上移 10"/>
+         <MoveDown Text="下移"/>
+         <MoveDown5 Text="下移 5"/>
+         <MoveDown10 Text="下移 10"/>
+         <MoveFirst Text="移到最前"/>
+         <MoveLast Text="移到最后"/>
+         <Cancel Text="取消"/>
+         <Apply Text="应用"/>
+      </Buttons>
+      <Columns>
+         <FieldName Text="列名"/>
+         <Width Text="宽度"/>
+         <Column Text="列"/>
+         <LayoutGroups Text="方案"/>
+      </Columns>
+   </LayoutDefinition>
+   <DBLoader>
+      <LoadDatabaseNoData Text="无法打开数据库，请重新解包。"/>
+      <DeleteFitnessProgram Text="已存在一些体能训练计划。&#13;&#10;要在创建新计划前删除它们吗？&#13;&#10;警告：创建计划过程中可能会覆盖原有计划。"/>
+      <ExtractDB_NumberInvalid Text="数据表 {0} 的第 {1} = {2} 行有错误。&#13;&#10;列 {3} 的值已重置为 0。&#13;&#10;损坏的值为 {4}&#13;&#10;&#13;&#10;你需要检查并修复这一行的数据。"/>
+   </DBLoader>
+
+   <DYN_cyclist>
+      <gene_sz_lastname Text="姓氏"/>
+      <gene_sz_firstname Text="名字"/>
+      <value_f_current_evaluation Text="综合"/>
+   </DYN_cyclist>
+   <STA_race>
+      <gene_sz_race_name Text="赛事"/>
+   </STA_race>
+   <STA_stage>
+      <gene_sz_stage_name Text="赛段名称"/>
+   </STA_stage>
+</LachisEditor>

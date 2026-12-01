@@ -1,0 +1,53 @@
+# PCM2025 译文迁移报告
+
+- PCM2025 LOC 行数：7233
+- 空英文：3
+- 保留原样（代码/占位符）：77
+- 精确匹配（SHA256）：5225
+- 模糊匹配（阈值 0.9）：178
+- 歧义未采纳：11
+- 未匹配：1739
+- **可翻译行覆盖率：5403/7153 = 75.5%**
+
+## 未匹配样例（前 40 条）
+
+- `1` `Credits_CyanideStudio`: CYANIDE STUDIO
+- `11` `ContinentalIndividuel`: Continental Season Rankings / Individual
+- `15` ``: 2D Graphics Interface
+- `16` ``: Lead Game-designer
+- `17` `EquipesRelegueesContinental`: Teams relegated to the Continental division
+- `20` `DiscussionsSujets`: Topics
+- `22` `FindSponsorLate_Title`: Choice of sponsor
+- `40` `WaitingForWildCardAnswer`: The request for a wild-card entry has been received by the organiser. We are waiting for the reply.
+- `44` `SprintFairPlay`: Fair Play
+- `46` `SprintAggro`: Aggressive
+- `59` `x`: Bank
+- `60` `Batiment`: Building
+- `61` `Alimentation`: Food
+- `62` `Vestimentaire`: Clothing
+- `63` `Sport`: Sport
+- `64` `Tourisme`: Tourism
+- `65` `Electromenager`: Household Electrics
+- `67` `NouvellesTech`: Hi-Tech
+- `69` `Transport`: Transport
+- `72` `MarchExt`: Foreign market(s)
+- `74` `SituationFinanciere`: Financial situation
+- `76` `d1`: d1
+- `77` `d2`: d2
+- `79` `InvalidFormPeaks`: There has to be at least 10 weeks between two fitness peaks.
+- `80` `PremierPic`: First fitness peak
+- `81` `DeuxiemePic`: Second fitness peak
+- `87` `ProgressBar_LeaderType`: Specialisation of riders
+- `88` `ProgressBar_RiderType`: Evaluation of riders
+- `117` `ProgressBar_Simulating`: Simulation . . .
+- `121` `TeamSchedule`: Team Schedule
+- `122` `IndivSchedule`: Individual Schedule
+- `125` `hint_TrackMulti`: Challenge players from around the world to a track race!
+- `127` `Option_3DClouds`: Activate 3D clouds
+- `128` `ObjectivesByMonth`: Objectives by month
+- `140` `CantChangeFormPeaks`: It's impossible to change the fitness peaks of a rider after the 14th of February
+- `141` `SponsorFree`: No contract at present
+- `143` `AnnulerInscription`: Cancel registration
+- `145` `EquipeNonInscrite`: Your team is not yet registered.
+- `146` `AskInvitation`: Request an invitation
+- `147` `InscriptionRefusee`: Your registration has been refused by the organiser.
