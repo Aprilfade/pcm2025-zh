@@ -39,6 +39,21 @@ def main():
     ap.add_argument("--interval", type=float, default=2.0)
     args = ap.parse_args()
 
+    # 单实例锁：避免启动器/手动多次启动造成重复结算
+    lock = ROOT / "build" / "menu_settle.lock"
+    if lock.exists():
+        try:
+            old = int(lock.read_text().strip())
+            import ctypes
+            h = ctypes.windll.kernel32.OpenProcess(0x1000, False, old)
+            if h:
+                ctypes.windll.kernel32.CloseHandle(h)
+                log("已有菜单结算守护在运行，退出")
+                return
+        except Exception:
+            pass
+    lock.write_text(str(__import__("os").getpid()))
+
     game_log = Path(args.log)
     if not game_log.exists():
         log(f"找不到游戏日志: {game_log}")
