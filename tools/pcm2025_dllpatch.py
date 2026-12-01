@@ -113,6 +113,77 @@ def build_race_bonus(rva, bonus):
     return a, b, b_rva
 
 
+REALTIME_HOOK_SITE = 0x2C1DC0   # GM2_CGameProcess_Finance::FinanceDayTurn
+REALTIME_HOOK_ORIG = "48 89 5C 24 08"
+REALTIME_RESUME = 0x2C1DC5
+
+
+def fix_rip_refs(blob, blob_rva, targets):
+    """Patch RIP-relative memory operands to the given absolute RVAs in order."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    out = bytearray(blob)
+    refs = [ins for ins in md.disasm(bytes(blob), 0) if "rip" in ins.op_str]
+    assert len(refs) == len(targets), (len(refs), len(targets))
+    for ins, target in zip(refs, targets):
+        disp_pos = ins.size - 4
+        new_disp = target - (blob_rva + ins.address + ins.size)
+        struct.pack_into("<i", out, ins.address + disp_pos, new_disp)
+    return bytes(out)
+
+
+def build_realtime_stub(rva, mailbox_rva, finish_rva):
+    """Daily hook: if the watcher wrote a reward into the mailbox, pay it."""
+    src = f"""
+        push rbx
+        push rbp
+        push rsi
+        push rdi
+        push r12
+        push r13
+        push r14
+        push r15
+        sub rsp, 0x28
+        mov eax, dword ptr [rip + mailbox + 4]
+        test eax, eax
+        je done
+        mov r14d, dword ptr [rip + mailbox]
+        mov r15d, dword ptr [rip + mailbox + 8]
+        mov rbx, rcx
+        mov rcx, qword ptr [rbx + 0x38]
+        mov edx, 0x7a01
+        call 0x6ec070
+        mov rcx, rax
+        mov edx, 1
+        mov r8d, r15d
+        call 0x6f47d0
+        mov rcx, rbx
+        mov edx, 0x102d
+        mov r8, rax
+        mov r9d, r14d
+        mov qword ptr [rsp + 0x20], 0
+        call 0x2c4920
+        mov dword ptr [rip + mailbox + 4], 0
+    done:
+        add rsp, 0x28
+        pop r15
+        pop r14
+        pop r13
+        pop r12
+        pop rdi
+        pop rsi
+        pop rbp
+        pop rbx
+        mov qword ptr [rsp + 8], rbx
+        jmp {finish_rva:#x}
+    mailbox:
+    """
+    code = asm(src)
+    code = fix_external_targets(code, rva)
+    # 依次：读 flag(mb+4)、读 amount(mb)、读 team(mb+8)、清 flag(mb+4)
+    return fix_rip_refs(code, rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 8, mailbox_rva + 4])
+
+
 def build_prize_mult(rva, get_primes, resume, factor):
     code = asm(f"""
         call {get_primes:#x}
@@ -208,6 +279,8 @@ def main():
                     help="force pro-cyclist contract length to this many years (1-8); game default is 1")
     ap.add_argument("--prize-mult", type=int, default=None,
                     help="(experimental, unused) multiply GetPrimes return value")
+    ap.add_argument("--realtime-settle", action="store_true",
+                    help="inject a daily hook that pays a reward written into a mailbox by the watcher")
     ap.add_argument("--race-bonus", type=int, default=None,
                     help="add this many EUR to every prize payout (real-time bonus on race results)")
     args = ap.parse_args()
@@ -311,8 +384,6 @@ def main():
         code.extend(stub)
     code[:len(decoder)] = decoder
     code[adv_off:adv_off + len(advance)] = advance
-    total = len(code)
-
     rva_code = base
     rva_advance = base + adv_off
 
@@ -361,6 +432,24 @@ def main():
         code.extend(b"\0" * ((b_rva - base) - len(code)))
         code.extend(b)
 
+    realtime = None
+    if args.realtime_settle:
+        # mailbox 16B: amount, flag, team_id, reserved
+        mailbox_off = align(len(code), 16)
+        code.extend(b"\0" * (mailbox_off - len(code)))
+        mailbox_rva = base + mailbox_off
+        code.extend(b"\0" * 16)
+        stub_off = align(len(code), 16)
+        stub_rva = base + stub_off
+        code.extend(b"\0" * (stub_off - len(code)))
+        stub = build_realtime_stub(stub_rva, mailbox_rva, REALTIME_RESUME)
+        code.extend(stub)
+        realtime = dict(mailbox_rva=mailbox_rva, stub_rva=stub_rva, stub_len=len(stub))
+
+    if realtime:
+        patch(REALTIME_HOOK_SITE, REALTIME_HOOK_ORIG,
+              "E9" + struct.pack("<i", realtime["stub_rva"] - (REALTIME_HOOK_SITE + 5)).hex())
+
     if race_stubs:
         (a, b, b_rva), race_base = race_stubs
         for site, stub_rva in ((0x2C7407, race_base), (0x2C742A, b_rva)):
@@ -381,10 +470,11 @@ def main():
         data[where:where + 5] = new
         patches.append(dict(rva=hex(site), before="E8 rel32(GetPrimes)", after="E9 rel32(prize-mult stub)"))
 
+    total = len(code)   # 所有追加代码完成后再计算段大小
     hdr = bytearray(40)
     hdr[:8] = b".cjkext\0"
     struct.pack_into("<IIII", hdr, 8, total, base, align(total, fa), raw)
-    struct.pack_into("<I", hdr, 36, 0x60000020)
+    struct.pack_into("<I", hdr, 36, 0xE0000020 if args.realtime_settle else 0x60000020)
     assert st + (count + 1) * 40 <= min(s[3] for s in sections if s[3])
     data[st + count * 40:st + (count + 1) * 40] = hdr
     struct.pack_into("<H", data, pe + 6, count + 1)
@@ -401,6 +491,11 @@ def main():
     for p in patches:
         print(f"  补丁 {p['rva']}: {p['before']} -> {p['after']}")
     print(f"注入段 rva {base:#x}: 解码器 {len(decoder) - len(table)}B + GBK 表 {len(table)}B ({entries} 项), 宽度补丁 {len(advance)}B")
+    if realtime:
+        meta = dict(base=base, mailbox_rva=realtime["mailbox_rva"],
+                    stub_rva=realtime["stub_rva"], hook_site=REALTIME_HOOK_SITE)
+        (ROOT / "build" / "realtime_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        print(f"实时结算 mailbox rva {realtime['mailbox_rva']:#x}, stub {realtime['stub_rva']:#x}")
     print(f"输出: {args.out}")
 
 
