@@ -141,6 +141,8 @@ def main():
     ap.add_argument("--plan", type=Path, default=PLAN)
     ap.add_argument("--out", type=Path, default=PAYLOAD / "GameCyclingDLL_Master.dll")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--contract-years", type=int, default=None,
+                    help="force pro-cyclist contract length to this many years (1-8); game default is 1")
     args = ap.parse_args()
 
     data = bytearray(args.dll.read_bytes())
@@ -233,6 +235,12 @@ def main():
           "E9" + struct.pack("<i", rva_advance - (0x67B817 + 5)).hex())
     # GetAreaPix: no byte truncation
     patch(0x67BFF7, "0F B6 D3", "89 DA")
+    if args.contract_years:
+        years = int(args.contract_years)
+        if not 1 <= years <= 8:
+            raise SystemExit("--contract-years must be between 1 and 8")
+        # Pro-cyclist contracts are hardcoded to 1 year; allow 1-8 instead.
+        patch(0x27C5F8, "B8 01 00 00 00", "B8" + struct.pack("<I", years).hex().upper())
 
     hdr = bytearray(40)
     hdr[:8] = b".cjkext\0"
