@@ -42,7 +42,15 @@ def save_date(cdb_path):
 
 
 def career_names(save_dir):
-    return sorted({p.stem.split("-")[0] for p in Path(save_dir).glob("Career_*.cdb")})
+    """All career-style saves: Career_N and ProCyclist_N (mode 2)."""
+    names = set()
+    for pat in ("Career_*.cdb", "ProCyclist_*.cdb"):
+        for p in Path(save_dir).glob(pat):
+            stem = p.stem
+            if "-" in stem:  # weekly save copies
+                continue
+            names.add(stem)
+    return sorted(names)
 
 
 def cmd_backup(save_dir, name):
