@@ -89,6 +89,7 @@ def main():
     last_mtime = save.stat().st_mtime if save else 0
     last_change = 0.0
     last_refresh = 0.0
+    last_settle = 0.0
     log(f"菜单结算守护启动（日志触发 + 存档静置 {args.idle:.0f}s 触发）")
 
     while True:
@@ -108,24 +109,13 @@ def main():
             except Exception:
                 chunk = ""
             if any(m in chunk for m in MARKERS):
-                log("检测到回到主菜单，等 5 秒后结算...")
-                time.sleep(5)
-                settle(args.cloud)
-
-        # --- 触发器 2：存档写完并静置 ---
-        try:
-            cur = newest_save(args.cloud)
-            if cur is not None:
-                mt = cur.stat().st_mtime
-                if mt != last_mtime:
-                    last_mtime = mt
-                    last_change = time.time()
-                elif last_change and time.time() - last_change >= args.idle:
-                    last_change = 0.0
-                    log("存档写完并静置，开始结算...")
+                if time.time() - last_settle < 90:
+                    log("刚结算过，跳过重复触发")
+                else:
+                    last_settle = time.time()
+                    log("检测到回到主菜单，等 5 秒后结算...")
+                    time.sleep(5)
                     settle(args.cloud)
-        except Exception:
-            pass
 
         # 游戏运行中：定期刷新任务（完成即换新，奖励进待结算池）
         now = time.time()
