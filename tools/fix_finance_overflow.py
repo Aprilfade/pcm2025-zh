@@ -86,7 +86,6 @@ def main():
         ("DYN_sponsor", ["value_i_budget", "value_i_budget_min", "value_i_budget_max"]),
         ("DYN_sponsor_offer", ["value_i_budget"]),
         ("DYN_contract_cyclist", ["finan_i_period_wage"]),
-        ("DYN_finance", ["gene_i_value"]),
     ):
         for col in cols:
             try:
