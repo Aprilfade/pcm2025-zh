@@ -55,7 +55,7 @@ def main():
         if not entry:
             stats["kept"] += 1
             continue
-        if entry.get("status") in ("exact", "fuzzy") and entry.get("zh"):
+        if entry.get("status") in ("exact", "fuzzy", "auto") and entry.get("zh"):
             new_danish[i] = entry["zh"]
             if args.test_english:
                 new_english[i] = entry["zh"]
