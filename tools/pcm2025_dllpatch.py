@@ -242,9 +242,15 @@ def build_realtime_settle(rva, mailbox_rva, finish_rva):
         jmp {finish_rva:#x}
     mailbox:
     """
-    code = asm(src)
-    code = fix_external_targets(code, rva)
-    return fix_rip_refs(code, rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 8, mailbox_rva + 4])
+    code = bytearray(asm(src))
+    code = bytearray(fix_external_targets(bytes(code), rva))
+    code = bytearray(fix_rip_refs(bytes(code), rva,
+                                  [mailbox_rva + 4, mailbox_rva, mailbox_rva + 8, mailbox_rva + 4]))
+    # 清 flag 指令: C7 05 disp32 imm32 -> 把 imm32 强制为 0
+    idx = bytes(code).rfind(bytes.fromhex("C705"))
+    if idx >= 0 and idx + 10 <= len(code):
+        struct.pack_into("<I", code, idx + 6, 0)
+    return bytes(code)
 
 
 def build_prize_mult(rva, get_primes, resume, factor):
