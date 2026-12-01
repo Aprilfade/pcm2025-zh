@@ -297,6 +297,7 @@ def make_challenge(template, m, factor, seq):
     else:  # rank / team_rank
         ch["target"] = TARGETS.get(cid, 10)
         ch["label"] = label
+    ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
     return ch
 
 
@@ -309,6 +310,7 @@ def pick_challenges(m, factor):
         tpl = rng.choice(pool)
         seq += 1
         chosen.append(make_challenge(tpl, m, factor, seq))
+    ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
     return chosen
 
 
@@ -325,10 +327,12 @@ def next_challenge(state, m):
 
 def challenge_target(ch, snapshot):
     if "target" in ch:
-        return ch["target"]
+        ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
+    return ch["target"]
     kind = ch["kind"]
     if kind in ("delta", "growth"):
-        return ch["base"]
+        ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
+    return ch["base"]
     target = TARGETS.get(ch.get("template") or ch["id"])
     if target is None:
         target = ch.get("base") or 0
