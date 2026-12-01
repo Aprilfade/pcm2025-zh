@@ -239,8 +239,13 @@ def main():
         years = int(args.contract_years)
         if not 1 <= years <= 8:
             raise SystemExit("--contract-years must be between 1 and 8")
-        # Pro-cyclist contracts are hardcoded to 1 year; allow 1-8 instead.
+        # Pro-cyclist contracts are hardcoded to 1 year in two places:
+        #  - ComputeContractLength: length = 1 (AI/other flows)
+        #  - OfficializeProcyclistTransfer: end year = current year + 1 (the
+        #    actual player contract written by the transfer flow)
         patch(0x27C5F8, "B8 01 00 00 00", "B8" + struct.pack("<I", years).hex().upper())
+        new_lea = bytes([0x41, 0x8D, 0x44, 0x24, years])
+        patch(0x280185, "41 8D 44 24 01", new_lea.hex().upper())
 
     hdr = bytearray(40)
     hdr[:8] = b".cjkext\0"
