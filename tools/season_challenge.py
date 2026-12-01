@@ -367,7 +367,7 @@ def latest_save():
     return best
 
 
-def cmd_panel(save, out=None):
+def cmd_panel(save, out_path=None):
     """JSON output for the desktop overlay panel."""
     save = Path(save) if save else latest_save()
     data = bytearray(read_cdb(str(save)))
@@ -389,8 +389,8 @@ def cmd_panel(save, out=None):
                 if ok:
                     out["total"] += ch["reward"]
     text = json.dumps(out, ensure_ascii=False)
-    if out:
-        Path(out).write_text(text, encoding="utf-8")
+    if out_path:
+        Path(out_path).write_text(text, encoding="utf-8")
     else:
         print(text)
 
