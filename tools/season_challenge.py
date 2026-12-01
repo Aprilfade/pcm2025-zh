@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from cdb import read_cdb, write_cdb
 from extract import table_columns
 from rewrite_riders import set_int
-from news_inject import inject_news
+from news_inject import inject_news, append_row
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -187,6 +187,24 @@ def save_with_backup(save, data):
     shutil.copy2(save, backup)
     write_cdb(str(save), bytes(data))
     return backup
+
+
+FINANCE_INCOME_OP = 4141   # "奖金收入" 操作类型
+
+
+def add_finance_income(data, date, amount, label):
+    """Append an income row to DYN_finance so the finance screen and HUD show it."""
+    fin = {c["name"]: c["values"] for c in table_columns(data, "DYN_finance")}
+    ids = [v for v in fin["IDoperation"] if v != 0xCCCCCCCC]
+    new_id = (max(ids) + 1) if ids else 1
+    append_row(data, "DYN_finance", {
+        "IDoperation": new_id,
+        "fkIDoperation_string": FINANCE_INCOME_OP,
+        "gene_sz_argument": label,
+        "gene_i_date": date,
+        "gene_i_value": int(amount),
+    })
+    return new_id
 
 
 def set_team_budget(data, team_id, value):
@@ -445,6 +463,7 @@ def settle_with_metrics(save, data, state, m, news=True):
     print("\n".join(lines))
     print(f"  合计: {'+' if total > 0 else ''}{total:,} EUR")
     set_team_budget(data, state["team_id"], max(0, m["budget"] + total))
+    add_finance_income(data, m["date"], total, "赛季挑战奖励")
     if news:
         msg = [f"赛季挑战结算（{state['season']} 赛季）："]
         for ch, ok, value in results:
@@ -495,6 +514,7 @@ def cmd_settle(save, dry_run, news=True):
         print("dry run: 存档未修改")
         return
     set_team_budget(data, state["team_id"], max(0, m["budget"] + total))
+    add_finance_income(data, m["date"], total, "赛季挑战奖励")
     if news:
         msg = [f"赛季挑战结算（{state['season']} 赛季）："]
         for ch, ok, value in results:
@@ -647,6 +667,7 @@ def cmd_auto(cloud_dir):
 
     if total_sum:
         set_team_budget(data, team_id, max(0, m["budget"] + total_sum))
+        add_finance_income(data, m["date"], total_sum, "赛季挑战奖励")
         for date, text in msgs:
             inject_news(data, "board@team.com", date, make_safe(text))
         backup = save_with_backup(save, data)
