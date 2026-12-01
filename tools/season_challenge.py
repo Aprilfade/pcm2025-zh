@@ -352,6 +352,45 @@ def cmd_status(save):
               f"奖金 {ch['reward']:,} EUR")
 
 
+DEFAULT_CLOUD = Path(r"C:\Users\ice\AppData\Roaming\Pro Cycling Manager 2025\Cloud\76561198399095160")
+
+
+def latest_save():
+    best = None
+    for f in DEFAULT_CLOUD.glob("*.cdb"):
+        if "-" in f.stem:
+            continue
+        if best is None or f.stat().st_mtime > best.stat().st_mtime:
+            best = f
+    if best is None:
+        raise SystemExit("没有找到生涯存档")
+    return best
+
+
+def cmd_panel(save):
+    """JSON output for the desktop overlay panel."""
+    save = Path(save) if save else latest_save()
+    data = bytearray(read_cdb(str(save)))
+    m = metrics(data)
+    path = state_path(save, m["season"])
+    out = {"save": save.name, "season": m["season"], "date": m["date"],
+           "items": [], "total": 0, "settled": False, "has_state": path.exists()}
+    if path.exists():
+        state = json.loads(path.read_text(encoding="utf-8-sig"))
+        out["settled"] = bool(state.get("settled"))
+        if not out["settled"]:
+            for ch in state["challenges"]:
+                value = progress(ch, m, state["snapshot"])
+                ok = achieved(ch, value)
+                target = challenge_target(ch, state["snapshot"])
+                out["items"].append(dict(label=ch["label"], tier=ch["tier"],
+                                         reward=ch["reward"], current=fmt_value(ch, value),
+                                         target=target, done=ok))
+                if ok:
+                    out["total"] += ch["reward"]
+    print(json.dumps(out, ensure_ascii=False))
+
+
 def settle_with_metrics(save, data, state, m, news=True):
     """Apply rewards and, when possible, the inbox message. Mutates data."""
     total = 0
@@ -564,7 +603,7 @@ def cmd_auto(cloud_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=("init", "status", "settle", "notify", "auto", "snapshot"))
+    ap.add_argument("command", choices=("init", "status", "settle", "notify", "auto", "snapshot", "panel"))
     ap.add_argument("--save", type=Path, required=False)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-news", action="store_true")
@@ -587,6 +626,8 @@ def main():
         cmd_notify(args.save)
     elif args.command == "snapshot":
         cmd_snapshot(args.file)
+    elif args.command == "panel":
+        cmd_panel(args.save)
     else:
         cmd_auto(args.cloud)
 
