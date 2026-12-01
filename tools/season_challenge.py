@@ -568,7 +568,13 @@ def settle_msg(state, total, results, prefix=""):
 
 
 def cmd_auto(cloud_dir):
-    """Run after the game exits: settle every unfinished season at once."""
+    """Exit hook: pay every newly achieved challenge reward right away.
+
+    Cumulative challenges are paid as soon as they are reached (no need to
+    wait for the season end); rank/budget challenges are paid at the season
+    end.  Already paid challenges are recorded in state["paid"] so nothing is
+    paid twice.
+    """
     cloud = Path(cloud_dir)
     saves = []
     for pat in ("Career_*.cdb", "ProCyclist_*.cdb", "*.cdb"):
@@ -584,61 +590,70 @@ def cmd_auto(cloud_dir):
     data = bytearray(read_cdb(str(save)))
     m = metrics(data)
 
-    def load_state(path):
-        return json.loads(path.read_text(encoding="utf-8-sig"))
-
-    states = []
-    for candidate in STATE_DIR.glob(save.stem + "-*.json"):
+    total_sum = 0
+    msgs = []
+    team_id = None
+    for path in sorted(STATE_DIR.glob(save.stem + "-*.json")):
         try:
-            st = load_state(candidate)
+            st = json.loads(path.read_text(encoding="utf-8-sig"))
         except Exception:
             continue
-        if not st.get("settled"):
-            states.append((candidate, st))
-    states.sort(key=lambda pair: pair[1]["season"])
-
-    pending = []
-    for path, st in states:
+        if st.get("settled"):
+            continue
+        team_id = team_id if team_id is not None else st["team_id"]
         if st["season"] < m["season"]:
             lp = st.get("last_progress")
-            if lp:
-                pending.append((path, st, lp["metrics"], True))
-            else:
-                print(f"{save.name}: 赛季 {st['season']} 没有进度快照，无法补结算")
+            if not lp:
+                print(f"{save.name}: 赛季 {st['season']} 没有进度快照，跳过")
+                continue
+            mm = lp["metrics"]
         elif st["season"] == m["season"]:
-            if m["month"] >= 12:
-                pending.append((path, st, m, False))
-            else:
-                st["last_progress"] = {"date": m["date"], "season": m["season"],
-                                       "metrics": {k: v for k, v in m.items()}}
-                path.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
-                print(f"{save.name}: 进度快照已记录（{m['date']}），赛季末退出后自动结算")
+            mm = m
+            st["last_progress"] = {"date": m["date"], "season": m["season"],
+                                   "metrics": {k: v for k, v in m.items()}}
+        else:
+            continue
 
-    if not pending:
-        if not any(st["season"] == m["season"] for _p, st in states):
-            print(f"{save.name}: 新赛季（{m['season']}），自动初始化挑战")
-            cmd_init(save, news=True)
-        return
-
-    results_all = []
-    total_sum = 0
-    for path, st, mm, late in pending:
-        total, results = evaluate(st, mm)
-        results_all.append((path, st, mm, total, results, late))
-        total_sum += total
-
-    set_team_budget(data, pending[0][1]["team_id"], max(0, m["budget"] + total_sum))
-    for path, st, mm, total, results, late in results_all:
-        prefix = "补结算" if late else ""
-        inject_news(data, "board@team.com", mm["date"], settle_msg(st, total, results, prefix))
-        st["settled"] = True
-        st["settled_at"] = datetime.now().isoformat()
-        st["result"] = total
-        st["settled_date"] = mm["date"]
+        paid = set(st.get("paid", []))
+        season_end = is_season_end(mm)
+        newly = []
+        for ch in st["challenges"]:
+            key = ch.get("id") or ch.get("label")
+            if key in paid:
+                continue
+            value = progress(ch, mm, st["snapshot"])
+            if not achieved(ch, value):
+                continue
+            if ch["kind"] in RANK_KINDS and not season_end:
+                continue
+            newly.append((ch, value, key))
+        if newly:
+            reward = sum(ch["reward"] for ch, _v, _k in newly)
+            st.setdefault("paid", []).extend(k for _c, _v, k in newly)
+            st["paid_total"] = st.get("paid_total", 0) + reward
+            total_sum += reward
+            lines = [f"赛季挑战达成奖励（{st['season']} 赛季）："]
+            for ch, value, _k in newly:
+                lines.append(f"达成 {ch['label']}（当前 {fmt_value(ch, value)}） +{ch['reward']:,} EUR")
+            lines.append("")
+            lines.append(f"本次入账 {'+' if reward > 0 else ''}{reward:,} EUR，已计入车队预算。")
+            msgs.append((mm["date"], "\n".join(lines)))
+            paid_now = set(st["paid"])
+            if all((c.get("id") or c.get("label")) in paid_now for c in st["challenges"]) and season_end:
+                st["settled"] = True
+                st["settled_at"] = datetime.now().isoformat()
+                st["result"] = st.get("paid_total", 0)
         path.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
-    backup = save_with_backup(save, data)
-    print(f"共结算 {len(results_all)} 个赛季，合计 {'+' if total_sum > 0 else ''}{total_sum:,} EUR")
-    print(f"预算: {m['budget']:,} -> {max(0, m['budget'] + total_sum):,} EUR（备份 {backup.name}）")
+
+    if total_sum:
+        set_team_budget(data, team_id, max(0, m["budget"] + total_sum))
+        for date, text in msgs:
+            inject_news(data, "board@team.com", date, make_safe(text))
+        backup = save_with_backup(save, data)
+        print(f"{save.name}: 本次结算 {'+' if total_sum > 0 else ''}{total_sum:,} EUR")
+        print(f"预算: {m['budget']:,} -> {max(0, m['budget'] + total_sum):,} EUR（备份 {backup.name}）")
+    else:
+        print(f"{save.name}: 暂无新增达成的挑战")
 
 
 def main():
