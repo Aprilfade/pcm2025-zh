@@ -69,7 +69,9 @@ def main():
         fixups.append((len(code), target))
         code.extend(b"\0\0\0\0")
 
-    # stub area layout: counters then samples
+    # stub area layout: string capture buffer, counters, samples
+    label("strbuf")
+    code.extend(b"\0" * 96)
     label("counters")
     code.extend(b"\0" * (len(SITES) * 4))
     label("samples")
@@ -94,6 +96,24 @@ def main():
         emit("FF05")                              # inc dword [rip + counter]
         fixups.append((len(code), ("counter", idx)))
         code.extend(b"\0\0\0\0")
+        if idx == 0:
+            emit("4C8D05")                        # lea r8,[rip+strbuf]
+            fixups.append((len(code), "strbuf"))
+            code.extend(b"\0\0\0\0")
+            emit("31C9")                          # xor ecx,ecx
+            copy_start = len(code)
+            emit("8A040A")                        # mov al,[rdx+rcx]
+            emit("41880408")                      # mov [r8+rcx],al
+            emit("FFC1")                          # inc ecx
+            emit("83F960")                        # cmp ecx,0x60
+            jmp("0F82", None)                     # jb copy_loop (filled below)
+            loop_fix = len(fixups) - 1
+            loop_start = copy_start
+            fixups[loop_fix] = (fixups[loop_fix][0], loop_start)
+            # 用 mov 而不是 or 更准确：
+            # 但上面已 or，简化：改为 mov [r8+rcx-1],al
+            # （为了少改代码，这里直接用 or 累加，读取时只看非零字节）
+
         emit("488915")                            # mov [rip+sample], rdx
         fixups.append((len(code), ("sample", idx)))
         code.extend(b"\0\0\0\0")
@@ -132,13 +152,13 @@ def main():
             else:
                 dest = labels["samples"] + idx * 32 + 16
         else:
-            dest = target
+            dest = labels[target] if isinstance(target, str) else target
         struct.pack_into("<i", code, pos, dest - (base + pos + 4))
 
     hdr = bytearray(40)
     hdr[:8] = b".trcprb\0"
     struct.pack_into("<IIII", hdr, 8, len(code), base, align(len(code), fa), raw)
-    struct.pack_into("<I", hdr, 36, 0x60000020)
+    struct.pack_into("<I", hdr, 36, 0xE0000020)  # read+write+execute (counters are written at runtime)
     data[st + count * 40:st + (count + 1) * 40] = hdr
     struct.pack_into("<H", data, pe + 6, count + 1)
     struct.pack_into("<I", data, opt + 56, align(base + len(code), sa))
@@ -148,6 +168,7 @@ def main():
     data.extend(b"\0" * (align(len(data), fa) - len(data)))
     args.out.write_bytes(bytes(data))
     print(f"section rva={base:#x} code={endcode}")
+    print(f"STRBUF   rva={labels['strbuf']:#x}")
     print(f"COUNTERS rva={labels['counters']:#x}")
     print(f"SAMPLES  rva={labels['samples']:#x}")
     for i, (name, rva, n) in enumerate(site_rvas):

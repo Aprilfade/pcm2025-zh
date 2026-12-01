@@ -191,7 +191,7 @@ def main():
     hdr = bytearray(40)
     hdr[:8] = SECTION_NAME
     struct.pack_into("<IIII", hdr, 8, len(code), base, align(len(code), fa), raw)
-    struct.pack_into("<I", hdr, 36, 0x60000020)
+    struct.pack_into("<I", hdr, 36, 0xE0000020 if args.trace else 0x60000020)
     assert st + (count + 1) * 40 <= min(s[3] for s in sections if s[3])
     data[st + count * 40:st + (count + 1) * 40] = hdr
     struct.pack_into("<H", data, pe + 6, count + 1)
