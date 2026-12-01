@@ -226,14 +226,17 @@ def challenge_target(ch, snapshot):
 def progress(ch, m, snap):
     kind = ch["kind"]
     if kind == "delta":
-        if ch["id"] == "stage_wins" or ch["id"] == "stage_wins_mid" or ch["id"] == "stage_wins_hard":
-            return m["stage_wins"] - snap["stage_wins"]
+        # DYN_result_season / ranking are cleared at each season turn, so these
+        # counters are already season-scoped: use the absolute value instead of
+        # a delta from the challenge-creation snapshot.
+        if ch["id"] in ("stage_wins", "stage_wins_mid", "stage_wins_hard"):
+            return m["stage_wins"]
         if ch["id"] == "podiums":
-            return m["podiums"] - snap["podiums"]
+            return m["podiums"]
         if ch["id"] == "race_wins":
-            return m["race_wins"] - snap["race_wins"]
+            return m["race_wins"]
         if ch["id"] == "team_points":
-            return m["team_points"] - snap["team_points"]
+            return m["team_points"]
     if kind == "budget":
         return m["budget"]
     if kind == "rank":
