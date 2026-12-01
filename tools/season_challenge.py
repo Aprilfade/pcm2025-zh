@@ -439,7 +439,7 @@ def settle_with_metrics(save, data, state, m, news=True):
         results.append((ch, ok, value))
         lines.append(f"  {'达成' if ok else '未达成'}  {ch['label']:<34} 当前 {fmt_value(ch, value):>10}"
                      f"  {'+' if ok else ''}{ch['reward'] if ok else 0:,} EUR")
-    if total == 0:
+    if total == 0 and not any(ch["kind"] in RANK_KINDS and achieved(ch, progress(ch, m, state["snapshot"])) for ch in state["challenges"]):
         total = -PENALTY
     print(f"赛季 {state['season']} 挑战结算")
     print("\n".join(lines))
@@ -473,15 +473,20 @@ def cmd_settle(save, dry_run, news=True):
     results = []
     total = 0
     lines = []
+    season_end = is_season_end(m)
     for ch in state["challenges"]:
         value = progress(ch, m, state["snapshot"])
         ok = achieved(ch, value)
+        held = bool(ok and ch["kind"] in RANK_KINDS and not season_end)
+        if held:
+            ok = False
         if ok:
             total += ch["reward"]
         results.append((ch, ok, value))
-        lines.append(f"  {'达成' if ok else '未达成'}  {ch['label']:<34} 当前 {fmt_value(ch, value):>10}"
-                     f"  {'+' if ok else ''}{ch['reward'] if ok else 0:,} EUR")
-    if total == 0:
+        note = "（赛季末结算）" if held else ""
+        lines.append(f"  {'达成' if ok else ('已完成' if held else '未达成')}  {ch['label']:<34} 当前 {fmt_value(ch, value):>10}"
+                     f"  {'+' if ok else ''}{ch['reward'] if ok else 0:,} EUR{note}")
+    if total == 0 and not any(ch["kind"] in RANK_KINDS and achieved(ch, progress(ch, m, state["snapshot"])) for ch in state["challenges"]):
         total = -PENALTY
     print(f"赛季 {state['season']} 挑战结算")
     print("\n".join(lines))
@@ -548,7 +553,7 @@ def evaluate(state, m):
         if ok:
             total += ch["reward"]
         results.append((ch, ok, value))
-    if total == 0:
+    if total == 0 and not any(ch["kind"] in RANK_KINDS and achieved(ch, progress(ch, m, state["snapshot"])) for ch in state["challenges"]):
         total = -PENALTY
     return total, results
 
