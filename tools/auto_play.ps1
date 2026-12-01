@@ -26,12 +26,17 @@ if (Test-Path $python) {
     & $python $tool auto --cloud $CloudDir
     Write-Host ""
 }
-Write-Host "正在启动游戏（不经 Steam 启动器）..."
-if ($GameArgs -ne "") {
-    $game = Start-Process -FilePath $GameExe -ArgumentList $GameArgs -WorkingDirectory (Split-Path $GameExe) -PassThru
-} else {
-    $game = Start-Process -FilePath $GameExe -WorkingDirectory (Split-Path $GameExe) -PassThru
+# PCM25 使用 Steam DRM：直接运行 exe 会以 exit 53 退出，必须经 Steam 启动。
+# 用 steam:// 协议可以不在前台打开 Steam 界面（Steam 后台运行即可）。
+Write-Host "正在启动游戏（经 Steam 后台，不打开 Steam 界面）..."
+Start-Process "steam://rungameid/2511310"
+$game = $null
+for ($i = 0; $i -lt 60; $i++) {
+    Start-Sleep -Seconds 2
+    $game = Get-Process -Name "PCM-Win64-Shipping" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($game) { break }
 }
+if (-not $game) { Write-Host "游戏未能启动（请确认 Steam 已登录）" -ForegroundColor Red; Read-Host "按回车关闭"; exit 1 }
 $startTime = (Get-Date).AddSeconds(-5)
 Write-Host "游戏已启动 (PID $($game.Id))。游戏中会自动记录每周进度，退出时统一结算。"
 
@@ -40,7 +45,7 @@ while (-not $game.HasExited) {
     Start-Sleep -Seconds $PollSeconds
     if ($game.HasExited) { break }
     if (-not (Test-Path $weeklyDir)) { continue }
-    $newFiles = Get-ChildItem $weeklyDir -Filter "Career_*-*.cdb" -ErrorAction SilentlyContinue |
+    $newFiles = Get-ChildItem $weeklyDir -Filter "*-*.cdb" | Where-Object { $_.BaseName -match "^(Career|ProCyclist)_\d+-" } -ErrorAction SilentlyContinue |
         Where-Object { $_.LastWriteTime -ge $startTime -and -not $seen.ContainsKey($_.FullName) }
     foreach ($f in $newFiles) {
         $seen[$f.FullName] = $true
