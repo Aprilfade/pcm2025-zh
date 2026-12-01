@@ -34,6 +34,20 @@ kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 psapi = ctypes.WinDLL("psapi", use_last_error=True)
 
 
+
+LOG_PATH = ROOT / "build" / "realtime_watch.log"
+
+
+def log(*args):
+    line = " ".join(str(a) for a in args)
+    print(line, flush=True)
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except Exception:
+        pass
+
+
 class MODULEINFO(ctypes.Structure):
     _fields_ = [("lpBaseOfDll", ctypes.c_void_p), ("SizeOfImage", wt.DWORD),
                 ("EntryPoint", ctypes.c_void_p)]
@@ -50,15 +64,21 @@ def find_pid():
         return None
 
 
+HMODULE = ctypes.c_void_p
+psapi.EnumProcessModules.argtypes = [wt.HANDLE, ctypes.POINTER(HMODULE), wt.DWORD, ctypes.POINTER(wt.DWORD)]
+psapi.GetModuleInformation.argtypes = [wt.HANDLE, HMODULE, ctypes.POINTER(MODULEINFO), wt.DWORD]
+psapi.GetModuleBaseNameW.argtypes = [wt.HANDLE, HMODULE, wt.LPWSTR, wt.DWORD]
+
+
 def module_base(pid):
-    h = kernel32.OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, pid)
+    h = kernel32.OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION, False, pid)
     if not h:
         return None, None
-    mods = (ctypes.c_void_p * 1024)()
+    mods = (HMODULE * 1024)()
     needed = wt.DWORD(0)
     if not psapi.EnumProcessModules(h, mods, ctypes.sizeof(mods), ctypes.byref(needed)):
         return None, h
-    for i in range(needed.value // ctypes.sizeof(ctypes.c_void_p)):
+    for i in range(needed.value // ctypes.sizeof(HMODULE)):
         info = MODULEINFO()
         if psapi.GetModuleInformation(h, mods[i], ctypes.byref(info), ctypes.sizeof(info)):
             name = ctypes.create_unicode_buffer(260)
@@ -120,7 +140,7 @@ def settle_once(h, mailbox_rva, save):
         # mailbox: amount, flag, team_id
         payload = struct.pack("<iii", amount, 1, int(m["team_id"]))
         if not write_mem(h, mailbox, payload):
-            print("写 mailbox 失败")
+            log("写 mailbox 失败")
             return paid_now
         # wait until the DLL consumes it (flag -> 0)
         for _ in range(40):
@@ -131,7 +151,7 @@ def settle_once(h, mailbox_rva, save):
             if struct.unpack("<i", raw)[0] == 0:
                 break
         else:
-            print(f"{ch['label']}: DLL 未在 10 秒内处理（可能未进入下一天）")
+            log(f"{ch['label']}: DLL 未在 10 秒内处理（可能未进入下一天）")
             continue
         paid.add(key)
         state["paid"] = sorted(paid)
@@ -142,7 +162,7 @@ def settle_once(h, mailbox_rva, save):
             pass
         path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
         paid_now += 1
-        print(f"实时结算: {ch['label']} +{amount:,} EUR（已在游戏内到账）")
+        log(f"实时结算: {ch['label']} +{amount:,} EUR（已在游戏内到账）")
     return paid_now
 
 
@@ -155,13 +175,13 @@ def main():
     args = ap.parse_args()
     meta = json.loads((ROOT / "build" / "realtime_meta.json").read_text())
     mailbox_rva = meta["mailbox_rva"]
-    print(f"实时结算守护启动，mailbox rva {mailbox_rva:#x}")
+    log(f"实时结算守护启动，mailbox rva {mailbox_rva:#x}")
     last = None
     while True:
         pid = find_pid()
         if not pid:
             if last is not None:
-                print("游戏已退出，守护结束")
+                log("游戏已退出，守护结束")
                 return
             time.sleep(2)
             continue
@@ -172,14 +192,14 @@ def main():
         global module_base_pid_cached
         module_base_pid_cached = (base, h)
         if last != (pid, base):
-            print(f"已连接游戏 pid={pid} base={base:#x} mailbox={base + mailbox_rva:#x}")
+            log(f"已连接游戏 pid={pid} base={base:#x} mailbox={base + mailbox_rva:#x}")
             last = (pid, base)
         try:
             save = latest_save()
             if save:
                 settle_once(h, mailbox_rva, save)
         except Exception as exc:
-            print("循环异常:", exc)
+            log("循环异常:", exc)
         time.sleep(args.interval)
 
 
