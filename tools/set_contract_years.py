@@ -23,7 +23,7 @@ from rewrite_riders import set_int
 
 
 def load(save):
-    data = read_cdb(str(save))
+    data = bytearray(read_cdb(str(save)))
     return data, {c["name"]: c["values"] for c in table_columns(data, "DYN_contract_cyclist")}
 
 
