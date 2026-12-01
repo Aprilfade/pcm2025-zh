@@ -83,23 +83,30 @@ def metrics(data):
             budget = teams["value_i_budget"][i]
             break
 
-    # current-season race results of the team
-    rst = load_cols(data, "DYN_result_season_team")
+    # current-season results: individual stage placings come from
+    # DYN_result_season (one row per rider per stage).  The team table
+    # (DYN_result_season_team) only holds team ranks and must NOT be used for
+    # stage-win counting.
     races = load_cols(data, "STA_race")
     last_stages = {races["fkIDlast_stage"][i] for i in range(len(races["IDrace"]))
                    if races["fkIDlast_stage"][i] != 0xCCCCCCCC}
+    cyclists = load_cols(data, "DYN_cyclist")
+    team_riders = {cyclists["IDcyclist"][i] for i in range(len(cyclists["IDcyclist"]))
+                   if cyclists["IDcyclist"][i] != 0xCCCCCCCC
+                   and cyclists["fkIDteam"][i] == team_id}
+    rs = load_cols(data, "DYN_result_season")
     stage_wins = podiums = race_wins = 0
-    for i in range(len(rst["IDresult_season_team"])):
-        if rst["IDresult_season_team"][i] == 0xCCCCCCCC:
+    for i in range(len(rs["IDresult_season"])):
+        if rs["IDresult_season"][i] == 0xCCCCCCCC:
             break
-        if rst["fkIDteam"][i] != team_id:
+        if rs["fkIDcyclist"][i] not in team_riders:
             continue
-        rank_stage = rst["gene_i_rank_stage"][i]
+        rank_stage = rs["gene_i_rank_stage_time"][i]
         if rank_stage == 1:
             stage_wins += 1
         if 1 <= rank_stage <= 3:
             podiums += 1
-        if rst["gene_i_rank_race"][i] == 1 and rst["fkIDstage"][i] in last_stages:
+        if rs["fkIDstage"][i] in last_stages and rs["gene_i_rank_race_time"][i] == 1:
             race_wins += 1
 
     # team world ranking + points
@@ -115,7 +122,6 @@ def metrics(data):
             break
 
     # riders of the team: world rank + ability
-    cyclists = load_cols(data, "DYN_cyclist")
     riders = {}
     for i in range(len(cyclists["IDcyclist"])):
         if cyclists["IDcyclist"][i] == 0xCCCCCCCC:
