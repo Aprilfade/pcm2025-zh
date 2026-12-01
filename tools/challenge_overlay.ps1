@@ -34,12 +34,14 @@ $form.Controls.Add($body)
 function Update-Panel {
     try {
         $jsonFile = Join-Path $env:TEMP "pcm25_panel.json"
-        & $Python $tool panel 2>$null | Out-File -FilePath $jsonFile -Encoding utf8
+        $env:PYTHONIOENCODING = "utf-8"
+        & $Python $tool panel --out $jsonFile 2>$null | Out-Null
         $raw = [IO.File]::ReadAllText($jsonFile, [Text.Encoding]::UTF8)
         $st = $raw | ConvertFrom-Json
     } catch {
         $title.Text = "赛季挑战（等待存档）"
         $body.Text = "启动游戏或运行 season_challenge.py init"
+        ([IO.File]::WriteAllText((Join-Path $env:TEMP "pcm25_overlay_err.txt"), $_.Exception.ToString()))
         return
     }
     $lines = New-Object System.Collections.Generic.List[string]

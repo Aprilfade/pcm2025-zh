@@ -367,7 +367,7 @@ def latest_save():
     return best
 
 
-def cmd_panel(save):
+def cmd_panel(save, out=None):
     """JSON output for the desktop overlay panel."""
     save = Path(save) if save else latest_save()
     data = bytearray(read_cdb(str(save)))
@@ -388,7 +388,11 @@ def cmd_panel(save):
                                          target=target, done=ok))
                 if ok:
                     out["total"] += ch["reward"]
-    print(json.dumps(out, ensure_ascii=False))
+    text = json.dumps(out, ensure_ascii=False)
+    if out:
+        Path(out).write_text(text, encoding="utf-8")
+    else:
+        print(text)
 
 
 def settle_with_metrics(save, data, state, m, news=True):
@@ -609,6 +613,7 @@ def main():
     ap.add_argument("--no-news", action="store_true")
     ap.add_argument("--cloud", type=Path, default=None)
     ap.add_argument("--file", type=Path, default=None)
+    ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
     if args.command in ("init", "status", "settle", "notify") and not args.save:
         ap.error("--save is required for this command")
@@ -627,7 +632,7 @@ def main():
     elif args.command == "snapshot":
         cmd_snapshot(args.file)
     elif args.command == "panel":
-        cmd_panel(args.save)
+        cmd_panel(args.save, args.out)
     else:
         cmd_auto(args.cloud)
 
