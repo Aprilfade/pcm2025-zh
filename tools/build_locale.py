@@ -36,7 +36,7 @@ PAK_NAME = "pakchunk99-PCM2025ZH_P.pak"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test-english", action="store_true")
-    ap.add_argument("--out", type=Path, default=ROOT / "build" / "payload")
+    ap.add_argument("--out", type=Path, default=ROOT / "build" / "locale")
     args = ap.parse_args()
 
     data = bytearray(read_cdb(str(LOCAL_DB)))

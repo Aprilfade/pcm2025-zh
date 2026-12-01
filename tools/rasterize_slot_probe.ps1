@@ -34,7 +34,6 @@ foreach ($job in $plan.jobs) {
     }
     $bmp.UnlockBits($lock)
     [IO.File]::WriteAllBytes("$out\glyphs\$($job.key).bgra",$pixels)
-    $bmp.Save("$out\glyphs\$($job.key).png",[System.Drawing.Imaging.ImageFormat]::Png)
     $fmt.Dispose(); $font.Dispose(); $g.Dispose(); $bmp.Dispose()
 }
 $family.Dispose()

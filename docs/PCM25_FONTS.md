@@ -90,3 +90,24 @@ PCM25 的 `Menu_CSpriteMap` 里同时有两套结构：
 3. 写 PCM25 版注入器（`tools/pcm2025_font.py`）：DLL 补丁 + 图集重建
 4. 用 userspace 验证：启动游戏截图确认中文渲染
 5. 打包安装器 → 首个可安装 Preview
+
+
+## 构建与实测记录（Round 3）
+
+已实现并验证的部分：
+
+- `tools/pcm2025_font.py plan`：解析 4 张图集 XML（每张 9 个字体变体 × 224 字形），
+  规划 1687 个非 ASCII 字符的字形位置（按 (字符,字号) 去重 → 每张图集 8435 个字形），
+  写出 `build/fontbuild/plan.json`（25305 个光栅化任务）
+- `tools/rasterize_slot_probe.ps1`：用微软雅黑 UI 渲染字形（49 秒完成 25305 个）
+- `tools/pcm2025_font.py finish`：重写 `all_{sma,nor,big,4k}.xml`（追加 32 个占位 +
+  中文字形）、扩容 `.uexp/.uasset`（sma 2048×4096、nor/big 2048×8192、4k 4096×8192），
+  打包 overlay pak **296 MB**（`build/payload/pakchunk99-PCM2025ZH_P.pak`）
+- `tools/pcm2025_dllpatch.py`：4 个补丁点 + 注入段（UTF8→精灵索引表 256KB、
+  宽度读取、区域索引放行）
+
+实测：
+
+- **原版 DLL + 新图集 pak**：游戏正常运行（说明 pak/图集/数据库本身没问题）
+- **补丁 DLL + 新图集 pak**：启动后黑屏并弹出 Crash Reporter → DLL 补丁有问题，需逐点排查
+  （下一步：一次只打一个补丁点，定位是 SetMapIndices 注入、GetWOffset 宽度还是 Load 放行导致）
