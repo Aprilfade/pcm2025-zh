@@ -491,7 +491,13 @@ def settle_msg(state, total, results, prefix=""):
 def cmd_auto(cloud_dir):
     """Run after the game exits: settle every unfinished season at once."""
     cloud = Path(cloud_dir)
-    saves = [f for f in cloud.glob("Career_*.cdb") if f.stem.replace("Career_", "").isdigit()]
+    saves = []
+    for pat in ("Career_*.cdb", "ProCyclist_*.cdb", "*.cdb"):
+        for f in cloud.glob(pat):
+            if f.stem in ("Career", "") or "-" in f.stem:
+                continue
+            if f not in saves:
+                saves.append(f)
     if not saves:
         print("没有找到生涯存档")
         return
