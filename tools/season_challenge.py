@@ -310,7 +310,6 @@ def pick_challenges(m, factor):
         tpl = rng.choice(pool)
         seq += 1
         chosen.append(make_challenge(tpl, m, factor, seq))
-    ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
     return chosen
 
 
@@ -327,12 +326,10 @@ def next_challenge(state, m):
 
 def challenge_target(ch, snapshot):
     if "target" in ch:
-        ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
-    return ch["target"]
+        return ch["target"]
     kind = ch["kind"]
     if kind in ("delta", "growth"):
-        ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
-    return ch["base"]
+        return ch["base"]
     target = TARGETS.get(ch.get("template") or ch["id"])
     if target is None:
         target = ch.get("base") or 0
