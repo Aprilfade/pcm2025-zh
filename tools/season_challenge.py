@@ -220,7 +220,10 @@ def challenge_target(ch, snapshot):
     kind = ch["kind"]
     if kind in ("delta", "growth"):
         return ch["base"]
-    return TARGETS.get(ch["id"])
+    target = TARGETS.get(ch["id"])
+    if target is None:
+        target = ch.get("base") or 0
+    return target
 
 
 def progress(ch, m, snap):
