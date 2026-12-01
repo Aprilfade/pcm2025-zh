@@ -1,17 +1,22 @@
-"""Settle season challenges when the game returns to the main menu.
+"""Auto-settle season challenges when the player leaves the career.
 
-The game writes "DisplayPage: Page_Principale(7)" into its log every time the
-main menu is shown.  PCMS accepts save edits made while sitting on that menu
-(load the save right after and the edits are there), so this watcher runs the
-challenge settlement at that moment - no need to quit the game.
+Two triggers:
+1. the game log shows the return-to-menu markers (DisplayPage Page_Home from
+   Page_Principale / QuitGame state switch);
+2. fallback: the newest career save stopped changing for 8 seconds (the game
+   finished writing it).
+
+Settlement only edits the save file, which is safe while the game sits on the
+menu; the player loads the save again to see the money and the refreshed tasks.
 
 usage:
-  python tools/menu_settle.py [--log <game log path>]
+  python tools/menu_settle.py [--log <game log>] [--cloud <cloud dir>]
 """
 import argparse
-import json
+import io
 import sys
 import time
+from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +26,13 @@ import season_challenge as sc
 DEFAULT_LOG = Path(r"C:\Users\ice\AppData\Roaming\Pro Cycling Manager 2025\Pro Cycling Manager 2025.log")
 DEFAULT_CLOUD = sc.DEFAULT_CLOUD
 LOG_FILE = ROOT / "build" / "menu_settle.log"
+
+MARKERS = (
+    "DisplayPage: Page_Home(1) [from: Page_Principale(7)]",
+    "DisplayPage: Page_Home(1) [from: Page_PreRace(16)]",
+    "[game] switching from state MainPage to state Home with action QuitGame",
+    "DisplayPage: Page_Home(1) [from: Page_Intro(12)]",
+)
 
 
 def log(msg):
@@ -32,24 +44,32 @@ def log(msg):
         pass
 
 
+def settle(cloud):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        sc.cmd_auto(cloud)
+    out = buf.getvalue()
+    tries = 0
+    while "Permission denied" in out and tries < 3:
+        time.sleep(2)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            sc.cmd_auto(cloud)
+        out = buf.getvalue()
+        tries += 1
+    for line in out.splitlines():
+        log(line)
+    return out
 
 
-def notify(title, text):
-    """Window notification (safe, does not touch the game)."""
-    ps = f"""
-Add-Type -AssemblyName System.Windows.Forms
-$n = New-Object System.Windows.Forms.NotifyIcon
-$n.Icon = [System.Drawing.SystemIcons]::Information
-$n.Visible = $true
-$n.ShowBalloonTip(6000, "{title}", "{text}", [System.Windows.Forms.ToolTipIcon]::Info)
-Start-Sleep -Seconds 7
-$n.Dispose()
-"""
-    try:
-        subprocess.run(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps],
-                       capture_output=False, timeout=15)
-    except Exception:
-        pass
+def newest_save(cloud):
+    best = None
+    for f in Path(cloud).glob("*.cdb"):
+        if "-" in f.stem:
+            continue
+        if best is None or f.stat().st_mtime > best.stat().st_mtime:
+            best = f
+    return best
 
 
 def main():
@@ -57,6 +77,7 @@ def main():
     ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
     ap.add_argument("--cloud", type=Path, default=DEFAULT_CLOUD)
     ap.add_argument("--interval", type=float, default=2.0)
+    ap.add_argument("--idle", type=float, default=8.0)
     args = ap.parse_args()
 
     game_log = Path(args.log)
@@ -64,104 +85,47 @@ def main():
         log(f"找不到游戏日志: {game_log}")
         return
     pos = game_log.stat().st_size
-    log(f"菜单结算守护启动（等待回到主菜单），日志: {game_log.name}")
-
-    # 备用触发：存档文件变化后空闲 8 秒（游戏写完存档）
-    save_probe = None
-    for f in Path(args.cloud).glob("*.cdb"):
-        if "-" in f.stem:
-            continue
-        if save_probe is None or f.stat().st_mtime > save_probe.stat().st_mtime:
-            save_probe = f
-    last_mtime = save_probe.stat().st_mtime if save_probe else 0
+    save = newest_save(args.cloud)
+    last_mtime = save.stat().st_mtime if save else 0
     last_change = 0.0
+    log(f"菜单结算守护启动（日志触发 + 存档静置 {args.idle:.0f}s 触发）")
 
     while True:
+        # --- 触发器 1：日志页面标记 ---
         try:
             size = game_log.stat().st_size
         except FileNotFoundError:
-            # 备用触发：存档改动后静置 8 秒再结算
-        try:
-            if save_probe is not None:
-                mt = save_probe.stat().st_mtime
-                if mt != last_mtime:
-                    last_mtime = mt
-                    last_change = time.time()
-                elif last_change and time.time() - last_change >= 8:
-                    last_change = 0.0
-                    log("检测到存档已写完（静置 8 秒），开始结算...")
-                    try:
-                        sc.cmd_auto(args.cloud)
-                    except Exception as exc:
-                        log(f"结算失败: {exc}")
-        except FileNotFoundError:
-            pass
-        time.sleep(args.interval)
-            continue
-        if size < pos:          # 日志被截断/重建
+            size = 0
+        if size < pos:
             pos = 0
         if size > pos:
-            with open(game_log, "r", encoding="utf-8", errors="replace") as fh:
-                fh.seek(pos)
-                chunk = fh.read()
-                pos = fh.tell()
-            # 退出生涯/回主菜单的多种标记
-            trigger = False
-            for marker in (
-                "DisplayPage: Page_Home(1) [from: Page_Principale(7)]",
-                "DisplayPage: Page_Home(1) [from: Page_PreRace(16)]",
-                "[game] switching from state MainPage to state Home with action QuitGame",
-                "DisplayPage: Page_Home(1) [from: Page_Intro(12)]",
-            ):
-                if marker in chunk:
-                    trigger = True
-                    break
-            if trigger:
-                log("检测到回到主菜单，开始结算存档...")
-                time.sleep(5)   # 等游戏把存档写完
-                try:
-                    import io
-                    from contextlib import redirect_stdout
-                    buf = io.StringIO()
-                    with redirect_stdout(buf):
-                        sc.cmd_auto(args.cloud)
-                    out = buf.getvalue()
-                    retry = 0
-                    while "Permission denied" in out and retry < 3:
-                        time.sleep(2)
-                        buf = io.StringIO()
-                        with redirect_stdout(buf):
-                            sc.cmd_auto(args.cloud)
-                        out = buf.getvalue()
-                        retry += 1
-                    for line in out.splitlines():
-                        log(line)
-                    amount = None
-                    for line in out.splitlines():
-                        if "本次结算" in line and "+" in line:
-                            digits = "".join(ch for ch in line.split("+")[-1].split()[0] if ch.isdigit())
-                            if digits:
-                                amount = int(digits)
-                    if amount:
-                        notify("PCM2025 赛季挑战", f"任务达成，奖金 +{amount:,} EUR 已入账（存档）")
-                except Exception as exc:
-                    log(f"结算失败: {exc}")
-        # 备用触发：存档改动后静置 8 秒再结算
+            try:
+                with open(game_log, "r", encoding="utf-8", errors="replace") as fh:
+                    fh.seek(pos)
+                    chunk = fh.read()
+                    pos = fh.tell()
+            except Exception:
+                chunk = ""
+            if any(m in chunk for m in MARKERS):
+                log("检测到回到主菜单，等 5 秒后结算...")
+                time.sleep(5)
+                settle(args.cloud)
+
+        # --- 触发器 2：存档写完并静置 ---
         try:
-            if save_probe is not None:
-                mt = save_probe.stat().st_mtime
+            cur = newest_save(args.cloud)
+            if cur is not None:
+                mt = cur.stat().st_mtime
                 if mt != last_mtime:
                     last_mtime = mt
                     last_change = time.time()
-                elif last_change and time.time() - last_change >= 8:
+                elif last_change and time.time() - last_change >= args.idle:
                     last_change = 0.0
-                    log("检测到存档已写完（静置 8 秒），开始结算...")
-                    try:
-                        sc.cmd_auto(args.cloud)
-                    except Exception as exc:
-                        log(f"结算失败: {exc}")
-        except FileNotFoundError:
+                    log("存档写完并静置，开始结算...")
+                    settle(args.cloud)
+        except Exception:
             pass
+
         time.sleep(args.interval)
 
 
