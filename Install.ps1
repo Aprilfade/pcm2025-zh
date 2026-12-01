@@ -18,6 +18,7 @@ function Find-Game {
         "C:\Program Files\Steam\steamapps\common\Pro Cycling Manager 2025"
     )
     foreach ($base in @("C:\Program Files (x86)\Steam", "D:\Steam", "E:\Steam", "F:\Steam", "C:\Steam")) {
+        if (-not (Test-Path $base)) { continue }
         $vdf = Join-Path $base "steamapps\libraryfolders.vdf"
         if (Test-Path $vdf) {
             foreach ($m in [regex]::Matches((Get-Content $vdf -Raw), '"path"\s+"([^"]+)"')) {
