@@ -101,6 +101,38 @@ def write_mem(h, addr, data):
     return bool(kernel32.WriteProcessMemory(h, ctypes.c_void_p(addr), data, len(data), ctypes.byref(written)))
 
 
+
+def scan_memory(h, needle, limit=200 * 1024 * 1024):
+    """Find the first readable occurrence of `needle` in the process memory."""
+    addr = 0
+    found = []
+    total = 0
+    while total < limit:
+        class MBI(ctypes.Structure):
+            _fields_ = [("BaseAddress", ctypes.c_ulonglong), ("AllocationBase", ctypes.c_ulonglong),
+                        ("AllocationProtect", wt.DWORD), ("__a1", wt.DWORD),
+                        ("RegionSize", ctypes.c_ulonglong), ("State", wt.DWORD),
+                        ("Protect", wt.DWORD), ("Type", wt.DWORD), ("__a2", wt.DWORD)]
+        mbi = MBI()
+        if not kernel32.VirtualQueryEx(h, ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)):
+            break
+        size = mbi.RegionSize
+        if (mbi.State == 0x1000 and size < 64 * 1024 * 1024
+                and mbi.Protect in (0x04, 0x20, 0x40, 0x02, 0x80, 0x08)):
+            raw = read_mem(h, addr, size)
+            if raw:
+                off = raw.find(needle)
+                while off >= 0:
+                    found.append(addr + off)
+                    off = raw.find(needle, off + 1)
+                    if len(found) > 8:
+                        return found
+                total += len(raw)
+        addr += size
+    return found
+
+
+
 def latest_save():
     best = None
     for f in sc.DEFAULT_CLOUD.glob("*.cdb"):
@@ -109,6 +141,14 @@ def latest_save():
         if best is None or f.stat().st_mtime > best.stat().st_mtime:
             best = f
     return best
+
+
+def team_name_of(data, team_id):
+    teams = sc.load_cols(data, "DYN_team")
+    for i in range(len(teams["IDteam"])):
+        if teams["IDteam"][i] == team_id:
+            return str(teams["gene_sz_name"][i])
+    raise SystemExit("team not found")
 
 
 def settle_once(h, mailbox_rva, save):
@@ -137,8 +177,13 @@ def settle_once(h, mailbox_rva, save):
         if ch["kind"] in sc.RANK_KINDS and not season_end:
             continue
         amount = int(ch["reward"])
-        # mailbox: amount, flag, team_id
-        payload = struct.pack("<iii", amount, 1, int(m["team_id"]))
+        team_name = team_name_of(data, int(m["team_id"]))
+        ptrs = scan_memory(h, team_name.encode("ascii", "ignore") + b"\x00")
+        if not ptrs:
+            log(f"找不到球队名内存地址: {team_name}")
+            return paid_now
+        # mailbox: amount, flag, team-name pointer
+        payload = struct.pack("<iiQ", amount, 1, ptrs[0])
         if not write_mem(h, mailbox, payload):
             log("写 mailbox 失败")
             return paid_now

@@ -185,22 +185,57 @@ def build_realtime_stub(rva, mailbox_rva, finish_rva):
 
 
 def build_realtime_probe(rva, mailbox_rva, finish_rva):
+    """Probe: echo the amount and confirm the hook runs (no game API calls)."""
     src = f"""
         push rbx
-        push rbp
         sub rsp, 0x28
         mov eax, dword ptr [rip + mailbox + 4]
         test eax, eax
         je done
         mov eax, dword ptr [rip + mailbox]
         mov dword ptr [rip + mailbox + 12], eax
-        mov dword ptr [rip + mailbox + 16], ecx
-        mov rax, qword ptr [rcx + 0x38]
-        mov dword ptr [rip + mailbox + 20], eax
-        mov dword ptr [rip + mailbox + 24], edx
         mov dword ptr [rip + mailbox + 4], 0
     done:
         add rsp, 0x28
+        pop rbx
+        mov [rsp + 8], rbx
+        jmp {finish_rva:#x}
+    mailbox:
+    """
+    code = asm(src)
+    code = fix_external_targets(code, rva)
+    return fix_rip_refs(code, rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 12, mailbox_rva + 4])
+
+
+def build_realtime_settle(rva, mailbox_rva, finish_rva):
+    """Daily hook: pay [mailbox] EUR to the team whose name pointer is [mailbox+8].
+
+    Uses exactly the same call the game uses for race prizes:
+    FinancialOperationWithDate(finance, 0x102d, team_name, amount, 0).
+    """
+    src = f"""
+        push rbx
+        push rbp
+        push r14
+        push r15
+        sub rsp, 0x28
+        mov ebx, dword ptr [rip + mailbox + 4]
+        test ebx, ebx
+        je done
+        mov r14d, dword ptr [rip + mailbox]
+        mov r15, qword ptr [rip + mailbox + 8]
+        mov rbx, rcx
+        mov rcx, rbx
+        mov edx, 0x102d
+        mov r8, r15
+        mov r9d, r14d
+        mov qword ptr [rsp + 0x20], 0
+        call 0x2c4920
+        mov dword ptr [rip + mailbox + 4], 0
+    done:
+        add rsp, 0x28
+        pop r15
+        pop r14
         pop rbp
         pop rbx
         mov [rsp + 8], rbx
@@ -209,9 +244,7 @@ def build_realtime_probe(rva, mailbox_rva, finish_rva):
     """
     code = asm(src)
     code = fix_external_targets(code, rva)
-    return fix_rip_refs(code, rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 12,
-                                    mailbox_rva + 16, mailbox_rva + 20, mailbox_rva + 24,
-                                    mailbox_rva + 4])
+    return fix_rip_refs(code, rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 8, mailbox_rva + 4])
 
 
 def build_prize_mult(rva, get_primes, resume, factor):
@@ -470,14 +503,14 @@ def main():
         mailbox_off = align(len(code), 16)
         code.extend(b"\0" * (mailbox_off - len(code)))
         mailbox_rva = base + mailbox_off
-        code.extend(b"\0" * 16)
+        code.extend(b"\0" * 32)
         stub_off = align(len(code), 16)
         stub_rva = base + stub_off
         code.extend(b"\0" * (stub_off - len(code)))
         if args.realtime_probe:
             stub = build_realtime_probe(stub_rva, mailbox_rva, REALTIME_RESUME)
         else:
-            stub = build_realtime_stub(stub_rva, mailbox_rva, REALTIME_RESUME)
+            stub = build_realtime_settle(stub_rva, mailbox_rva, REALTIME_RESUME)
         code.extend(stub)
         realtime = dict(mailbox_rva=mailbox_rva, stub_rva=stub_rva, stub_len=len(stub))
 
