@@ -63,3 +63,10 @@ python tools/season_challenge.py auto --cloud <存档目录>          # 退出�
 | ① 合同年限 | 补丁已装（当前年+5），待游戏内新签合同确认 |
 | ② 赛季挑战/奖金 | 工具层全流程验证通过，待游戏内确认通知显示 |
 | ③ 国家队/世锦赛 | 中国名额已入 3 个世界库；邀请工具已验证，待应用到真实存档 |
+
+## ③.3 现有存档的中国国家队（save 快照补丁）
+
+生涯存档自带 STA_country 快照，China 的 WC=0 会阻止中国队生成。
+	ools/patch_china_slots_save.py --save <存档> 把快照里的 China 改为 WC=8 / ITT=2，
+配合 set_national_invite.py（把队内最强车手改为中国）后，下一次赛季转换（1 月）
+应生成中国国家队并发出征召。已应用到 ProCyclist_1（备份 .bak-chinant）。
