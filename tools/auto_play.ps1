@@ -22,9 +22,17 @@ if (-not (Test-Path $GameExe)) {
 }
 
 if (Test-Path $python) {
+    Write-Host "启动前备份存档..."
+    & $python (Join-Path $root "tools\save_backup.py") backup 2>$null | Select-Object -Last 2 | Out-Host
     Write-Host "启动前检查上一次的结算..."
     & $python $tool auto --cloud $CloudDir
     Write-Host ""
+}
+Write-Host "启动挑战悬浮窗..."
+$overlay = Join-Path $root "tools\challenge_overlay.ps1"
+$overlayProc = $null
+if (Test-Path $overlay) {
+    $overlayProc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$overlay`"" -PassThru
 }
 # PCM25 使用 Steam DRM：直接运行 exe 会以 exit 53 退出，必须经 Steam 启动。
 # 用 steam:// 协议可以不在前台打开 Steam 界面（Steam 后台运行即可）。
@@ -59,6 +67,9 @@ if (Test-Path $python) {
     & $python $tool auto --cloud $CloudDir
 } else {
     Write-Host "找不到 .venv 里的 Python，跳过自动结算" -ForegroundColor Yellow
+}
+if ($overlayProc -and -not $overlayProc.HasExited) {
+    Stop-Process -Id $overlayProc.Id -Force -ErrorAction SilentlyContinue
 }
 Write-Host ""
 Read-Host "按回车关闭本窗口"
