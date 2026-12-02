@@ -25,6 +25,7 @@ from cdb import read_cdb, write_cdb  # noqa: E402
 from extract import table_columns  # noqa: E402
 from rewrite_riders import fbits, set_int  # noqa: E402
 import season_challenge as sc  # noqa: E402
+import rewards as rw  # noqa: E402
 
 
 def fget(col, row):
@@ -82,6 +83,7 @@ class Editor:
         ttk.Button(edit, text="应用到列表", command=self.apply_to_row).grid(row=0, column=6, padx=12)
         ttk.Button(edit, text="能力+1", command=self.plus_one).grid(row=0, column=7, padx=4)
         ttk.Button(edit, text="年轻5岁", command=self.younger).grid(row=0, column=8, padx=4)
+        ttk.Button(edit, text="全队突破到99", command=self.break_cap).grid(row=0, column=9, padx=8)
 
         self.status = ttk.Label(self.root, text="游戏必须关闭后再保存", foreground="#a33")
         self.status.pack(fill=tk.X, padx=8, pady=4)
@@ -121,7 +123,7 @@ class Editor:
             year, md = raw // 10000, raw % 10000
             name = f"{self.cyc['gene_sz_firstname'][i]} {self.cyc['gene_sz_lastname'][i]}".strip()
             self.tree.insert("", tk.END, iid=str(i), values=(
-                name, 2025 - year, f"{year}-{md // 100:02d}-{md % 100:02d}",
+                name, rw.career_year(self.data) - year, f"{year}-{md // 100:02d}-{md % 100:02d}",
                 round(fget(self.cyc["value_f_current_ability"], i), 1),
                 round(fget(self.cyc["value_f_potentiel"], i), 1)))
 
@@ -176,8 +178,27 @@ class Editor:
             return
         i = int(sel[0])
         old = int(self.cyc["gene_i_birthdate"][i])
-        self.v_birthyear.set(str(old // 10000 + 5))
+        old_year = old // 10000
+        career = rw.career_year(self.data)
+        new_year = min(old_year + 5, career - 18)  # 年龄不低于 18 岁
+        self.v_birthyear.set(str(new_year))
         self.apply_to_row()
+
+    def break_cap(self):
+        if self.data is None:
+            return
+        if not messagebox.askyesno("确认", "把全队所有属性与上限突破到 99？（游戏需关闭）"):
+            return
+        try:
+            changed = rw.raise_characteristics(self.data, self.team_id, 99, only_below=True)
+            self.load_data_only()
+            self.status.config(text=f"已突破 {len(changed)} 名车手到 99（未保存），点『保存到存档』生效")
+        except Exception as exc:
+            messagebox.showerror("失败", str(exc))
+
+    def load_data_only(self):
+        self.cyc = {c["name"]: c["values"] for c in table_columns(self.data, "DYN_cyclist")}
+        self.refresh()
 
     # ---------- save ----------
     def save(self):
