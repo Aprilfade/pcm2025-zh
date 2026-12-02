@@ -356,7 +356,7 @@ FINOP_RESUME = 0x2C4925
 PRIZE_OP = 0x102D
 
 
-def build_mailbox_prize(rva, mailbox_rva, finish_rva):
+def build_mailbox_prize(rva, mailbox_rva, finish_rva, prize_mult=1):
     """Entry of FinancialOperationWithDate: for prize income, add the mailbox amount."""
     src = f"""
         mov r10d, edx
@@ -368,6 +368,7 @@ def build_mailbox_prize(rva, mailbox_rva, finish_rva):
         mov r10d, dword ptr [rip + mailbox]
         add r9d, r10d
         mov dword ptr [rip + mailbox + 4], 0
+        imul r9d, r9d, {prize_mult}
     skip:
         mov qword ptr [rsp + 0x18], r8
         jmp {finish_rva:#x}
@@ -482,6 +483,8 @@ def main():
                     help="debug: hook daily turn but only echo the mailbox amount (no game API calls)")
     ap.add_argument("--mailbox-bonus", action="store_true",
                     help="add the pending amount from the mailbox into every race prize payout (trainer-style, no game calls)")
+    ap.add_argument("--prize-scale", type=int, default=1,
+                    help="multiply every prize-income amount (1 = off)")
     ap.add_argument("--mailbox-prize", action="store_true",
                     help="hook FinancialOperationWithDate: add mailbox amount to every prize-income operation (op 0x102d)")
     ap.add_argument("--realtime-tick", action="store_true",
@@ -579,7 +582,7 @@ def main():
     pos = adv_off + len(advance)
     for _site, _srva, _stub in prize_stubs:
         pos = align(pos, 16) + len(_stub)
-    if args.mailbox_bonus:
+    if args.mailbox_bonus or args.mailbox_prize:
         mailbox_rva = base + align(pos, 16)
         pos = align(pos, 16) + 32
     if args.race_bonus is not None:
@@ -601,11 +604,12 @@ def main():
             b = bytes(b)
         race_stubs = ((a, b, b_rva), race_base)
     if args.mailbox_prize:
-        if mailbox_rva is None:
-            mailbox_rva = base + align(pos, 16)
-            pos = align(pos, 16) + 32
+        if race_stubs:
+            (ra, rb, rb_rva), rb_base = race_stubs
+            pos = max(pos, (rb_rva - base) + len(rb))
         finop_rva = base + align(pos, 16)
-        finop_stub = (finop_rva, build_mailbox_prize(finop_rva, mailbox_rva, FINOP_RESUME))
+        finop_stub = (finop_rva, build_mailbox_prize(finop_rva, mailbox_rva, FINOP_RESUME,
+                                                     int(args.prize_scale)))
     stub_off = align(len(advance), 16)
     code = bytearray(adv_off + stub_off)
     code[:len(decoder)] = decoder

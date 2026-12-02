@@ -199,6 +199,8 @@ def settle_once(h, mailbox_rva, save):
             continue
         if ch["kind"] in sc.RANK_KINDS and not season_end:
             continue
+        if ch.get("reward_type", "money") != "money":
+            continue  # 成长/减龄奖励在主菜单结算时生效
         amount = int(ch["reward"])
         team_name = team_name_of(data, int(m["team_id"]))
         ptr = team_name_ptr(h, team_name)

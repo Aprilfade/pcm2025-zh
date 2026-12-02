@@ -46,6 +46,11 @@ STATE_DIR = ROOT / "build" / "challenges"
 
 # id, tier, label template, base target, reward, kind
 CHALLENGES = [
+    # (id, tier, label, target, reward, kind, reward_type)
+    ("stage_wins_g", "easy", "赛季赢得 {target} 个赛段（奖励：年轻车手成长）", 2, 0, "delta", "growth"),
+    ("podiums_g", "medium", "赛季登上领奖台 {target} 次（奖励：年轻车手成长）", 12, 0, "delta", "growth"),
+    ("race_wins_age", "hard", "赢得 {target} 场总冠军/单日赛冠军（逆天奖励：车手年轻 5 岁）", 4, 0, "delta", "age"),
+
     ("stage_wins", "easy", "赛季赢得 {target} 个赛段", 3, 300_000, "delta"),
     ("podiums", "easy", "赛季登上领奖台 {target} 次", 10, 300_000, "delta"),
     ("team_points", "easy", "车队赛季积分增加 {target}", 3000, 300_000, "delta"),
@@ -278,7 +283,7 @@ def season_factor(m):
 
 
 def make_challenge(template, m, factor, seq):
-    cid, tier, label, base, reward, kind = template
+    cid, tier, label, base, reward, kind = template[:6]
     ch = dict(id=f"{cid}#{seq}", template=cid, tier=tier, kind=kind,
               reward=reward, label=label)
     if kind == "delta":
@@ -297,6 +302,13 @@ def make_challenge(template, m, factor, seq):
     else:  # rank / team_rank
         ch["target"] = TARGETS.get(cid, 10)
         ch["label"] = label
+    ch["reward_type"] = template[6] if len(template) > 6 else "money"
+    if ch["reward_type"] == "growth":
+        ch["growth_amount"] = 1.0
+        ch["reward"] = 0
+    elif ch["reward_type"] == "age":
+        ch["age_years"] = 5
+        ch["reward"] = 0
     ch["label"] = ch["label"].replace("【", "[").replace("】", "]")
     return ch
 
@@ -503,7 +515,10 @@ def cmd_panel(save, out_path=None):
                 target = challenge_target(ch, state["snapshot"])
                 out["items"].append(dict(label=ch["label"], tier=ch["tier"],
                                          reward=ch["reward"], current=fmt_value(ch, value),
-                                         target=target, done=ok))
+                                         target=target, done=ok,
+                                         reward_type=ch.get("reward_type", "money"),
+                                         growth_amount=ch.get("growth_amount", 1.0),
+                                         age_years=ch.get("age_years", 5)))
                 if ok:
                     out["total"] += ch["reward"]
     text = json.dumps(out, ensure_ascii=False)
@@ -697,6 +712,8 @@ def refresh_tasks(cloud_dir):
             continue
         if ch["kind"] in RANK_KINDS and not season_end:
             continue
+        if ch.get("reward_type", "money") != "money":
+            continue  # 非奖金奖励在主菜单结算时生效
         state["pending"] = int(state.get("pending", 0)) + int(ch["reward"])
         collected.add(key)
         changed = True
@@ -740,6 +757,7 @@ def cmd_auto(cloud_dir):
         return
     collected = set(state.get("collected", [])) | set(state.get("rt_pending", []))
     season_end = is_season_end(m)
+    changed_reward = False
     for idx, ch in enumerate(state["challenges"]):
         key = ch.get("id") or ch.get("label")
         if key in collected:
@@ -749,9 +767,22 @@ def cmd_auto(cloud_dir):
             continue
         if ch["kind"] in RANK_KINDS and not season_end:
             continue
-        state["pending"] = int(state.get("pending", 0)) + int(ch["reward"])
+        rtype = ch.get("reward_type", "money")
+        if rtype == "money":
+            state["pending"] = int(state.get("pending", 0)) + int(ch["reward"])
+            print(f"任务达成: {ch['label']} +{ch['reward']:,} EUR")
+        else:
+            try:
+                import rewards as _rw
+                info = _rw.apply_reward(state, data, m, ch)
+                if info:
+                    state.setdefault("reward_log", []).append(
+                        {"date": m["date"], "task": ch["label"], "text": info["text"]})
+                    print(f"任务达成: {ch['label']} -> {info['text']}")
+                    changed_reward = True
+            except Exception as exc:
+                print(f"奖励应用失败: {exc}")
         collected.add(key)
-        print(f"任务达成: {ch['label']} +{ch['reward']:,} EUR")
         if not season_end:
             try:
                 state["challenges"][idx] = next_challenge(state, m)
@@ -760,11 +791,12 @@ def cmd_auto(cloud_dir):
     state["collected"] = sorted(collected)
 
     pending = int(state.get("pending", 0))
-    if pending > 0:
-        set_team_budget(data, state["team_id"], max(0, m["budget"] + pending))
-        add_finance_income(data, m["date"], pending, "赛季挑战奖励")
-        adjust_balance(data, pending)
-        state["pending"] = 0
+    if pending > 0 or changed_reward:
+        if pending > 0:
+            set_team_budget(data, state["team_id"], max(0, m["budget"] + pending))
+            add_finance_income(data, m["date"], pending, "赛季挑战奖励")
+            adjust_balance(data, pending)
+            state["pending"] = 0
         state["paid_total"] = state.get("paid_total", 0) + pending
         backup = save_with_backup(save, data)
         path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
