@@ -717,15 +717,17 @@ def main():
         cap_hex = f"{cap:02x}"
         # 所有写死 85 的车手属性相关位置（反汇编定位）
         cap_sites = [
-            (0x1B383C, "B8", "cCaracProfile::LoadFromDB"),
-            (0x1B3BA5, "B8", "cCaracProfile::SetCarac"),
-            (0x1B3CED, "B9", "cCaracProfile::SetLimit"),
-            (0x1B64F9, "B9", "cCaracProfile::LoadFromTR_Age"),
-            (0x1B9010, "BA", "cFitnessCaracsSet::GetCarac"),
-            (0x3D97D6, "BF", "GM2_CGameProcess_Training::ComputeProgressionLevel"),
+            (0x1B383C, "B8 55 00 00 00", f"B8 {cap_hex} 00 00 00", "cCaracProfile::LoadFromDB"),
+            (0x1B3BA5, "B8 55 00 00 00", f"B8 {cap_hex} 00 00 00", "cCaracProfile::SetCarac"),
+            (0x1B3CED, "B9 55 00 00 00", f"B9 {cap_hex} 00 00 00", "cCaracProfile::SetLimit"),
+            (0x1B64F6, "83 F8 55", f"83 F8 {cap_hex}", "cCaracProfile::LoadFromTR_Age (cmp)"),
+            (0x1B64F9, "B9 55 00 00 00", f"B9 {cap_hex} 00 00 00", "cCaracProfile::LoadFromTR_Age (mov)"),
+            (0x1B9010, "BA 55 00 00 00", f"BA {cap_hex} 00 00 00", "cFitnessCaracsSet::GetCarac"),
+            (0x3D97D6, "BF 55 00 00 00", f"BF {cap_hex} 00 00 00", "ComputeProgressionLevel"),
+            (0x435E99, "83 F8 55", f"83 F8 {cap_hex}", "CyclistTools::iGetCharacFromBitfield"),
         ]
-        for rva, op, _name in cap_sites:
-            patch(rva, f"{op} 55 00 00 00", f"{op} {cap_hex} 00 00 00")
+        for rva, old_hex, new_hex, _name in cap_sites:
+            patch(rva, old_hex, new_hex)
     if finop_stub:
         patch(FINOP_SITE, FINOP_ORIG,
               "E9" + struct.pack("<i", finop_stub[0] - (FINOP_SITE + 5)).hex())
