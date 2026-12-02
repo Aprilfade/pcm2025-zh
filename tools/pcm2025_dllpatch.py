@@ -253,6 +253,75 @@ def build_realtime_settle(rva, mailbox_rva, finish_rva):
     return bytes(code)
 
 
+TICK_SITE = 0x95CD0
+TICK_ORIG = "48 89 4C 24 08"
+TICK_RESUME = 0x95CD5
+
+
+def build_finance_capture(rva, mailbox_rva, finish_rva):
+    """Store the finance object pointer seen in the daily turn (no calls)."""
+    src = f"""
+        mov qword ptr [rip + mailbox + 24], rcx
+        mov qword ptr [rsp + 8], rcx
+        jmp {finish_rva:#x}
+    mailbox:
+    """
+    code = asm(src)
+    code = fix_external_targets(code, rva)
+    return fix_rip_refs(code, rva, [mailbox_rva + 24])
+
+
+def build_tick_pay(rva, mailbox_rva, finish_rva):
+    """Every frame: pay a pending mailbox reward through the game's finance code."""
+    src = f"""
+        push rbx
+        push rbp
+        push r12
+        push r13
+        push r14
+        push r15
+        sub rsp, 0x28
+        mov rbx, rcx
+        mov eax, dword ptr [rip + mailbox + 4]
+        test eax, eax
+        je done
+        mov r12, qword ptr [rip + mailbox + 24]
+        test r12, r12
+        je done
+        mov r15, qword ptr [rip + mailbox + 8]
+        test r15, r15
+        je done
+        mov r14d, dword ptr [rip + mailbox]
+        mov rcx, r12
+        mov edx, 0x102d
+        mov r8, r15
+        mov r9d, r14d
+        mov qword ptr [rsp + 0x20], 0
+        call 0x2c4920
+        mov dword ptr [rip + mailbox + 4], 0
+    done:
+        add rsp, 0x28
+        pop r15
+        pop r14
+        pop r13
+        pop r12
+        pop rbp
+        pop rbx
+        mov qword ptr [rsp + 8], rbx
+        jmp {finish_rva:#x}
+    mailbox:
+    """
+    code = bytearray(asm(src))
+    code = bytearray(fix_external_targets(bytes(code), rva))
+    code = bytearray(fix_rip_refs(bytes(code), rva,
+                                  [mailbox_rva + 4, mailbox_rva + 24, mailbox_rva + 8,
+                                   mailbox_rva, mailbox_rva + 4]))
+    idx = bytes(code).rfind(bytes.fromhex("C705"))
+    if idx >= 0 and idx + 10 <= len(code):
+        struct.pack_into("<I", code, idx + 6, 0)
+    return bytes(code)
+
+
 def build_prize_mult(rva, get_primes, resume, factor):
     code = asm(f"""
         call {get_primes:#x}
@@ -350,6 +419,8 @@ def main():
                     help="(experimental, unused) multiply GetPrimes return value")
     ap.add_argument("--realtime-probe", action="store_true",
                     help="debug: hook daily turn but only echo the mailbox amount (no game API calls)")
+    ap.add_argument("--realtime-tick", action="store_true",
+                    help="v3: capture the finance object in the daily turn, pay from GameDLL::Tick (outside finance code)")
     ap.add_argument("--realtime-settle", action="store_true",
                     help="inject a daily hook that pays a reward written into a mailbox by the watcher")
     ap.add_argument("--race-bonus", type=int, default=None,
@@ -504,7 +575,24 @@ def main():
         code.extend(b)
 
     realtime = None
-    if args.realtime_settle or args.realtime_probe:
+    if args.realtime_tick:
+        mailbox_off = align(len(code), 16)
+        code.extend(b"\0" * (mailbox_off - len(code)))
+        mailbox_rva = base + mailbox_off
+        code.extend(b"\0" * 32)
+        cap_off = align(len(code), 16)
+        cap_rva = base + cap_off
+        code.extend(b"\0" * (cap_off - len(code)))
+        cap = build_finance_capture(cap_rva, mailbox_rva, REALTIME_RESUME)
+        code.extend(cap)
+        pay_off = align(len(code), 16)
+        pay_rva = base + pay_off
+        code.extend(b"\0" * (pay_off - len(code)))
+        pay = build_tick_pay(pay_rva, mailbox_rva, TICK_RESUME)
+        code.extend(pay)
+        realtime = dict(tick=True, mailbox_rva=mailbox_rva, cap_rva=cap_rva,
+                        pay_rva=pay_rva)
+    elif args.realtime_settle or args.realtime_probe:
         # mailbox 16B: amount, flag, team_id, reserved
         mailbox_off = align(len(code), 16)
         code.extend(b"\0" * (mailbox_off - len(code)))
@@ -520,7 +608,12 @@ def main():
         code.extend(stub)
         realtime = dict(mailbox_rva=mailbox_rva, stub_rva=stub_rva, stub_len=len(stub))
 
-    if realtime:
+    if realtime and realtime.get("tick"):
+        patch(REALTIME_HOOK_SITE, REALTIME_HOOK_ORIG,
+              "E9" + struct.pack("<i", realtime["cap_rva"] - (REALTIME_HOOK_SITE + 5)).hex())
+        patch(TICK_SITE, TICK_ORIG,
+              "E9" + struct.pack("<i", realtime["pay_rva"] - (TICK_SITE + 5)).hex())
+    elif realtime:
         patch(REALTIME_HOOK_SITE, REALTIME_HOOK_ORIG,
               "E9" + struct.pack("<i", realtime["stub_rva"] - (REALTIME_HOOK_SITE + 5)).hex())
 
@@ -548,7 +641,7 @@ def main():
     hdr = bytearray(40)
     hdr[:8] = b".cjkext\0"
     struct.pack_into("<IIII", hdr, 8, total, base, align(total, fa), raw)
-    struct.pack_into("<I", hdr, 36, 0xE0000020 if (args.realtime_settle or args.realtime_probe) else 0x60000020)
+    struct.pack_into("<I", hdr, 36, 0xE0000020 if (args.realtime_settle or args.realtime_probe or args.realtime_tick) else 0x60000020)
     assert st + (count + 1) * 40 <= min(s[3] for s in sections if s[3])
     data[st + count * 40:st + (count + 1) * 40] = hdr
     struct.pack_into("<H", data, pe + 6, count + 1)
@@ -566,10 +659,17 @@ def main():
         print(f"  补丁 {p['rva']}: {p['before']} -> {p['after']}")
     print(f"注入段 rva {base:#x}: 解码器 {len(decoder) - len(table)}B + GBK 表 {len(table)}B ({entries} 项), 宽度补丁 {len(advance)}B")
     if realtime:
-        meta = dict(probe=bool(args.realtime_probe), base=base, mailbox_rva=realtime["mailbox_rva"],
-                    stub_rva=realtime["stub_rva"], hook_site=REALTIME_HOOK_SITE)
+        meta = dict(probe=bool(args.realtime_probe), tick=bool(realtime.get("tick")),
+                    base=base, mailbox_rva=realtime["mailbox_rva"],
+                    stub_rva=realtime.get("stub_rva", realtime.get("pay_rva")),
+                    hook_site=REALTIME_HOOK_SITE)
         (ROOT / "build" / "realtime_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-        print(f"实时结算 mailbox rva {realtime['mailbox_rva']:#x}, stub {realtime['stub_rva']:#x}")
+        info = f"实时结算 mailbox rva {realtime['mailbox_rva']:#x}"
+        if "stub_rva" in realtime:
+            info += f", stub {realtime['stub_rva']:#x}"
+        if "cap_rva" in realtime:
+            info += f", capture {realtime['cap_rva']:#x}, pay {realtime['pay_rva']:#x}"
+        print(info)
     print(f"输出: {args.out}")
 
 
