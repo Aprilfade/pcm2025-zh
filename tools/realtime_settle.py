@@ -240,7 +240,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--interval", type=float, default=6.0)
     args = ap.parse_args()
-    meta = json.loads((ROOT / "build" / "realtime_meta.json").read_text())
+    mailbox_meta = ROOT / "build" / "mailbox_meta.json"
+    realtime_meta = ROOT / "build" / "realtime_meta.json"
+    if mailbox_meta.exists():
+        meta = json.loads(mailbox_meta.read_text())
+    else:
+        meta = json.loads(realtime_meta.read_text())
     mailbox_rva = meta["mailbox_rva"]
     log(f"实时结算守护启动，mailbox rva {mailbox_rva:#x}")
     last = None

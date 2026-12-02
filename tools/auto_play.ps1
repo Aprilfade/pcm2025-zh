@@ -43,7 +43,7 @@ $menuSettleProc = $null
 $menuTool = Join-Path $root "tools\menu_settle.py"
 if ((Test-Path $menuTool) -and (Test-Path $python)) {
     Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
-        Where-Object { $_.CommandLine -like "*menu_settle*" } |
+        Where-Object { $_.CommandLine -like "*menu_settle*" -or $_.CommandLine -like "*realtime_settle*" } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     Write-Host "启动菜单结算守护..."
     $menuSettleProc = Start-Process -FilePath $python -ArgumentList "`"$menuTool`"" -WorkingDirectory $root -WindowStyle Hidden -PassThru
