@@ -483,6 +483,8 @@ def main():
                     help="debug: hook daily turn but only echo the mailbox amount (no game API calls)")
     ap.add_argument("--mailbox-bonus", action="store_true",
                     help="add the pending amount from the mailbox into every race prize payout (trainer-style, no game calls)")
+    ap.add_argument("--carac-cap", type=int, default=0,
+                    help="raise the hard-coded rider carac cap (85) to this value, e.g. 99")
     ap.add_argument("--prize-scale", type=int, default=1,
                     help="multiply every prize-income amount (1 = off)")
     ap.add_argument("--mailbox-prize", action="store_true",
@@ -708,6 +710,15 @@ def main():
         code.extend(stub)
         realtime = dict(mailbox_rva=mailbox_rva, stub_rva=stub_rva, stub_len=len(stub))
 
+    if args.carac_cap:
+        cap = int(args.carac_cap)
+        if not (85 <= cap <= 99):
+            raise SystemExit("--carac-cap must be between 85 and 99")
+        cap_hex = f"{cap:02x}"
+        # cCaracProfile::SetCarac  mov eax, 0x55 ; cmp r8d, eax ; cmovg r8d, eax
+        patch(0x1B3BA5, "B8 55 00 00 00", f"B8 {cap_hex} 00 00 00")
+        # cCaracProfile::SetLimit  mov ecx, 0x55
+        patch(0x1B3CED, "B9 55 00 00 00", f"B9 {cap_hex} 00 00 00")
     if finop_stub:
         patch(FINOP_SITE, FINOP_ORIG,
               "E9" + struct.pack("<i", finop_stub[0] - (FINOP_SITE + 5)).hex())
