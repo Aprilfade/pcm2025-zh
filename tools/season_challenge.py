@@ -685,7 +685,7 @@ def refresh_tasks(cloud_dir):
     state = json.loads(path.read_text(encoding="utf-8-sig"))
     if state.get("settled"):
         return None
-    collected = set(state.get("collected", []))
+    collected = set(state.get("collected", [])) | set(state.get("rt_pending", []))
     changed = False
     season_end = is_season_end(m)
     for idx, ch in enumerate(state["challenges"]):
@@ -738,7 +738,7 @@ def cmd_auto(cloud_dir):
     if state.get("settled"):
         print(f"{save.name}: 本赛季已结算")
         return
-    collected = set(state.get("collected", []))
+    collected = set(state.get("collected", [])) | set(state.get("rt_pending", []))
     season_end = is_season_end(m)
     for idx, ch in enumerate(state["challenges"]):
         key = ch.get("id") or ch.get("label")

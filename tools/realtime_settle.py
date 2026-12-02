@@ -205,6 +205,11 @@ def settle_once(h, mailbox_rva, save):
         if not ptr:
             log(f"找不到球队名内存地址: {team_name}")
             return paid_now
+        # 记录“已写入邮箱、等待比赛奖金发放时入账”的任务，避免主菜单重复结算
+        rt_pending = set(state.get("rt_pending", []))
+        rt_pending.add(key)
+        state["rt_pending"] = sorted(rt_pending)
+        path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
         payload = struct.pack("<iiQ", amount, 1, ptr)
         if not write_mem(h, mailbox, payload):
             log("写 mailbox 失败")
@@ -222,6 +227,7 @@ def settle_once(h, mailbox_rva, save):
             continue
         paid.add(key)
         state["collected"] = sorted(paid)
+        state["rt_pending"] = sorted(set(state.get("rt_pending", [])) - {key})
         state["realtime_total"] = state.get("realtime_total", 0) + amount
         try:
             state["challenges"][idx] = sc.next_challenge(state, m)

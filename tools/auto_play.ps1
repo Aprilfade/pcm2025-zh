@@ -48,6 +48,12 @@ if ((Test-Path $menuTool) -and (Test-Path $python)) {
     Write-Host "启动菜单结算守护..."
     $menuSettleProc = Start-Process -FilePath $python -ArgumentList "`"$menuTool`"" -WorkingDirectory $root -WindowStyle Hidden -PassThru
 }
+$realtimeProc = $null
+$rtTool = Join-Path $root "tools\realtime_settle.py"
+if ((Test-Path $rtTool) -and (Test-Path $python)) {
+    Write-Host "启动实时结算守护..."
+    $realtimeProc = Start-Process -FilePath $python -ArgumentList "`"$rtTool`" --interval 5" -WorkingDirectory $root -WindowStyle Hidden -PassThru
+}
 # PCM25 使用 Steam DRM：直接运行 exe 会以 exit 53 退出，必须经 Steam 启动。
 # 用 steam:// 协议可以不在前台打开 Steam 界面（Steam 后台运行即可）。
 Write-Host "正在启动游戏（经 Steam 后台，不打开 Steam 界面）..."
@@ -92,6 +98,9 @@ if ($overlayProc -and -not $overlayProc.HasExited) {
 }
 if ($menuSettleProc -and -not $menuSettleProc.HasExited) {
     Stop-Process -Id $menuSettleProc.Id -Force -ErrorAction SilentlyContinue
+}
+if ($realtimeProc -and -not $realtimeProc.HasExited) {
+    Stop-Process -Id $realtimeProc.Id -Force -ErrorAction SilentlyContinue
 }
 Write-Host "辅助程序已全部关闭，本窗口 3 秒后自动退出。"
 Start-Sleep -Seconds 3
