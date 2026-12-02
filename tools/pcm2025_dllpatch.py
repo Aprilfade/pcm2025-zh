@@ -715,10 +715,17 @@ def main():
         if not (85 <= cap <= 99):
             raise SystemExit("--carac-cap must be between 85 and 99")
         cap_hex = f"{cap:02x}"
-        # cCaracProfile::SetCarac  mov eax, 0x55 ; cmp r8d, eax ; cmovg r8d, eax
-        patch(0x1B3BA5, "B8 55 00 00 00", f"B8 {cap_hex} 00 00 00")
-        # cCaracProfile::SetLimit  mov ecx, 0x55
-        patch(0x1B3CED, "B9 55 00 00 00", f"B9 {cap_hex} 00 00 00")
+        # 所有写死 85 的车手属性相关位置（反汇编定位）
+        cap_sites = [
+            (0x1B383C, "B8", "cCaracProfile::LoadFromDB"),
+            (0x1B3BA5, "B8", "cCaracProfile::SetCarac"),
+            (0x1B3CED, "B9", "cCaracProfile::SetLimit"),
+            (0x1B64F9, "B9", "cCaracProfile::LoadFromTR_Age"),
+            (0x1B9010, "BA", "cFitnessCaracsSet::GetCarac"),
+            (0x3D97D6, "BF", "GM2_CGameProcess_Training::ComputeProgressionLevel"),
+        ]
+        for rva, op, _name in cap_sites:
+            patch(rva, f"{op} 55 00 00 00", f"{op} {cap_hex} 00 00 00")
     if finop_stub:
         patch(FINOP_SITE, FINOP_ORIG,
               "E9" + struct.pack("<i", finop_stub[0] - (FINOP_SITE + 5)).hex())
