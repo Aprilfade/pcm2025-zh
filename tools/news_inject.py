@@ -92,6 +92,8 @@ def append_row(data, table, values):
 
 def inject_news(data, sender, date, text, subject_loc=SUBJECT_NOTIFICATIONS,
                 body_loc=BODY_CUSTOM, news_type=1, important=0):
+    # NEWS DISABLED: 自定义邮件会导致时间无法推进，已全局关闭
+    return data
     """Append one inbox message whose body is `text` (Chinese is fine).
 
     date is the game date (YYYYMMDD) so the message sorts into the inbox.
