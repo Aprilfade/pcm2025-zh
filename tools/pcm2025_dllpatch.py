@@ -350,6 +350,39 @@ def build_tick_pay(rva, mailbox_rva, finish_rva):
     return bytes(code)
 
 
+FINOP_SITE = 0x2C4920
+FINOP_ORIG = "4C 89 44 24 18"
+FINOP_RESUME = 0x2C4925
+PRIZE_OP = 0x102D
+
+
+def build_mailbox_prize(rva, mailbox_rva, finish_rva):
+    """Entry of FinancialOperationWithDate: for prize income, add the mailbox amount."""
+    src = f"""
+        mov r10d, edx
+        cmp r10d, {PRIZE_OP:#x}
+        jne skip
+        mov r10d, dword ptr [rip + mailbox + 4]
+        test r10d, r10d
+        je skip
+        mov r10d, dword ptr [rip + mailbox]
+        add r9d, r10d
+        mov dword ptr [rip + mailbox + 4], 0
+    skip:
+        mov qword ptr [rsp + 0x18], r8
+        jmp {finish_rva:#x}
+    mailbox:
+    """
+    code = bytearray(asm(src))
+    code = bytearray(fix_external_targets(bytes(code), rva))
+    code = bytearray(fix_rip_refs(bytes(code), rva,
+                                  [mailbox_rva + 4, mailbox_rva, mailbox_rva + 4]))
+    idx = bytes(code).rfind(bytes.fromhex("C705"))
+    if idx >= 0 and idx + 10 <= len(code):
+        struct.pack_into("<I", code, idx + 6, 0)
+    return bytes(code)
+
+
 def build_prize_mult(rva, get_primes, resume, factor):
     code = asm(f"""
         call {get_primes:#x}
@@ -449,6 +482,8 @@ def main():
                     help="debug: hook daily turn but only echo the mailbox amount (no game API calls)")
     ap.add_argument("--mailbox-bonus", action="store_true",
                     help="add the pending amount from the mailbox into every race prize payout (trainer-style, no game calls)")
+    ap.add_argument("--mailbox-prize", action="store_true",
+                    help="hook FinancialOperationWithDate: add mailbox amount to every prize-income operation (op 0x102d)")
     ap.add_argument("--realtime-tick", action="store_true",
                     help="v3: capture the finance object in the daily turn, pay from GameDLL::Tick (outside finance code)")
     ap.add_argument("--realtime-settle", action="store_true",
@@ -540,6 +575,7 @@ def main():
             pos = align(pos, 16) + len(stub)
     race_stubs = None
     mailbox_rva = None
+    finop_stub = None
     pos = adv_off + len(advance)
     for _site, _srva, _stub in prize_stubs:
         pos = align(pos, 16) + len(_stub)
@@ -564,6 +600,12 @@ def main():
                 struct.pack_into("<I", b, idx + 6, 0)
             b = bytes(b)
         race_stubs = ((a, b, b_rva), race_base)
+    if args.mailbox_prize:
+        if mailbox_rva is None:
+            mailbox_rva = base + align(pos, 16)
+            pos = align(pos, 16) + 32
+        finop_rva = base + align(pos, 16)
+        finop_stub = (finop_rva, build_mailbox_prize(finop_rva, mailbox_rva, FINOP_RESUME))
     stub_off = align(len(advance), 16)
     code = bytearray(adv_off + stub_off)
     code[:len(decoder)] = decoder
@@ -622,6 +664,11 @@ def main():
         code.extend(a)
         code.extend(b"\0" * ((b_rva - base) - len(code)))
         code.extend(b)
+    if finop_stub:
+        rva_, stub_ = finop_stub
+        want = rva_ - base
+        code.extend(b"\0" * (want - len(code)))
+        code.extend(stub_)
 
     realtime = None
     if args.realtime_tick:
@@ -657,6 +704,9 @@ def main():
         code.extend(stub)
         realtime = dict(mailbox_rva=mailbox_rva, stub_rva=stub_rva, stub_len=len(stub))
 
+    if finop_stub:
+        patch(FINOP_SITE, FINOP_ORIG,
+              "E9" + struct.pack("<i", finop_stub[0] - (FINOP_SITE + 5)).hex())
     if realtime and realtime.get("tick"):
         patch(REALTIME_HOOK_SITE, REALTIME_HOOK_ORIG,
               "E9" + struct.pack("<i", realtime["cap_rva"] - (REALTIME_HOOK_SITE + 5)).hex())
@@ -690,7 +740,7 @@ def main():
     hdr = bytearray(40)
     hdr[:8] = b".cjkext\0"
     struct.pack_into("<IIII", hdr, 8, total, base, align(total, fa), raw)
-    struct.pack_into("<I", hdr, 36, 0xE0000020 if (args.realtime_settle or args.realtime_probe or args.realtime_tick or args.mailbox_bonus) else 0x60000020)
+    struct.pack_into("<I", hdr, 36, 0xE0000020 if (args.realtime_settle or args.realtime_probe or args.realtime_tick or args.mailbox_bonus or args.mailbox_prize) else 0x60000020)
     assert st + (count + 1) * 40 <= min(s[3] for s in sections if s[3])
     data[st + count * 40:st + (count + 1) * 40] = hdr
     struct.pack_into("<H", data, pe + 6, count + 1)
@@ -707,6 +757,10 @@ def main():
     for p in patches:
         print(f"  补丁 {p['rva']}: {p['before']} -> {p['after']}")
     print(f"注入段 rva {base:#x}: 解码器 {len(decoder) - len(table)}B + GBK 表 {len(table)}B ({entries} 项), 宽度补丁 {len(advance)}B")
+    if finop_stub and mailbox_rva is not None:
+        (Path(ROOT / "build" / "mailbox_meta.json")).write_text(
+            json.dumps(dict(mailbox_rva=mailbox_rva, base=base, prize_hook=True), indent=2), encoding="utf-8")
+        print(f"奖金操作邮箱 mailbox rva {mailbox_rva:#x}, stub {finop_stub[0]:#x}")
     if race_stubs and mailbox_rva is not None:
         (Path(ROOT / "build" / "mailbox_meta.json")).write_text(
             json.dumps(dict(mailbox_rva=mailbox_rva, base=base), indent=2), encoding="utf-8")
