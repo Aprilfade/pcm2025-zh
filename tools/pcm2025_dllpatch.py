@@ -114,13 +114,25 @@ def build_race_bonus(rva, bonus, mailbox_rva=None):
     """ + tail)
     a = fix_external_targets(a, rva)
     b_rva = rva + align(len(a), 16)
-    b = asm(f"""
+    box_b = ""
+    if mailbox_rva is not None:
+        box_b = f"""
+        mov r11d, dword ptr [rip + mailbox + 4]
+        test r11d, r11d
+        je noboxb
+        mov r11d, dword ptr [rip + mailbox]
+        add esi, r11d
+        mov dword ptr [rip + mailbox + 4], 0
+    noboxb:
+        """
+    tail_b = "\nmailbox:\n" if mailbox_rva is not None else ""
+    b = asm(box_b + f"""
         add esi, {bonus}
         movd xmm3, esi
         cvtdq2ps xmm3, xmm3
         call 0x6f4d00
         jmp 0x2c742f
-    """)
+    """ + tail_b)
     b = fix_external_targets(b, b_rva)
     return a, b, b_rva
 
@@ -546,6 +558,11 @@ def main():
             if idx >= 0 and idx + 10 <= len(a):
                 struct.pack_into("<I", a, idx + 6, 0)
             a = bytes(a)
+            b = bytearray(fix_rip_refs(b, b_rva, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 4]))
+            idx = bytes(b).rfind(bytes.fromhex("C705"))
+            if idx >= 0 and idx + 10 <= len(b):
+                struct.pack_into("<I", b, idx + 6, 0)
+            b = bytes(b)
         race_stubs = ((a, b, b_rva), race_base)
     stub_off = align(len(advance), 16)
     code = bytearray(adv_off + stub_off)
