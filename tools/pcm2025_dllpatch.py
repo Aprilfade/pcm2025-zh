@@ -536,8 +536,8 @@ def main():
         pos = align(pos, 16) + 32
     if args.race_bonus:
         bonus = int(args.race_bonus)
-        if bonus < 1000 or bonus > 100_000_000:
-            raise SystemExit("--race-bonus must be between 1,000 and 100,000,000")
+        if bonus != 0 and (bonus < 1000 or bonus > 100_000_000):
+            raise SystemExit("--race-bonus must be 0 or between 1,000 and 100,000,000")
         race_base = base + align(pos, 16)
         a, b, b_rva = build_race_bonus(race_base, bonus, mailbox_rva)
         if mailbox_rva is not None:
