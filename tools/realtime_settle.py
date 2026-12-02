@@ -187,7 +187,7 @@ def settle_once(h, mailbox_rva, save):
     state = json.loads(path.read_text(encoding="utf-8-sig"))
     if state.get("settled"):
         return 0
-    paid = set(state.get("paid", []))
+    paid = set(state.get("collected", []))
     paid_now = 0
     season_end = sc.is_season_end(m)
     for idx, ch in enumerate(state["challenges"]):
@@ -221,8 +221,8 @@ def settle_once(h, mailbox_rva, save):
             log(f"{ch['label']}: DLL 未在 10 秒内处理（可能未进入下一天）")
             continue
         paid.add(key)
-        state["paid"] = sorted(paid)
-        state["paid_total"] = state.get("paid_total", 0) + amount
+        state["collected"] = sorted(paid)
+        state["realtime_total"] = state.get("realtime_total", 0) + amount
         try:
             state["challenges"][idx] = sc.next_challenge(state, m)
         except Exception:
