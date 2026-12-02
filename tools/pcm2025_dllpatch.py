@@ -365,10 +365,10 @@ def build_mailbox_prize(rva, mailbox_rva, finish_rva, prize_mult=1):
         mov r10d, dword ptr [rip + mailbox + 4]
         test r10d, r10d
         je skip
+        imul r9d, r9d, {prize_mult}
         mov r10d, dword ptr [rip + mailbox]
         add r9d, r10d
         mov dword ptr [rip + mailbox + 4], 0
-        imul r9d, r9d, {prize_mult}
     skip:
         mov qword ptr [rsp + 0x18], r8
         jmp {finish_rva:#x}
