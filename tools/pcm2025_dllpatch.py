@@ -546,7 +546,7 @@ def main():
     if args.mailbox_bonus:
         mailbox_rva = base + align(pos, 16)
         pos = align(pos, 16) + 32
-    if args.race_bonus:
+    if args.race_bonus is not None:
         bonus = int(args.race_bonus)
         if bonus != 0 and (bonus < 1000 or bonus > 100_000_000):
             raise SystemExit("--race-bonus must be 0 or between 1,000 and 100,000,000")
