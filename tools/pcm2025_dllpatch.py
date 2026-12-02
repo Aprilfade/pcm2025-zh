@@ -87,19 +87,31 @@ def find_call_sites(data, sections, target):
     return sites
 
 
-def build_race_bonus(rva, bonus):
+def build_race_bonus(rva, bonus, mailbox_rva=None):
     """Stub for the two prize-credit call sites in SendPrizes.
 
     A: FinancialOperationWithDate(rcx=finance, edx=0x102d, r8=team, r9d=amount)
     B: DBS_CAccessor::fAdd(accessor, edx=1, r8d=1, xmm3=float(amount))
     Both receive the amount in esi; we add a fixed bonus before the call.
     """
-    a = asm(f"""
+    box = ""
+    if mailbox_rva is not None:
+        box = f"""
+        mov r10d, dword ptr [rip + mailbox + 4]
+        test r10d, r10d
+        je nobox
+        mov r10d, dword ptr [rip + mailbox]
+        add esi, r10d
+        mov dword ptr [rip + mailbox + 4], 0
+    nobox:
+        """
+    tail = "\nmailbox:\n" if mailbox_rva is not None else ""
+    a = asm(box + f"""
         add esi, {bonus}
         mov r9d, esi
         call 0x2c4920
         jmp 0x2c740c
-    """)
+    """ + tail)
     a = fix_external_targets(a, rva)
     b_rva = rva + align(len(a), 16)
     b = asm(f"""
@@ -126,7 +138,11 @@ def fix_rip_refs(blob, blob_rva, targets):
     refs = [ins for ins in md.disasm(bytes(blob), 0) if "rip" in ins.op_str]
     assert len(refs) == len(targets), (len(refs), len(targets))
     for ins, target in zip(refs, targets):
-        disp_pos = ins.size - 4
+        # C7 05 disp32 imm32 这种形式：disp 在 +2，而不是指令末尾
+        if len(out) > ins.address + 1 and (out[ins.address + 1] & 0xC7) == 0x05:
+            disp_pos = 2
+        else:
+            disp_pos = ins.size - 4
         new_disp = target - (blob_rva + ins.address + ins.size)
         struct.pack_into("<i", out, ins.address + disp_pos, new_disp)
     return bytes(out)
@@ -419,6 +435,8 @@ def main():
                     help="(experimental, unused) multiply GetPrimes return value")
     ap.add_argument("--realtime-probe", action="store_true",
                     help="debug: hook daily turn but only echo the mailbox amount (no game API calls)")
+    ap.add_argument("--mailbox-bonus", action="store_true",
+                    help="add the pending amount from the mailbox into every race prize payout (trainer-style, no game calls)")
     ap.add_argument("--realtime-tick", action="store_true",
                     help="v3: capture the finance object in the daily turn, pay from GameDLL::Tick (outside finance code)")
     ap.add_argument("--realtime-settle", action="store_true",
@@ -509,12 +527,26 @@ def main():
             prize_stubs.append((site, stub_rva, stub))
             pos = align(pos, 16) + len(stub)
     race_stubs = None
+    mailbox_rva = None
+    pos = adv_off + len(advance)
+    for _site, _srva, _stub in prize_stubs:
+        pos = align(pos, 16) + len(_stub)
+    if args.mailbox_bonus:
+        mailbox_rva = base + align(pos, 16)
+        pos = align(pos, 16) + 32
     if args.race_bonus:
         bonus = int(args.race_bonus)
         if bonus < 1000 or bonus > 100_000_000:
             raise SystemExit("--race-bonus must be between 1,000 and 100,000,000")
-        race_base = base + align(len(decoder) + len(advance) + 0x100, 16)
-        race_stubs = (build_race_bonus(race_base, bonus), race_base)
+        race_base = base + align(pos, 16)
+        a, b, b_rva = build_race_bonus(race_base, bonus, mailbox_rva)
+        if mailbox_rva is not None:
+            a = bytearray(fix_rip_refs(a, race_base, [mailbox_rva + 4, mailbox_rva, mailbox_rva + 4]))
+            idx = bytes(a).rfind(bytes.fromhex("C705"))
+            if idx >= 0 and idx + 10 <= len(a):
+                struct.pack_into("<I", a, idx + 6, 0)
+            a = bytes(a)
+        race_stubs = ((a, b, b_rva), race_base)
     stub_off = align(len(advance), 16)
     code = bytearray(adv_off + stub_off)
     code[:len(decoder)] = decoder
@@ -641,7 +673,7 @@ def main():
     hdr = bytearray(40)
     hdr[:8] = b".cjkext\0"
     struct.pack_into("<IIII", hdr, 8, total, base, align(total, fa), raw)
-    struct.pack_into("<I", hdr, 36, 0xE0000020 if (args.realtime_settle or args.realtime_probe or args.realtime_tick) else 0x60000020)
+    struct.pack_into("<I", hdr, 36, 0xE0000020 if (args.realtime_settle or args.realtime_probe or args.realtime_tick or args.mailbox_bonus) else 0x60000020)
     assert st + (count + 1) * 40 <= min(s[3] for s in sections if s[3])
     data[st + count * 40:st + (count + 1) * 40] = hdr
     struct.pack_into("<H", data, pe + 6, count + 1)
@@ -658,6 +690,10 @@ def main():
     for p in patches:
         print(f"  补丁 {p['rva']}: {p['before']} -> {p['after']}")
     print(f"注入段 rva {base:#x}: 解码器 {len(decoder) - len(table)}B + GBK 表 {len(table)}B ({entries} 项), 宽度补丁 {len(advance)}B")
+    if race_stubs and mailbox_rva is not None:
+        (Path(ROOT / "build" / "mailbox_meta.json")).write_text(
+            json.dumps(dict(mailbox_rva=mailbox_rva, base=base), indent=2), encoding="utf-8")
+        print(f"邮箱 bonus mailbox rva {mailbox_rva:#x}")
     if realtime:
         meta = dict(probe=bool(args.realtime_probe), tick=bool(realtime.get("tick")),
                     base=base, mailbox_rva=realtime["mailbox_rva"],
